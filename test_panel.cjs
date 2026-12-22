@@ -20,9 +20,21 @@ const data={day:'2026-12-22',checked:'2026-12-22T11:00:00Z',edition:'abcdef01234
  source_urls:{BOE:'https://www.boe.es/diario_boe/',BOCM:'https://www.bocm.es/','Noticias municipales':'https://ayuntamientoboadilladelmonte.org/noticias','Urbanismo':'https://ayuntamientoboadilladelmonte.org/urbanismo'},
  source_states:{BOE:{outcome:'ok',checked_at:'2026-12-22T11:00:00Z',last_issue:'2026-12-22',last_success:'2026-12-22T11:00:00Z'},BOCM:{outcome:'error',checked_at:'2026-12-22T11:00:00Z',last_issue:'2026-12-21',last_success:'2026-12-21T11:00:00Z'},'Noticias municipales':{outcome:'ok',checked_at:'2026-12-22T11:00:00Z',last_issue:null,last_success:'2026-12-22T11:00:00Z'},Urbanismo:{outcome:'partial',checked_at:'2026-12-22T11:00:00Z',last_success:'2026-12-22T11:00:00Z'}},
  docs:[latest,prior,olivar,other,multi,baseline,duplicate,municipality,unknown]};
+// Synthetic geometry fixture: deliberately not published as geographical truth.
+// Actual geography import/coverage has a separate validation test.
+const geometrySource='https://ayuntamientoboadilladelmonte.org/planeamiento';
+function polygon(bounds){const [w,s,e,n]=bounds;return {type:'Polygon',coordinates:[[[w,s],[e,s],[e,n],[w,n],[w,s]]]}}
+const boundsMun=[-3.98,40.377,-3.83,40.46],boundsVal=[-3.94,40.405,-3.92,40.42],boundsOliv=[-3.96,40.417,-3.949,40.43];
+const mapData={
+ MUNICIPIO:{bounds:boundsMun,geometry:polygon(boundsMun),source:geometrySource,precision:'Contorno municipal de referencia (fixture)'},
+ 'AH-38':{bounds:boundsVal,geometry:polygon(boundsVal),source:geometrySource,precision:'Polígono (fixture)'},
+ 'AH-26':{bounds:boundsOliv,geometry:polygon(boundsOliv),source:geometrySource,precision:'Polígono (fixture)'},
+ 'AH-11':{bounds:[-3.91,40.43,-3.90,40.435],source:geometrySource,precision:'Extensión (fixture)'},
+ 'AH-15':{bounds:boundsVal,geometry:polygon(boundsVal),source:'https://ayuntamientoboadilladelmonte.org.evil.test/planeamiento',precision:'Inválido'}
+};
 let fail=false;
 const cache=new Map;
-const ctx=vm.createContext({document:{getElementById:mock},location:{hostname:'morpheus117.github.io'},fetch:async(url)=>{if(url==='areas.json')return {ok:true,json:async()=>areaData};assert.equal(url,'https://raw.githubusercontent.com/morpheus117/Boadar/main/radar-feed.json');if(fail)throw Error('offline');return {ok:true,json:async()=>data}},Intl,Date:FixedDate,URL,localStorage:{getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v)}});
+const ctx=vm.createContext({document:{getElementById:mock},location:{hostname:'morpheus117.github.io'},fetch:async(url)=>{if(url==='areas.json')return {ok:true,json:async()=>areaData};if(url==='area-geometries.json')return {ok:true,json:async()=>mapData};assert.equal(url,'https://raw.githubusercontent.com/morpheus117/Boadar/main/radar-feed.json');if(fail)throw Error('offline');return {ok:true,json:async()=>data}},Intl,Date:FixedDate,URL,localStorage:{getItem:k=>cache.get(k),setItem:(k,v)=>cache.set(k,v)}});
 const html=()=>mock('out').innerHTML;
 (async()=>{
  await vm.runInContext(s,ctx);
@@ -57,5 +69,34 @@ const html=()=>mock('out').innerHTML;
  assert(mock('msg').textContent.includes('última edición válida'));
  assert(html().includes(latest.title),'No conservó edición válida');
  assert.throws(()=>vm.runInContext("feedDocs({status:'x',partial:true,day:'2026-12-22',checked:'2026-12-22T11:00:00Z',docs:[{key:'WEB-12345678901234567890',title:'x',url:'https://boe.es.example.com/x',areas:['Valenoso'],day:null}]})",ctx),/document schema/);
+ // The Map keeps the selector visible, and selection union zooms the actual extent.
+ assert(readFileSync('index.html','utf8').includes('<title>BoaRadar · Radar de Boadilla</title>'));
+ assert(readFileSync('index.html','utf8').includes('Palacio del Infante Don Luis'));
+ vm.runInContext('clearAreas();switchPage(4)',ctx);
+ await vm.runInContext('loadGeometries()',ctx);
+ assert.equal(mock('filters').hidden,false,'El filtro debe seguir visible en mapa');
+ assert(html().includes('data-area="MUNICIPIO"')&&html().includes('data-area="AH-38"'));
+ assert(!html().includes('data-area="AH-15"'),'Dibujó geometría de host no autorizado');
+ assert(!html().includes('<iframe'),'No debe solicitar calles de terceros automáticamente');
+ const scope=()=>Array.from(vm.runInContext('getMapModel().scope',ctx));
+ const span=()=>vm.runInContext('getMapModel().fit.bounds[2]-getMapModel().fit.bounds[0]',ctx);
+ assert.deepEqual(scope(),boundsMun);
+ const fullSpan=span();
+ vm.runInContext("toggleArea('AH-38')",ctx);
+ assert.deepEqual(scope(),boundsVal);const oneSpan=span();assert(oneSpan<fullSpan);
+ assert(html().includes('Encuadre de Valenoso'));
+ assert(html().includes('data-area="AH-38"')&&html().includes('fill="#d99263"'));
+ vm.runInContext("toggleArea('AH-26')",ctx);
+ const merged=[Math.min(boundsVal[0],boundsOliv[0]),Math.min(boundsVal[1],boundsOliv[1]),Math.max(boundsVal[2],boundsOliv[2]),Math.max(boundsVal[3],boundsOliv[3])];
+ assert.deepEqual(scope(),merged);assert(span()>oneSpan&&span()<fullSpan);
+ assert(html().includes('Valenoso')&&html().includes('El Olivar de Mirabal, 3.ª fase'));
+ const twoSpan=span();vm.runInContext('setMapZoom(1)',ctx);assert(span()<twoSpan);
+ vm.runInContext('resetMapZoom()',ctx);assert.equal(span(),twoSpan);
+ vm.runInContext("toggleArea('SIN-AMBITO')",ctx);assert.deepEqual(scope(),merged);assert(html().includes('Sin geometría disponible')&&html().includes('Ámbito no determinado'));
+ vm.runInContext("clearAreas();toggleArea('AH-15')",ctx);assert.deepEqual(scope(),boundsMun);assert(html().includes('no se ha inventado un área'));
+ vm.runInContext("clearAreas();toggleArea('AH-11')",ctx);assert(html().includes('data-area="AH-11"')&&html().includes('stroke-dasharray="6 4"'),'Sólo extensión: no polígono inventado');
+ vm.runInContext('mapContext()',ctx);assert(html().includes('<iframe')&&html().includes('OpenStreetMap contributors'));
+ vm.runInContext('clearAreas()',ctx);assert.deepEqual(scope(),boundsMun);assert.equal(span(),fullSpan);assert(!html().includes('<iframe'),'Cambiar selección no debe recargar mapa externo sin nueva acción');
+ console.log('Map: all municipality zoom, one area, two-area union, plus/minus, unknown and extent-only, opt-in context, brand and illustration: OK');
  console.log('HTML: all scopes, two-area OR + persistence, neutral baseline, stable history, source freshness and cached fallback, trusted URLs: OK');
 })().catch(err=>{console.error(err);process.exitCode=1;});

@@ -1,4 +1,4 @@
-# Boadar
+# BoaRadar
 
 Radar público de información urbanística, ambiental y de movilidad de Boadilla del Monte.
 
@@ -8,6 +8,8 @@ Radar público de información urbanística, ambiental y de movilidad de Boadill
 - GitHub Actions consulta los índices públicos incluidos en el código a las 09:37 UTC (10:37 en horario de invierno peninsular), aproximadamente. También se puede ejecutar manualmente.
 - El fichero público `radar-feed.json` contiene metadatos seleccionados, enlaces a fuentes oficiales, histórico de versiones y estado de cada consulta. El panel carga esa edición en directo desde el repositorio. La automatización de la consulta no envía notificaciones.
 - `areas.json` contiene áreas y sectores documentados en el PGOU de Boadilla del Monte, con enlaces a las fuentes; los documentos con asignación territorial incierta no se atribuyen a una zona por conjetura.
+
+- El mapa usa geometrías oficiales de referencia y extensiones aproximadas derivadas del plano O.5; ajusta la vista a la selección múltiple. No delimita legalmente el suelo.
 
 ## Cobertura y fiabilidad
 
@@ -22,4 +24,9 @@ python3 test_areas.py
 python3 test_collectors.py
 python3 test_refresh.py
 node test_panel.cjs
+node test_map.cjs
 ```
+
+## Cartografía
+
+La cartografía vectorial simplificada procede de la Comunidad de Madrid (IDEM/SIT, CC BY 4.0); se ha transformado de EPSG:25830 a EPSG:4326. Para otros ámbitos, el encuadre aproximado se deriva del plano O.5 aprobado en 2015 mediante referencias de escala y controles geográficos. No sustituye a la delimitación urbanística oficial. El fichero build_map.py permite reproducir estas transformaciones con GDAL. No se asignan contornos a zonas sin geometría verificada.

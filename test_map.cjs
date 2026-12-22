@@ -1,0 +1,13 @@
+const {readFileSync}=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=readFileSync('index.html','utf8'),js=html.match(/<script>([\s\S]+)<\/script>/)[1],areas=JSON.parse(readFileSync('areas.json')),geo=JSON.parse(readFileSync('area-geometries.json')),el={};
+const mock=id=>el[id]??={value:'',setAttribute(){}};
+const ctx=vm.createContext({document:{getElementById:mock},URL,Intl,Date,location:{hostname:'local-preview'},localStorage:{getItem(){},setItem(){}},fetch:async u=>({ok:true,json:async()=>u==='areas.json'?areas:geo})});
+(async()=>{await vm.runInContext(js,ctx);await vm.runInContext('switchPage(4);loadGeometries()',ctx);
+const ids=Array.from(vm.runInContext('Object.keys(geoEntries)',ctx));assert.equal(ids.length,Object.keys(geo).length,'Rejected actual source/geometry row');assert(ids.includes('MUNICIPIO')&&ids.includes('AH-38')&&ids.includes('AH-26'));assert(ids.every(id=>areas.some(a=>a.id===id)));
+for(let n=1;n<=42;n++)assert(ids.includes('AH-'+String(n).padStart(2,'0')));
+const scope=()=>Array.from(vm.runInContext('getMapModel().scope',ctx));assert.deepEqual(scope(),geo.MUNICIPIO.bounds);
+vm.runInContext("toggleArea('AH-38')",ctx);assert.deepEqual(scope(),geo['AH-38'].bounds);
+vm.runInContext("toggleArea('AH-26')",ctx);const a=geo['AH-38'].bounds,b=geo['AH-26'].bounds;
+assert.deepEqual(scope(),[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.max(a[2],b[2]),Math.max(a[3],b[3])]);
+vm.runInContext('clearAreas()',ctx);assert.deepEqual(scope(),geo.MUNICIPIO.bounds);assert(el.out.innerHTML.includes('data-map-bounds')&&!el.out.innerHTML.includes('<iframe'));
+console.log('Real map valid',ids.length,'map extents',ids.filter(id=>geo[id].geometry).length,'polygons');})().catch(e=>{console.error(e);process.exitCode=1});

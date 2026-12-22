@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#183c36">
 <meta name="description" content="Radar local de novedades oficiales de urbanismo, movilidad y medio ambiente en Boadilla del Monte.">
-<title>Boadar · Radar de Boadilla</title>
+<title>BoaRadar · Radar de Boadilla</title>
 <style>
 :root{color-scheme:light;--green:#173b35;--pine:#225b4d;--mint:#e8f2e7;--lime:#d8e9ae;--ink:#1d342e;--muted:#54665f;--line:#dce4de;--paper:#f5f7f3;--white:#fff;--warm:#fbf2df;--ochre:#76551c;--rose:#fcece6;--rust:#8b3e31;--radius:18px;--soft:0 6px 24px #1c3e2e0a}
 *{box-sizing:border-box}
@@ -134,16 +134,66 @@ noscript{padding:22px;display:block;font-weight:700}
 @media(max-width:789px){.hero-inner{grid-template-columns:minmax(0,1fr);gap:18px}.hero{padding-bottom:22px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.sidebar{padding:13px}.sidebar details summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.sidebar details summary::-webkit-details-marker{display:none}.sidebar details summary::after{content:"＋";font-size:19px;color:var(--pine)}.sidebar details[open] summary::after{content:"−"}.sidebar details .filter-content{padding-top:10px}.sidebar .filter-heading{display:none}.metrics{gap:7px}.metric{padding:12px 10px}.header-tag{display:none}}
 @media(max-width:520px){.header-inner{min-height:65px}.brand-name{font-size:22px}.brand-mark{height:36px;width:36px}.brand-desc{font-size:9px}.header-btn{font-size:11px;min-height:36px;padding:7px 9px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:13px}.nav{gap:2px}.tab{font-size:12px;padding:7px 8px;min-height:39px}.toolbar{grid-template-columns:minmax(0,1fr)}.source-grid{grid-template-columns:minmax(0,1fr)}.card-footer{align-items:flex-start}.impact{padding:8px}}
 @media print{header,.nav,.sidebar,.toolbar,.header-actions,.coverage button,.text-action,button,iframe{display:none!important}.hero{color:#000;background:#fff}.hero p,.eyebrow{color:#444}.coverage{color:#000;background:#fff;border:1px solid #ddd}.coverage-top,.coverage p{color:#222}.layout{display:block}.card{break-inside:avoid;box-shadow:none;background:#fff}.shell{max-width:100%;padding:0}.source-link{color:#173b35;background:transparent;padding:0}}
+
+.hero-inner{grid-template-columns:minmax(0,1.22fr) minmax(150px,.8fr) minmax(220px,.95fr);gap:22px}
+header .brand-name{letter-spacing:-.055em}
+.hero-palace{margin:0;align-self:center;min-width:0;max-width:350px;text-align:center}
+.hero-palace svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-palace figcaption{font-size:10px;color:#d9e7d8;line-height:1.4;letter-spacing:.015em;margin-top:3px}
+.hero-palace a{color:#f7d8bf;font-weight:650}
+.hero-blurb{max-width:520px}
+.filter-actions{margin-top:10px;display:grid;gap:8px;justify-items:start}
+.filter-actions button{color:var(--pine)}
+.map-card h3{margin-top:0}
+.map-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px;align-items:center}
+.map-toolbar .btn{font-size:12px;min-height:36px;padding:8px 11px}
+.map-canvas{position:relative;background:#edf3e8;border:1px solid #d5e0d1;border-radius:13px;overflow:hidden}
+.map-canvas svg{display:block;width:100%;height:auto;aspect-ratio:720 / 470}
+.map-canvas svg text{font-family:inherit}
+.map-canvas svg path,.map-canvas svg rect{vector-effect:non-scaling-stroke}
+.map-canvas svg .map-label{font-size:12px;font-weight:750;fill:#173b35;paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.map-canvas svg .map-label-selected{font-size:14px;fill:#803b2e}
+.map-canvas svg .map-shape{cursor:pointer;outline:none}
+.map-canvas svg .map-shape:focus-visible{stroke:#173b35;stroke-width:3px}
+.map-legend{display:flex;gap:7px 12px;align-items:center;flex-wrap:wrap;margin:10px 0;font-size:12px;color:var(--muted)}
+.map-key{display:inline-flex;gap:6px;align-items:center}
+.map-swatch{display:inline-block;width:14px;height:12px;background:#d0dfc8;border:1px solid #8aa290;border-radius:3px}
+.map-swatch.selected{background:#e8bc9e;border-color:#a34f32}
+.map-swatch.extent{background:transparent;border:1px dashed #9a6047}
+.map-alert{background:var(--warm);border:1px solid #e8d9b5;padding:11px 12px;border-radius:10px;color:var(--ochre);font-size:13px;line-height:1.45;margin:10px 0}
+.map-source{font-size:12px;color:var(--muted);margin:8px 0}
+.map-source ul{padding-left:18px;margin-block:6px;max-height:150px;overflow:auto}
+.map-source a{font-size:12px}
+.map-osm{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-top:8px}
+.map-osm iframe{height:clamp(220px,43vw,420px)}
+.map-note{font-size:12px;color:var(--muted);margin:5px 0}
+@media(max-width:980px){.hero-inner{grid-template-columns:minmax(0,1fr) minmax(120px,.66fr);gap:11px 18px}.hero-palace{justify-self:end;width:100%;max-width:250px}.coverage{grid-column:1/-1}.hero h1{font-size:clamp(34px,5vw,47px)}}
+@media(max-width:520px){.hero-inner{grid-template-columns:minmax(0,1fr) minmax(95px,.48fr);gap:8px}.hero{padding-block:19px 16px}.hero h1{font-size:clamp(28px,6.6vw,36px)}.hero-palace figcaption{font-size:9px}.hero-palace svg{width:100%}.hero .eyebrow{font-size:9px;letter-spacing:.06em;margin-bottom:8px}.hero-blurb{font-size:13px;margin-top:9px}.map-canvas svg .map-label{display:none}.map-canvas svg .map-label-selected{display:block;font-size:24px}.map-toolbar{gap:6px}.map-toolbar .btn{font-size:11px}.map-legend{font-size:11px}.map-card{padding:12px}}
+@media print{.hero-palace{display:none}.map-toolbar,.map-osm{display:none!important}.hero-inner{display:block}.map-canvas{border-color:#999}}
 </style>
 </head>
 <body>
 <header><div class="shell header-inner">
-<div class="brand"><div class="brand-mark" aria-hidden="true">◎</div><div><div class="brand-name">boadar<span style="color:#d8e9ae">.</span></div><div class="brand-desc">Radar de Boadilla</div></div></div>
+<div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="35" height="35"><path d="M5 18h38v20H5zM7 11h8v27H7zM33 11h8v27h-8z" fill="#225b4d"/><path d="M5 11h12l-6-5zm26 0h12l-6-5zM18 18h12l-6-5z" fill="#225b4d"/><path d="M10 15h2v5h-2zm26 0h2v5h-2zM10 25h2v6h-2zm26 0h2v6h-2zm8-1h3v7h-3zm9 0h3v7h-3z" fill="#d8e9ae"/><path d="M22 38v-8a2 2 0 0 1 4 0v8z" fill="#d8e9ae"/><path d="M3 40h42" stroke="#225b4d" stroke-width="2" stroke-linecap="round"/></svg></div><div><div class="brand-name">BoaRadar<span style="color:#eac7a7">.</span></div><div class="brand-desc">Radar de Boadilla</div></div></div>
 <div class="header-actions"><span class="header-tag">Consulta pública · Boadilla del Monte</span><button type="button" class="btn header-btn" onclick="print()">Imprimir / PDF</button></div>
 </div></header>
 <section class="hero"><div class="shell hero-inner">
 <div><span class="eyebrow">Urbanismo · movilidad · medio ambiente &nbsp; / &nbsp; <span id="todayHeading">Boadilla del Monte</span></span><h1>Tu municipio, al día.</h1><p class="hero-blurb">Sigue las novedades oficiales, consulta qué cambia y filtra por los ámbitos que te interesan.</p></div>
-<aside class="coverage"><div class="coverage-top"><span class="status-dot" aria-hidden="true"></span>Cobertura parcial</div><p id="msg" role="status">Cargando última edición…</p><button class="text-action" onclick="switchPage(3)">Consultar fuentes y última revisión →</button></aside>
+<figure class="hero-palace"><svg viewBox="0 0 380 175" role="img" aria-labelledby="palace-title palace-desc" xmlns="http://www.w3.org/2000/svg"><title id="palace-title">Palacio del Infante Don Luis</title><desc id="palace-desc">Ilustración estilizada de la fachada simétrica, las dos torres y la portada central del palacio.</desc>
+<defs><linearGradient id="palace-wall" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#df9f88"/><stop offset="1" stop-color="#c8816e"/></linearGradient><g id="palace-window"><rect width="17" height="27" rx=".8" fill="#604e43" stroke="#f8e3cb" stroke-width="2.8"/><path d="M8.5 0v27M0 13.5h17" stroke="#e8cdb5" stroke-width="1"/></g><g id="palace-low"><rect width="13" height="18" rx=".6" fill="#70584a" stroke="#f6dfc3" stroke-width="2"/><path d="M6.5 1v16" stroke="#e5c4a4"/></g><g id="palace-tree"><path d="M0 33v24" stroke="#96684c" stroke-width="3"/><path d="M-17 38q-6-10 4-17q-3-15 11-17q10-8 20 3q14 1 11 15q10 9 2 17q-10 9-24 2q-10 7-24-3" fill="#96b685"/></g></defs>
+<circle cx="190" cy="82" r="77" fill="#315c50"/><path d="M12 149q36-9 58-3h245q34-4 55 3" fill="none" stroke="#65907a" stroke-width="2" stroke-linecap="round"/>
+<use href="#palace-tree" x="27" y="94"/><use href="#palace-tree" x="346" y="94"/>
+<path d="M56 74H324v76H56z" fill="url(#palace-wall)" stroke="#f1d2b0" stroke-width="2"/>
+<path d="M50 72 64 58h252l14 14z" fill="#b27162" stroke="#e9b99b" stroke-width="2"/>
+<path d="M69 44h43v106H69zM268 44h43v106h-43z" fill="url(#palace-wall)" stroke="#f4d0b4" stroke-width="2"/>
+<path d="M62 43l9-10h39l9 10zM261 43l9-10h39l9 10z" fill="#b16d60" stroke="#f2d1af" stroke-width="2"/>
+<path d="M59 73h262M55 108h269M55 147h270M70 53h42M269 53h42" stroke="#f8e1c4" stroke-width="2.5" opacity=".92"/>
+<g><use href="#palace-window" x="82" y="79"/><use href="#palace-window" x="119" y="79"/><use href="#palace-window" x="149" y="79"/><use href="#palace-window" x="214" y="79"/><use href="#palace-window" x="244" y="79"/><use href="#palace-window" x="281" y="79"/></g>
+<g><use href="#palace-low" x="84" y="121"/><use href="#palace-low" x="121" y="121"/><use href="#palace-low" x="151" y="121"/><use href="#palace-low" x="216" y="121"/><use href="#palace-low" x="246" y="121"/><use href="#palace-low" x="283" y="121"/><use href="#palace-low" x="84" y="58"/><use href="#palace-low" x="283" y="58"/></g>
+<path d="M176 76h28v71h-28z" fill="#f3d9b8"/><path d="m172 76 18-10 18 10z" fill="#f7e2c7" stroke="#a56d5d" stroke-width="1"/><rect x="181" y="82" width="18" height="24" rx="1" fill="#674e42" stroke="#a56d5d" stroke-width="1.5"/><path d="M181 93h18M190 82v24M176 110h28" stroke="#f6dbbe" stroke-width="1.4"/><path d="M178 108h24v4h-24z" fill="#bc8d70"/><path d="M181 146v-19a9 9 0 0 1 18 0v19z" fill="#5b4a3e" stroke="#ad8670" stroke-width="1.8"/>
+<path d="M170 149h40M166 153h48M161 157h58M54 158h272" stroke="#d8c6a9" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M25 165h330" stroke="#7ea38b" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+</svg><figcaption><a href="https://www.ayuntamientoboadilladelmonte.org/PalacioInfanteDonLuis/" target="_blank" rel="noopener noreferrer">Palacio del Infante Don Luis</a> · ilustración</figcaption></figure><aside class="coverage"><div class="coverage-top"><span class="status-dot" aria-hidden="true"></span>Cobertura parcial</div><p id="msg" role="status">Cargando última edición…</p><button class="text-action" onclick="switchPage(3)">Consultar fuentes y última revisión →</button></aside>
 </div></section>
 <main class="shell">
 <div class="metrics" id="stats" aria-label="Resumen del radar"></div>
@@ -159,7 +209,7 @@ noscript{padding:22px;display:block;font-weight:700}
 <label class="mini" for="zoneSearch">Buscar ámbito, código PGOU o alias</label><input id="zoneSearch" type="search" placeholder="Ej. AH-38, Valenoso…" oninput="renderZoneList()" autocomplete="off">
 <div id="zoneList" class="zone-list" role="group" aria-label="Seleccionar ámbitos"></div>
 <p id="catalogStatus" class="zone-legend">Cargando catálogo oficial…</p><p id="catalogLink" class="mini"></p>
-<button id="clearAreas" class="text-action" onclick="clearAreas()" style="margin-top:11px">Limpiar selección</button>
+<div class="filter-actions"><button id="clearAreas" class="text-action" onclick="clearAreas()">Limpiar selección</button><button type="button" class="text-action" onclick="switchPage(4)">Ver ámbitos en el mapa →</button></div>
 </div></details>
 </aside>
 <section class="content" aria-labelledby="viewTitle">
@@ -304,9 +354,9 @@ const views=[
 ['Documentos','Última versión de cada referencia, incluidos antecedentes y registros de referencia.'],
 ['Histórico','Versiones registradas, de la más reciente a la anterior.'],
 ['Fuentes','Estado y fecha de revisión de cada fuente, incluidas las comprobaciones parciales o manuales.'],
-['Mapa','Consulta geográfica orientativa. Los límites de ámbitos no se muestran como verificados.']
+['Mapa','Encuadre automático de los ámbitos seleccionados y su geometría de referencia.']
 ];
-function switchPage(p){page=p;draw()}
+function switchPage(p){page=p;draw();if(p===4&&geoState==="idle")loadGeometries()}
 function getPriorityBadge(x){
   const score=priority(x);
   if(score===null)return '<span class="badge normal">Pendiente de valoración</span>';
@@ -347,16 +397,139 @@ function draw(){
   $('stats').innerHTML=[[today.length,'Detectado hoy','Novedades en los ámbitos seleccionados'],[scoped.filter(x=>priority(x)!==null&&priority(x)>=60).length,'Prioridad alta o crítica','Relevancia para seguimiento'],[scoped.length,'Documentos','Última versión por referencia'],[auto.length?(verified+partial)+' / '+auto.length:'—','Fuentes revisadas hoy',verified+' boletines verificados · '+partial+' parciales']].map(([n,t,s])=>'<div class="metric"><strong>'+esc(n)+'</strong><span>'+esc(t)+'</span><small>'+esc(s)+'</small></div>').join('');
   $('tabs').innerHTML=views.map(([t],i)=>'<button type="button" class="tab'+(page===i?' active':'')+'" '+(page===i?'aria-current="page"':'')+' onclick="switchPage('+i+')">'+esc(t)+'</button>').join('');
   $('viewTitle').textContent=views[page][0];$('viewSubtitle').textContent=views[page][1];
-  $('filters').hidden=page>2;$('toolbar').hidden=page>2;$('layout').className=page>2?'layout wide-layout':'layout';
+  $('filters').hidden=page===3;$('toolbar').hidden=page>2;$('layout').className=page===3?'layout wide-layout':'layout';
   $('resultsCount').textContent='';
   if(page===3){$('out').innerHTML=renderSources();return}
-  if(page===4){$('out').innerHTML='<article class="card"><h3>Entorno de Boadilla del Monte</h3><p>Mapa orientativo, sin parcelas ni límites verificados. Si lo cargas, OpenStreetMap recibirá una solicitud desde tu navegador.</p><div class="map-box" id="map"><button class="btn" onclick="mapa()">Cargar mapa</button></div><p>'+link('https://www.comunidad.madrid/servicios/urbanismo-medio-ambiente/sistema-informacion-territorial-visor-sit','Consultar planeamiento oficial')+'</p></article>';return}
+  if(page===4){renderMap();return}
   const docs=scopedDocs(page===2?[...d.docs].sort((a,b)=>compare(b,a)):page===1?latest:latest.filter(isToday));
   $('resultsCount').textContent=docs.length+' '+(docs.length===1?'resultado':'resultados');
   $('out').innerHTML=docs.map(renderDoc).join('')||'<div class="empty"><div class="icon" aria-hidden="true">◎</div><h3>No hay resultados para este filtro</h3><p>'+(page===0?'No se muestran novedades detectadas hoy. Esto no significa que no haya cambios: consulta el estado y alcance de las fuentes.':'Prueba ampliando los ámbitos seleccionados o cambiando los criterios de búsqueda.')+'</p><button class="btn" onclick="resetFilters()">Restablecer filtros</button></div>';
 }
 function resetFilters(){$('q').value='';$('sel').value='';clearAreas()}
-function mapa(){$('map').innerHTML='<iframe title="Mapa de Boadilla" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.96,40.377,-3.84,40.45&amp;layer=mapnik"></iframe>'}
+const mapWidth=720,mapHeight=470;
+const mapHosts=new Set(['ign.es','www.ign.es','cnig.es','www.cnig.es','centrodedescargas.cnig.es','www.idee.es','idee.es','idem.comunidad.madrid','idem.madrid.org','ide.madrid.org','geoportal.madrid.org','mapas.comunidad.madrid','www.madrid.org','madrid.org','sig.madrid.org','cartografia.madrid.org','datos.gob.es']);
+let geoEntries={},geoState='idle',geoPromise=null,geoError='',mapZoom=1,mapSignature='',mapContextSignature='';
+function mapSourceURL(s){
+  const u=officialURL(s);
+  if(u)return u;
+  try{const x=new URL(s);return x.protocol==='https:'&&mapHosts.has(x.hostname)&&!x.username&&!x.password&&(!x.port||x.port==='443')?x.href:null}catch{return null}
+}
+function validBounds(b){return Array.isArray(b)&&b.length===4&&b.every(Number.isFinite)&&b[0]>=-5&&b[2]<=-3&&b[1]>=39&&b[3]<=42&&b[0]<b[2]&&b[1]<b[3]}
+function validateGeoShape(raw,b){
+  if(!raw||typeof raw!=='object')return null;
+  let shape=raw.type==='Feature'?raw.geometry:raw;
+  if(!shape||!['Polygon','MultiPolygon'].includes(shape.type)||!Array.isArray(shape.coordinates))return null;
+  const polygons=shape.type==='Polygon'?[shape.coordinates]:shape.coordinates;
+  let n=0;
+  if(!polygons.length||polygons.length>500)return null;
+  for(const polygon of polygons){
+    if(!Array.isArray(polygon)||!polygon.length)return null;
+    for(const ring of polygon){
+      if(!Array.isArray(ring)||ring.length<4)return null;
+      for(const pt of ring){
+        if(!Array.isArray(pt)||pt.length<2||!Number.isFinite(pt[0])||!Number.isFinite(pt[1])||pt[0]<b[0]-.00002||pt[0]>b[2]+.00002||pt[1]<b[1]-.00002||pt[1]>b[3]+.00002||++n>150000)return null;
+      }
+    }
+  }
+  return {type:'MultiPolygon',coordinates:polygons.map(p=>p.map(r=>r.map(([x,y])=>[x,y])))};
+}
+function unionBounds(bounds){if(!bounds.length)return null;return [Math.min(...bounds.map(x=>x[0])),Math.min(...bounds.map(x=>x[1])),Math.max(...bounds.map(x=>x[2])),Math.max(...bounds.map(x=>x[3]))]}
+function validateGeometries(data){
+  if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Mapa sin datos geográficos');
+  const result={};
+  for(const [id,x] of Object.entries(data)){
+    if(!safeID(id)||!x||!validBounds(x.bounds))continue;
+    const source=mapSourceURL(x.source);
+    if(!source)continue; // a shape without independently trusted official provenance is never displayed
+    const geometry=validateGeoShape(x.geometry,x.bounds);
+    if(x.geometry&&!geometry)continue; // don't degrade an inconsistent polygon to a rectangle
+    result[id]={bounds:x.bounds.slice(),geometry,source,precision:safeText(x.precision,140)||'Extensión de referencia'};
+  }
+  if(!Object.keys(result).length)throw Error('No hay geometrías de referencia verificables');
+  return result;
+}
+async function loadGeometries(){
+  if(geoPromise)return geoPromise;
+  if(geoState==='ready')return;
+  geoState='loading';if(page===4)renderMap();
+  geoPromise=(async()=>{
+    try{const res=await fetch('area-geometries.json',{cache:'no-cache',credentials:'omit'});if(!res.ok)throw Error('No disponible');
+      geoEntries=validateGeometries(await res.json());geoState='ready';geoError='';
+    }catch{geoEntries={};geoState='error';geoError='No se pudieron cargar las geometrías de referencia. No se dibujan límites inferidos.'}
+    finally{geoPromise=null;if(page===4)renderMap()}
+  })();
+  return geoPromise;
+}
+function fitBounds(bounds,zoom=1){
+  const [w,s,e,n]=bounds,cx=(w+e)/2,cy=(s+n)/2,c=Math.cos(cy*Math.PI/180);
+  const xspan=Math.max((e-w)*c,.00015),yspan=Math.max(n-s,.00015),padding=45;
+  const scale=Math.min((mapWidth-2*padding)/xspan,(mapHeight-2*padding)/yspan)*zoom;
+  const project=(x,y)=>[(x-cx)*c*scale+mapWidth/2,(cy-y)*scale+mapHeight/2];
+  return {bounds:[cx-mapWidth/(2*c*scale),cy-mapHeight/(2*scale),cx+mapWidth/(2*c*scale),cy+mapHeight/(2*scale)],project,scale};
+}
+function getMapModel(){
+  const requested=[...selected],known=requested.filter(id=>Object.hasOwn(geoEntries,id)),missing=requested.filter(id=>!Object.hasOwn(geoEntries,id));
+  const all=Object.keys(geoEntries),municipal=geoEntries.MUNICIPIO?.bounds||null;
+  const scope=known.length?unionBounds(known.map(id=>geoEntries[id].bounds)):municipal||unionBounds(Object.values(geoEntries).map(x=>x.bounds));
+  const signature=JSON.stringify(requested.sort());
+  if(signature!==mapSignature){mapSignature=signature;mapZoom=1;mapContextSignature=''}
+  return {requested,known,missing,all,scope,municipal,fit:scope?fitBounds(scope,mapZoom):null};
+}
+function shapePath(shape,project){
+  const p=(pt)=>project(pt[0],pt[1]).map(n=>n.toFixed(2)).join(' ');
+  return shape.coordinates.map(poly=>poly.map(ring=>ring.map((pt,i)=>(i?'L':'M')+p(pt)).join(' ')+' Z').join(' ')).join(' ');
+}
+function boundsIntersect(a,b){return a[0]<=b[2]&&a[2]>=b[0]&&a[1]<=b[3]&&a[3]>=b[1]}
+function mapLabel(id){return areaMap.get(id)?.name||id}
+function mapShapes(model){
+  if(!model.fit)return '';
+  const {project,bounds}=model.fit,focus=new Set(model.known),paths=[],labels=[];
+  const ids=model.all.filter(id=>boundsIntersect(geoEntries[id].bounds,bounds));
+  ids.sort((a,b)=>(a==='MUNICIPIO'?-4:focus.has(a)?4:0)-(b==='MUNICIPIO'?-4:focus.has(b)?4:0));
+  for(const id of ids){
+    const x=geoEntries[id],chosen=focus.has(id),isMunicipal=id==='MUNICIPIO',label=mapLabel(id);
+    // All coordinates derive exclusively from validated reference geometry or its stated extent.
+    const [left,top]=project(x.bounds[0],x.bounds[3]),[right,bottom]=project(x.bounds[2],x.bounds[1]),w=right-left,h=bottom-top;
+    const color=chosen?'#ae5e3b':isMunicipal?'#698f73':'#8ca58d',fill=chosen?'#d99263':isMunicipal?'#dfead7':'#ceddc5';
+    const attributes=' class="'+(isMunicipal?'map-municipal':'map-shape')+'" stroke="'+color+'" stroke-width="'+(chosen?2.3:isMunicipal?1.8:1)+'" fill="'+(x.geometry?fill:'none')+'" fill-opacity="'+(chosen?.62:isMunicipal?.44:.68)+'" '+(x.geometry?'fill-rule="evenodd"':'stroke-dasharray="6 4"')+(isMunicipal?'':' tabindex="0" role="button" aria-label="'+esc(label+(chosen?', deseleccionar':', seleccionar'))+'" onclick="toggleArea(\''+id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();toggleArea(\''+id+'\')}"');
+    const title='<title>'+esc(label+' · '+x.precision+(x.geometry?'':' · extensión, no límite'))+'</title>';
+    if(x.geometry)paths.push('<path data-area="'+esc(id)+'" d="'+shapePath(x.geometry,project)+'"'+attributes+'>'+title+'</path>');
+    else paths.push('<rect data-area="'+esc(id)+'" x="'+left.toFixed(2)+'" y="'+top.toFixed(2)+'" width="'+w.toFixed(2)+'" height="'+h.toFixed(2)+'"'+attributes+'>'+title+'</rect>');
+    const mx=(left+right)/2,my=(top+bottom)/2;
+    if(!isMunicipal&&(chosen||!model.requested.length&&w>52&&h>25)&&mx>20&&mx<mapWidth-20&&my>16&&my<mapHeight-16)
+      labels.push('<text x="'+mx.toFixed(1)+'" y="'+my.toFixed(1)+'" text-anchor="middle" class="map-label'+(chosen?' map-label-selected':'')+'">'+esc(chosen?label.length>27?id:label:id)+'</text>');
+  }
+  const lines=Array.from({length:9},(_,i)=>'<path d="M'+i*90+' 0V470" stroke="#d7e3d3" stroke-width=".8"/>').join('')+Array.from({length:6},(_,i)=>'<path d="M0 '+i*94+'H720" stroke="#d7e3d3" stroke-width=".8"/>').join('');
+  const pxPerKm=model.fit.scale/111.2,km=pxPerKm<32?5:pxPerKm>260?.25:pxPerKm>145?.5:1,len=pxPerKm*km;
+  return '<svg viewBox="0 0 720 470" role="img" aria-label="Plano geográfico de Boadilla, '+esc(model.known.length?model.known.map(mapLabel).join(', '):'vista general')+'" data-map-bounds="'+bounds.map(n=>n.toFixed(6)).join(',')+'"><defs><clipPath id="map-clip"><rect width="720" height="470"/></clipPath></defs><rect width="720" height="470" fill="#ecf1e7"/>'+lines+'<g clip-path="url(#map-clip)">'+paths.join('')+labels.join('')+'</g><g transform="translate(674 30)" fill="#315744"><path d="M0 25V5M-6 14 0 2l6 12z" fill="#315744" stroke="#315744" stroke-width="1.7"/><text x="0" y="-3" text-anchor="middle" font-size="12" font-weight="800">N</text></g><g transform="translate(22 443)"><path d="M0 -4V4M0 0H'+len.toFixed(1)+'m0 -4V4" stroke="#3a5a43" stroke-width="2"/><text x="'+(len/2).toFixed(1)+'" y="-8" text-anchor="middle" font-size="12" fill="#385641" font-weight="700">'+String(km).replace('.',',')+' km aprox.</text></g></svg>';
+}
+function setMapZoom(direction){mapZoom=Math.min(6,Math.max(.5,mapZoom*(direction>0?1.35:1/1.35)));mapContextSignature='';renderMap()}
+function resetMapZoom(){mapZoom=1;mapContextSignature='';renderMap()}
+function mapContext(){
+  const model=getMapModel();
+  if(!model.fit)return;
+  mapContextSignature=model.fit.bounds.map(n=>n.toFixed(6)).join(',');renderMap();
+}
+function renderMap(){
+  const model=getMapModel();$('resultsCount').textContent=model.requested.length?model.known.length+' / '+model.requested.length+' en el mapa':'Vista general';
+  if(geoState==='idle'||geoState==='loading'){$('out').innerHTML='<article class="card map-card"><h3>Plano de Boadilla</h3><p role="status">Cargando geometrías oficiales de referencia…</p></article>';return}
+  if(!model.fit){
+    $('out').innerHTML='<article class="card map-card"><h3>Plano de Boadilla</h3><p class="map-alert">'+esc(geoError||'No hay geometrías de referencia disponibles.')+'</p><button class="btn" onclick="loadGeometries()">Volver a cargar</button><p>'+link('https://www.comunidad.madrid/servicios/urbanismo-medio-ambiente/sistema-informacion-territorial-visor-sit','Consultar planeamiento oficial')+'</p></article>';return;
+  }
+  const unknown=model.missing.length?'<div role="status" class="map-alert">Sin geometría disponible para '+esc(model.missing.map(mapLabel).join(', '))+'. '+(model.known.length?'Se ajusta la vista únicamente a los ámbitos disponibles.':'Se muestra la vista municipal de referencia; no se ha inventado un área.')+'</div>':'';
+  const extentCount=model.all.filter(id=>id!=='MUNICIPIO'&&areaMap.has(id)).length;
+  const geometryCount=model.all.filter(id=>id!=='MUNICIPIO'&&areaMap.has(id)&&geoEntries[id].geometry).length;
+  const selectedSummary=model.requested.length?(model.known.length?'Encuadre de '+esc(model.known.map(mapLabel).join(' · ')):'Vista municipal de referencia'):'Vista general de Boadilla';
+  const covered=model.requested.length?model.known:model.all.filter(id=>id==='MUNICIPIO'||areaMap.has(id));
+  const linkRows=[];const seen=new Set;
+  for(const id of covered){const x=geoEntries[id];if(!x||seen.has(x.source))continue;seen.add(x.source);linkRows.push('<li><a href="'+esc(x.source)+'" target="_blank" rel="noopener noreferrer">'+esc(x.precision)+' · '+esc(mapLabel(id))+' ↗</a></li>')}
+  const bbox=model.fit.bounds.map(n=>n.toFixed(6)).join(',');
+  const externalOn=mapContextSignature===bbox;
+  const context=externalOn?'<div class="map-osm"><iframe title="Mapa de calles de OpenStreetMap para el mismo encuadre" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox='+esc(bbox)+'&amp;layer=mapnik"></iframe></div><p class="map-note">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Cartografía contextual; el encuadre puede variar con la pantalla.</p>':'';
+  const contextButton='<button class="btn" onclick="mapContext()">'+(externalOn?'Mapa de calles cargado':'Ver mapa de calles (OpenStreetMap)')+'</button>';
+  $('out').innerHTML='<article class="card map-card"><h3>Plano de Boadilla · '+selectedSummary+'</h3><p>El mapa ajusta automáticamente el encuadre a la unión de los ámbitos seleccionados que tienen geometría o extensión documentada. Pulsa un ámbito dibujado para seleccionarlo o quitarlo.</p>'+unknown+'<div class="map-toolbar"><button class="btn" onclick="setMapZoom(1)" aria-label="Acercar mapa">＋ Acercar</button><button class="btn" onclick="setMapZoom(-1)" aria-label="Alejar mapa">− Alejar</button><button class="btn" onclick="resetMapZoom()">Ajustar selección</button></div><div class="map-canvas" id="map">'+mapShapes(model)+'</div><div class="map-legend"><span class="map-key"><i class="map-swatch selected"></i> Seleccionado</span><span class="map-key"><i class="map-swatch"></i> Contorno de referencia</span><span class="map-key"><i class="map-swatch extent"></i> Extensión sin límite exacto</span></div><p class="map-note">Encuadre disponible para '+extentCount+' ámbitos del catálogo; '+geometryCount+' con contorno de referencia. Los recuadros discontinuos son aproximados y no equivalen a los límites del ámbito. Plano informativo, no delimitación urbanística legal ni catastral.</p><p class="map-note">Cartografía vectorial: Comunidad de Madrid (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), simplificada para visualización. Encuadres aproximados: plano O.5 del Ayuntamiento de Boadilla.</p><details class="map-source"><summary>Procedencia cartográfica</summary><ul>'+linkRows.join('')+'</ul></details><div class="card-footer">'+contextButton+link('https://www.comunidad.madrid/servicios/urbanismo-medio-ambiente/sistema-informacion-territorial-visor-sit','Visor oficial de planeamiento')+'</div><p class="map-note">El plano local no solicita mapas externos. Si activas las calles, OpenStreetMap recibirá una solicitud desde tu navegador.</p>'+context+'</article>';
+}
+
 const rawFeed='https://raw.githubusercontent.com/morpheus117/Boadar/main/radar-feed.json';
 const cacheKey='boadar-public-validated-feed-v3';
 // All raw records are validated before being rendered. Automatic results are neutral:
