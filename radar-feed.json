@@ -1,32 +1,1037 @@
 {
   "statuses": {
-    "BOE": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer comprobado",
-    "BOCM": "RSS oficial consultado; coincidencias en las descripciones: 0"
+    "BOE": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer no confirmado",
+    "BOCM": "RSS oficial consultado; coincidencias en las descripciones: 0",
+    "Tablón": "Anuncios visibles y periodos, sin anexos; 51 entradas leídas, 5 coincidencias",
+    "Urbanismo": "Índice/titulares municipales, sin anexos; 17 entradas leídas, 16 coincidencias; 1 páginas no verificadas",
+    "Plenos": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 231 entradas leídas, 6 coincidencias; 222 documentos o páginas pendientes",
+    "Junta": "No se pudo verificar estructura/lectura de la fuente",
+    "Presupuestos": "Índice/titulares municipales, sin anexos; 1 entradas leídas, 1 coincidencias",
+    "Noticias municipales": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 1 coincidencias",
+    "Transparencia": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 páginas no verificadas",
+    "Movilidad municipal": "Índice/titulares municipales, sin anexos; 6 entradas leídas, 4 coincidencias",
+    "EMSV": "Promociones e hitos, sin listados personales; 3 entradas leídas, 3 coincidencias",
+    "Ambiente": "Índices ambientales, sin anexos; 86 entradas leídas, 1 coincidencias; 1 páginas no verificadas",
+    "Comunidad de Madrid": "Hemeroteca oficial, primera página de resultados; 12 entradas leídas, 4 coincidencias",
+    "PLACSP": "Primera página Atom nacional, no archivo completo; 265 entradas leídas, 0 coincidencias",
+    "Madrid (contratación)": "Primera página Atom regional; 30 entradas leídas, 0 coincidencias",
+    "Sumarios BOCM": "RSS de sumarios (metadatos); 20 entradas leídas, 0 coincidencias"
   },
   "source_states": {
     "BOE": {
-      "status": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer comprobado",
+      "status": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer no confirmado",
       "outcome": "ok",
-      "checked_at": "2026-12-22T20:06:08+00:00",
-      "last_success": "2026-12-22T20:06:08+00:00",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
       "last_issue": "2026-12-22"
     },
     "BOCM": {
       "status": "RSS oficial consultado; coincidencias en las descripciones: 0",
       "outcome": "ok",
-      "checked_at": "2026-12-22T20:06:08+00:00",
-      "last_success": "2026-12-22T20:06:08+00:00",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": "2026-12-22"
+    },
+    "Tablón": {
+      "status": "Anuncios visibles y periodos, sin anexos; 51 entradas leídas, 5 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": "2026-12-22"
+    },
+    "Urbanismo": {
+      "status": "Índice/titulares municipales, sin anexos; 17 entradas leídas, 16 coincidencias; 1 páginas no verificadas",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": null
+    },
+    "Plenos": {
+      "status": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 231 entradas leídas, 6 coincidencias; 222 documentos o páginas pendientes",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": "2026-12-18"
+    },
+    "Junta": {
+      "status": "No se pudo verificar estructura/lectura de la fuente",
+      "outcome": "error",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:19:41+00:00",
+      "last_issue": "2026-12-11"
+    },
+    "Presupuestos": {
+      "status": "Índice/titulares municipales, sin anexos; 1 entradas leídas, 1 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": null
+    },
+    "Noticias municipales": {
+      "status": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 1 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": null
+    },
+    "Transparencia": {
+      "status": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 páginas no verificadas",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": null
+    },
+    "Movilidad municipal": {
+      "status": "Índice/titulares municipales, sin anexos; 6 entradas leídas, 4 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": null
+    },
+    "EMSV": {
+      "status": "Promociones e hitos, sin listados personales; 3 entradas leídas, 3 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": null
+    },
+    "Ambiente": {
+      "status": "Índices ambientales, sin anexos; 86 entradas leídas, 1 coincidencias; 1 páginas no verificadas",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": null
+    },
+    "Comunidad de Madrid": {
+      "status": "Hemeroteca oficial, primera página de resultados; 12 entradas leídas, 4 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": null
+    },
+    "PLACSP": {
+      "status": "Primera página Atom nacional, no archivo completo; 265 entradas leídas, 0 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": "2026-12-21"
+    },
+    "Madrid (contratación)": {
+      "status": "Primera página Atom regional; 30 entradas leídas, 0 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
+      "last_issue": "2026-12-22"
+    },
+    "Sumarios BOCM": {
+      "status": "RSS de sumarios (metadatos); 20 entradas leídas, 0 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-22T20:21:25+00:00",
+      "last_success": "2026-12-22T20:21:25+00:00",
       "last_issue": "2026-12-22"
     }
   },
-  "docs": [],
+  "source_urls": {
+    "BOE": "https://www.boe.es/diario_boe/",
+    "BOCM": "https://www.bocm.es/",
+    "Tablón": "https://carpetaciudadano.aytoboadilla.org/eAdmin/Tablon.do?action=verAnuncios",
+    "Urbanismo": "https://ayuntamientoboadilladelmonte.org/tu-ayuntamiento/servicios-y-areas-municipales/urbanismo",
+    "Plenos": "https://ayuntamientoboadilladelmonte.org/tu-ayuntamiento/gobierno-municipal/los-plenos/actas-municipales",
+    "Junta": "https://ayuntamientoboadilladelmonte.org/tu-ayuntamiento/gobierno-municipal/junta-de-gobierno-local",
+    "Presupuestos": "https://ayuntamientoboadilladelmonte.org/presupuestos-municipales",
+    "Noticias municipales": "https://ayuntamientoboadilladelmonte.org/boadilla-actualidad/noticias",
+    "Transparencia": "https://ayuntamientoboadilladelmonte.org/portal-de-transparencia",
+    "Movilidad municipal": "https://ayuntamientoboadilladelmonte.org/tu-ayuntamiento/servicios-y-areas-municipales/movilidad",
+    "EMSV": "https://www.emsv.es/Vivienda/enCurso.html",
+    "Ambiente": "https://www.comunidad.madrid/medio-ambiente/documentos-fase-consultas-evaluacion-ambiental-estrategica",
+    "Comunidad de Madrid": "https://www.comunidad.madrid/hemeroteca?qt=Boadilla%20del%20Monte",
+    "PLACSP": "https://contrataciondelsectorpublico.gob.es/sindicacion/sindicacion_643/licitacionesPerfilesContratanteCompleto3.atom",
+    "Madrid (contratación)": "https://contratos-publicos.comunidad.madrid/feed/licitaciones2",
+    "Sumarios BOCM": "https://www.bocm.es/sumarios.rss"
+  },
+  "scan_state": {
+    "Tablón": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "3960b2633d80b428"
+      ]
+    },
+    "Urbanismo": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "296beed4377a05e2",
+        "cb29490b59f13b7d"
+      ]
+    },
+    "Plenos": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "25aa0f8fdf5d9c64",
+        "cb1e072ada10fdc7",
+        "dbfb5f265829658d"
+      ]
+    },
+    "Junta": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "85e23d7ae815e1ed"
+      ]
+    },
+    "Presupuestos": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "382c9d8e35f5e079"
+      ]
+    },
+    "Noticias municipales": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "301bf01b69028a7b"
+      ]
+    },
+    "Transparencia": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "409a022a9a0a924c",
+        "4547f85e544f68ce",
+        "7bd6de74c87d85fd"
+      ]
+    },
+    "Movilidad municipal": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "cb413c4fe3f5de28"
+      ]
+    },
+    "EMSV": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "d30f0ad4f9c13ef3"
+      ]
+    },
+    "Ambiente": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "23982cd182a46523",
+        "e1bb785ba2a03ade"
+      ]
+    },
+    "Comunidad de Madrid": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "69ca395eaa20dac9"
+      ]
+    },
+    "PLACSP": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "bfb5a1d9e523fc5b"
+      ]
+    },
+    "Madrid (contratación)": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "4b1a385723d9d458"
+      ]
+    },
+    "Sumarios BOCM": {
+      "baseline_ready": true,
+      "verified_pages": [
+        "1bd51c7e8d13078a"
+      ]
+    }
+  },
+  "docs": [
+    {
+      "key": "WEB-f58b52b9b5b7a8037050",
+      "source": "Movilidad municipal",
+      "url": "https://ayuntamientoboadilladelmonte.org/cuestionarios-plan-de-movilidad-urbana-sostenible-pmus",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "1d76872987b1e00e031b500bedbeaefce9918cbbe9edb296be0b3df21659bcb1",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-f16dca767117f960493c",
+      "source": "Plenos",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/acta_extra_3_nov.pdf",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "2c3b7364e9fc802ee3a5e1997c20ec70a5e23fd56c284deefbd1e42e80ba49ba",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-ed8ec86e8c9c16a7c6e6",
+      "source": "Movilidad municipal",
+      "url": "https://ayuntamientoboadilladelmonte.org/tu-ayuntamiento/servicios-y-areas-municipales/movilidad",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "d3033f6bf127664b2896b27c55f9b7f54e6220ca779e7cf4194e39243e7b0455",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-d97fe26af5f27bfeec73",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/bocm-20261107-22.pdf",
+      "title": "Plan especial · Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "adbbb5ce8e625af73d15760da77b74fe72daeaaa5f45a19371a79bf02600c262",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-d2fe813cafc183e8a86c",
+      "source": "Tablón",
+      "url": "https://carpetaciudadano.aytoboadilla.org/eAdmin/Tablon.do?action=verAnuncio&id=2E150C98CE818047",
+      "title": "Plan especial · Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "de3b1729d9c283a5df2d22f00645b2f80a150d67d94ae6d4c4a3b123f2883ab5",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-d0a920b356da0b05038d",
+      "source": "Plenos",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/acta_14_octubre.pdf",
+      "title": "Movilidad e infraestructuras · Valenoso",
+      "day": null,
+      "areas": [
+        "Valenoso"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "130d5982b15d665c37d24a6020c95f9f4d24dabde2357f7fe979c694a3ebe8fa",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-cf2aa227c726a1595046",
+      "source": "Transparencia",
+      "url": "https://ayuntamientoboadilladelmonte.org/sentencias-sobre-el-nuevo-plan-general-de-ordenacion-urbana",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "5e90997252dfb3f122535faf988fa5e2c02aba318d8c98fb28ea8524c71c11fb",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-cb8a842aa8ef8fe71de1",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/planeamiento-de-desarrollo-del-pgou",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "48bbdd9e410094427ccbd568c2ef65eff2f696ccd02c5160697c3aefb2d63f06",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-c16bd4c8ae33370f4806",
+      "source": "Comunidad de Madrid",
+      "url": "https://www.comunidad.madrid/noticias/2026/05/24/comunidad-madrid-cede-boadilla-monte-maqueta-historica-palacio-infante-don-luis-su-exposicion-permanente",
+      "title": "Urbanismo y vivienda · Palacio",
+      "day": null,
+      "areas": [
+        "Palacio"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "3a2d1064a26b630c6eb3e408cae5d71086af14af1324c184875285727508d923",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-b0a476585444a34bfefc",
+      "source": "Movilidad municipal",
+      "url": "https://ayuntamientoboadilladelmonte.org/portal-de-transparencia/plan-de-movilidad-urbana-sostenible",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "dd2ed6cb7fe6dff2ed791ea0f8feeaa5ff994f92b47973ee5dbadcf05e3f4ca9",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-a8116b13614bdecbf0e9",
+      "source": "Plenos",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/23_octubre_extra.pdf",
+      "title": "Ambiente y arbolado · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Ambiente y arbolado",
+      "content_hash": "6a3205e915489255e73afc1f9d50ca0867c080b88ce5ae0ef21b51b7c5a1956f",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-a782c4fbeb3ad800eccb",
+      "source": "Tablón",
+      "url": "https://carpetaciudadano.aytoboadilla.org/eAdmin/Tablon.do?action=verAnuncio&id=D6EBA7A2850C2E49",
+      "title": "Aprobación definitiva · Urbanismo y vivienda · Área Sur 1, AD-1 · Sureste Prado del Espino",
+      "day": null,
+      "areas": [
+        "Área Sur 1",
+        "AD-1 · Sureste Prado del Espino"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "37ab41dd985a2a43b36820e6009c094da7f57d88e17240bcc46cc1fb2881ce3d",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-a2fe7913447848088807",
+      "source": "Plenos",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/extracto_20_nov.pdf",
+      "title": "Ambiente y arbolado · Los Fresnos (sin subámbito precisado), Monte de Boadilla",
+      "day": null,
+      "areas": [
+        "Los Fresnos (sin subámbito precisado)",
+        "Monte de Boadilla"
+      ],
+      "topic": "Ambiente y arbolado",
+      "content_hash": "a192397aa8743ac69ebe576a2898e9a832dcf982731f92f697ee0f6dc6a41c4a",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-a06c8e255acb2dc3018a",
+      "source": "Tablón",
+      "url": "https://carpetaciudadano.aytoboadilla.org/eAdmin/Tablon.do?action=verAnuncio&id=15E27B4A6748E447",
+      "title": "Ambiente y arbolado · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Ambiente y arbolado",
+      "content_hash": "22b4985051839181c51f5904809974a784e79d4dcb8b4d12bbb6b9ede86c97b0",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-9f65c65d0bd88ea21ea5",
+      "source": "Plenos",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/acta_extra_23_oct.pdf",
+      "title": "Ambiente y arbolado · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Ambiente y arbolado",
+      "content_hash": "7a278486b79564f10ada7d0bb1a7aa028be6f4c3fb0eb012c1597b54a231e42a",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-9b7570247611fedde8af",
+      "source": "Comunidad de Madrid",
+      "url": "https://www.comunidad.madrid/noticias/2020/02/22/renovaremos-asfaltado-aceras-250-kilometros-calles-boadilla-monte",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "93a4f95766d21b65092677390c4a9e253b76f0ae6bc88e16ead3d48796afd81d",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-9a065120edc08fa2c225",
+      "source": "Movilidad municipal",
+      "url": "https://ayuntamientoboadilladelmonte.org/preguntas-y-respuestas-movilidad",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "be2c1bc028e9087997875662c890d86da50e601ef3db187e0b2120f6cd5650e0",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-8e739ba0103aa816bde4",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/plan-general-de-ordenacion-urbana-2015",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "274184c8174feaa8f1c6dc166ef939432c6edf5461f8692b229da057c6579110",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-8a295179748f86976cc8",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/tu-ayuntamiento/servicios-y-areas-municipales/urbanismo",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "37bf3426ee4636005c42ec8b72f5afd00f67d9620b00b4ba75b62a8420e36f43",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-87a311af6d41f9c40ab9",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/informacion-general-de-urbanismo",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "8228422902e6dc5ddb9462560a394b37af599668694a4bf3f71c5d42868dc1a7",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-844b10589ccc7e8349fc",
+      "source": "Junta",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/estracto_26_junta.pdf",
+      "title": "Movilidad e infraestructuras · Parque Boadilla, Servicios carreteras",
+      "day": null,
+      "areas": [
+        "Parque Boadilla",
+        "Servicios carreteras"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "7a3455c62fb605cd1250f2169af047af8a53499ecee8d161fb3503658b15d974",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-84246fbcde74012c82e8",
+      "source": "Comunidad de Madrid",
+      "url": "https://www.comunidad.madrid/noticias/2026/05/08/comunidad-madrid-abrira-11-mayo-plazo-inscripcion-524-viviendas-plan-vive-boadilla-monte",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "4ee93a2c3ff5285ae7f17dc0a45575199cb93b3f4357754608953f1eea771a43",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-836c3a827c1db3b7d820",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/bocm-20260624-50_aprobacion_inicial_plan_especial_au2.pdf",
+      "title": "Aprobación inicial · Urbanismo y vivienda · Viñas Viejas, AU-2 · Calle Miguel Ángel Cantero Oliva",
+      "day": null,
+      "areas": [
+        "Viñas Viejas",
+        "AU-2 · Calle Miguel Ángel Cantero Oliva"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "443339d1a4ecdd210dcf4eb1c73cde91adca26d447cc03a1e72f4284962b6a10",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-7f40cc602e99d0e91184",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/preguntas-y-respuestas-urbanismo",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "b3e3ec308e02b9df59aad18a3d619eb3474e06a7743d61dc8123e13facf495f6",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-7f30f83fdcc8d361c106",
+      "source": "Transparencia",
+      "url": "https://ayuntamientoboadilladelmonte.org/portal-de-transparencia/plan-de-movilidad-urbana-sostenible",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "dd2ed6cb7fe6dff2ed791ea0f8feeaa5ff994f92b47973ee5dbadcf05e3f4ca9",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-7e4683050cad960ed688",
+      "source": "Comunidad de Madrid",
+      "url": "https://www.comunidad.madrid/noticias/2025/07/17/comunidad-madrid-entregara-524-viviendas-proximo-verano-primera-promocion-plan-vive-boadilla-monte",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "39f6d269be431cc6ca3adceb2509af48ea018bf716d81aa0bfffa1841b0eee12",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-78fac7e0b6d6259c96e2",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/bocm-aprobacion_definitiva_proyecto_modificacion_reparcelacion_ad-5.pdf",
+      "title": "Aprobación definitiva · Urbanismo y vivienda · Montepríncipe, Hospital (Montepríncipe), AD-5 · Dotacional Montepríncipe",
+      "day": null,
+      "areas": [
+        "Montepríncipe",
+        "Hospital (Montepríncipe)",
+        "AD-5 · Dotacional Montepríncipe"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "04ccb6931a2f2cb560187bd2d6156c7d6a9420f88a56677b23591ea13eb1d3c3",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-78b0481c5b3f00a7eb84",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/bocm-aprobacion_inicial_ad-1.pdf",
+      "title": "Aprobación inicial · Urbanismo y vivienda · Área Sur 1, AD-1 · Sureste Prado del Espino",
+      "day": null,
+      "areas": [
+        "Área Sur 1",
+        "AD-1 · Sureste Prado del Espino"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "84adeb0568e7e58598d1e15e5d59c9f917885d3bf7a1011eb18c8072970d3250",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-78202c7ee704cd36e148",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sentencias-sobre-el-nuevo-plan-general-de-ordenacion-urbana",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "574f6fa002e5d1c5ed2996bb115970da8b18a07fb1e34896de1edb07273f2d36",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-734c5721b3e4f37488f9",
+      "source": "Junta",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/junta_11_dic.pdf",
+      "title": "Movilidad e infraestructuras · Montepríncipe, Valenoso",
+      "day": null,
+      "areas": [
+        "Montepríncipe",
+        "Valenoso"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "05941b6f9fde2589bbffdabfedb4ec70928384671e1c955cab8f5f0b7f5a3295",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-70db1c9e129e6ba47642",
+      "source": "EMSV",
+      "url": "https://www.emsv.es/Vivienda/intenCurso/9viviendasenalquiler.html",
+      "title": "Resultados de sorteo · Urbanismo y vivienda · Polígono B",
+      "day": null,
+      "areas": [
+        "Polígono B"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "7addd17bd5021a480527b67003085e04726fe07dc9e7cb46a96adc760bb67fca",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-6d115f87e7f4b9a8cfdf",
+      "source": "EMSV",
+      "url": "https://www.emsv.es/Vivienda/intenCurso/108viviendas.html",
+      "title": "Resultados de sorteo · Urbanismo y vivienda · Valenoso",
+      "day": null,
+      "areas": [
+        "Valenoso"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "cff972aa262a1c963e7b6791962d357459be6adc4331d6fb2cd314d22bbd2635",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-648e1307130ab1c4b721",
+      "source": "Noticias municipales",
+      "url": "https://ayuntamientoboadilladelmonte.org/boadilla-actualidad/noticias/adjudicadas-por-sorteo-104-viviendas-con-proteccion-publica-en-regimen",
+      "title": "Resultados de sorteo · Urbanismo y vivienda · Valenoso",
+      "day": null,
+      "areas": [
+        "Valenoso"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "d95da335ae598e1cc1f50d6be0538812841ab567ec0c5fd931a8683c98926706",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-6014093945d933db6943",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/bocm_aprobdef_plan_especial_ad-1.pdf",
+      "title": "Plan especial · Urbanismo y vivienda · Área Sur 1, AD-1 · Sureste Prado del Espino",
+      "day": null,
+      "areas": [
+        "Área Sur 1",
+        "AD-1 · Sureste Prado del Espino"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "cece4570ed7ded074c2943cc839868ee960cf0792c746e0acbdbe98db77dc1ae",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-5fff5bd50466f985c841",
+      "source": "Tablón",
+      "url": "https://carpetaciudadano.aytoboadilla.org/eAdmin/Tablon.do?action=verAnuncio&id=84576914776EF54A",
+      "title": "Ambiente y arbolado · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Ambiente y arbolado",
+      "content_hash": "c24b31e1382ebe7d59f6ba4722c78cff04d91f64377815fda0a78402c1d85b2f",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-56e2403fa13e796a43c7",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/boadilla-actualidad/noticias/punto-de-finalizar-las-obras-de-remodelacion-de-la-avenida-monte",
+      "title": "Obras · Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "17d7f42fb5d5a45a709badb93adaa28816ba80708e88aef9612191ed4338fa13",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-54dd9dad6f1b4452a08b",
+      "source": "Junta",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/junta_3_dic.pdf",
+      "title": "Urbanismo y vivienda · Prado del Espino (UR-7), Valdecabañas",
+      "day": null,
+      "areas": [
+        "Prado del Espino (UR-7)",
+        "Valdecabañas"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "02cc7a9d9ddb50fb2a267bc169a3937d6b0388c28e2a87992a4e3ca7b568aa0c",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-4081b1e1a93becbc321c",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/bocm-20240829-27.pdf",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "c090c16af478f95c3d69b9484079cb72223a87c08bd42e246807186ef6142b35",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-3de6844d6c457498fcbb",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/anuncio_bcm_y_documento_tecnico.pdf",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "c062217027c5b0d9c7cf3a56ee1d0acf8b4d2e4a19b740cad20b5452f08cb1bc",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-3d1c78f782b5ecd40ac7",
+      "source": "Ambiente",
+      "url": "https://www.comunidad.madrid/transparencia/sia-26129-plan-especial-redes-publicas-calle-miguel-angel-cantero-oliva-boadilla-del-monte",
+      "title": "Plan especial · Urbanismo y vivienda · Viñas Viejas, AU-2 · Calle Miguel Ángel Cantero Oliva",
+      "day": null,
+      "areas": [
+        "Viñas Viejas",
+        "AU-2 · Calle Miguel Ángel Cantero Oliva"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "076ce1b222b2b44ce337bc43b4a9cd83d38cc622737adec1bec4f230cf8cb732",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-2f7ee086b2c5864b2366",
+      "source": "Presupuestos",
+      "url": "https://ayuntamientoboadilladelmonte.org/presupuesto-2026",
+      "title": "Documentación presupuestaria · Todo el municipio",
+      "day": null,
+      "areas": [
+        "Todo el municipio"
+      ],
+      "topic": "Documentación presupuestaria",
+      "content_hash": "a3c369e65514705f6576faf5139a87c1fe70d6c25123b551d585831e8e547f30",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-2a432d88768a6570aa85",
+      "source": "Plenos",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/pleno_noviemb_re.pdf",
+      "title": "Ambiente y arbolado · Los Fresnos (sin subámbito precisado), Monte de Boadilla",
+      "day": null,
+      "areas": [
+        "Los Fresnos (sin subámbito precisado)",
+        "Monte de Boadilla"
+      ],
+      "topic": "Ambiente y arbolado",
+      "content_hash": "b0dd6902d37762b79fdd97f115c2a728084a4392ba8ea8ec91c44b9ad20b2e14",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-21f3f78195ea9c2f7ef1",
+      "source": "EMSV",
+      "url": "https://www.emsv.es/Vivienda/intenCurso/158viviendas.html",
+      "title": "Resultados de sorteo · Urbanismo y vivienda · Valenoso",
+      "day": null,
+      "areas": [
+        "Valenoso"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "b8a039d14c60c8bb0b0fc4de543bab0b461475b8386dbc6082df8247f7275548",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-1a80b17d3d7b80bb87ef",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/boadilla-actualidad/noticias/nuevo-pavimento-e-iluminacion-en-el-camino-que-une-francisco-de",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "e6ed4c13b6236248d19a0a4ac8a392f8a22296dbad19a9dc5308a14a13ce8898",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-19c15de61295bcd98468",
+      "source": "Tablón",
+      "url": "https://carpetaciudadano.aytoboadilla.org/eAdmin/Tablon.do?action=verAnuncio&id=15593BE73F8A144A",
+      "title": "Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "9483ab85194603ff9e91c4787d3e496639f0dbc5525e2cea49a4cbdd702d0c2a",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-195602bbd3c5d41e31f9",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/bocm_estudio_de_detalle_vinas_viejas.pdf",
+      "title": "Urbanismo y vivienda · Viñas Viejas, AD-4 · Naves Viñas Viejas",
+      "day": null,
+      "areas": [
+        "Viñas Viejas",
+        "AD-4 · Naves Viñas Viejas"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "ed1a066665684b43e41e9a1a8c01583930876b690eba5ce1eb8085e1cdccca4c",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-0b42bb1bc929efd0ae13",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/informacion-publica-peri-del-suelo-urbano-consolidado-ad-5-dotacional-monteprincipe",
+      "title": "Información pública · Urbanismo y vivienda · Hospital (Montepríncipe), AD-5 · Dotacional Montepríncipe",
+      "day": null,
+      "areas": [
+        "Hospital (Montepríncipe)",
+        "AD-5 · Dotacional Montepríncipe"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "0a8349c1a7c49fd59174a2402551e73a5a1477b969bb1f90e1c9bdcd2313b0a4",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    },
+    {
+      "key": "WEB-09471c7fa667d66c55bd",
+      "source": "Urbanismo",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/bocm-inf_publica_decision_municipal_ley_2_2026.pdf",
+      "title": "Información pública · Urbanismo y vivienda · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Urbanismo y vivienda",
+      "content_hash": "fdd52acf67c4f761fde3224817051ae911cf09ba6c164962e65c0526409356e2",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
+      "revision": 1
+    }
+  ],
+  "coverage_version": 3,
   "boe_verified_days": [
-    "2026-12-21",
     "2026-12-22"
   ],
   "day": "2026-12-22",
   "partial": true,
-  "status": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer comprobado",
-  "checked": "2026-12-22T20:06:08+00:00",
-  "edition": "2c15c9309ded"
+  "status": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer no confirmado",
+  "checked": "2026-12-22T20:21:25+00:00",
+  "edition": "96c1b454a7e9"
 }

@@ -1,0 +1,43 @@
+import datetime as dt, json
+from collectors import *
+D=dt.date(2026,12,22)
+NOW='2026-12-22T21:00:00+00:00'
+def rule(text,municipal=False):
+ t=norm(text)
+ if not municipal and 'boadilla' not in t:return [],None
+ if 'vivienda' in t or 'urbanismo' in t or 'plan especial' in t:
+  return ['Valenoso'] if 'valenoso' in t else ['Ámbito no determinado'],'Urbanismo y vivienda'
+ return [],None
+def fixture_tab(period):
+ return f'''<html><section id="content"><table><tr><td><a href="./Tablon.do?action=verAnuncio&id=ABCD1234567890AB">Ver</a></td><td>Información pública de vivienda en Valenoso</td><td>Periodo: {period}</td></tr><tr><td><a href="./Tablon.do?action=verAnuncio&id=ABCD1234567890AC">Ver</a></td><td>Admitidos en sorteo de viviendas. Nombre privado: XXX</td><td>Periodo: 22/12/2026</td></tr></table></section></html>'''.encode()
+T=SOURCE_URLS['Tablón']
+def get1(u):
+ if u==T:return fixture_tab('22/12/2026 - 20/01/2027')
+ raise OSError('fixture no disponible')
+r,s,state=collect_all({},D,NOW,rule,get1)
+assert len(r)==1 and r[0]['baseline'] and r[0]['areas']==['Valenoso']
+assert 'XXX' not in json.dumps(r) and 'Información pública' not in json.dumps(r)
+assert s['Tablón']['last_success']==NOW and s['Junta']['last_success'] is None
+prev={'docs':r,'source_states':s,'scan_state':state}
+def get2(u):
+ if u==T:return fixture_tab('22/12/2026 - 21/01/2027')
+ raise OSError('fixture no disponible')
+r2,s2,st2=collect_all(prev,D,NOW,rule,get2)
+assert r2[0]['key']==r[0]['key'] and r2[0]['content_hash']!=r[0]['content_hash'] and not r2[0]['baseline']
+r3,s3,st3=collect_all(prev,D+dt.timedelta(days=1),'2026-12-23T12:00:00+00:00',rule,lambda u:(_ for _ in ()).throw(OSError()))
+assert s3['Tablón']['outcome']=='error' and s3['Tablón']['last_success']==NOW and st3['Tablón']['baseline_ready']
+assert canonical('https://evil.example/secret') is None
+assert canonical('https://www.ayuntamientoboadilladelmonte.org/doc?session=abc')=='https://ayuntamientoboadilladelmonte.org/doc'
+feed=b'''<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Construcci\xc3\xb3n de viviendas en Valenoso</title><summary>Ayuntamiento de Boadilla del Monte</summary><link href="https://contrataciondelsectorpublico.gob.es/doc?id=123"/><updated>2026-12-22T10:00:00+01:00</updated></entry><entry><title>Viviendas fuera de Boadilla</title><link href="https://evil.example/x"/><updated>2026-12-22</updated></entry></feed>'''
+x,n,day=parse_feed('PLACSP',SOURCE_URLS['PLACSP'],feed,rule)
+assert n==1 and len(x)==1 and day=='2026-12-22'
+try:parse_feed('PLACSP',SOURCE_URLS['PLACSP'],b'<html>Access denied</html>',rule);raise AssertionError()
+except ValueError:pass
+page=b'<article><h1>Promoci\xc3\xb3n de viviendas en Valenoso</h1><a href="personal.pdf">Listado resultado del sorteo celebrado el 22/12/2026. Cliente XXX</a></article>'
+idx=b'<article><a href="intenCurso/108viviendas.html">Promoci\xc3\xb3n</a></article>'
+calls=[]
+def emsv(u):calls.append(u);return page
+x,n,day,pending=parse_html('EMSV',SOURCE_URLS['EMSV'],idx,rule,emsv,D)
+assert n==1 and len(x)==1 and calls==['https://www.emsv.es/Vivienda/intenCurso/108viviendas.html']
+assert 'personal.pdf' not in json.dumps(x) and 'XXX' not in json.dumps(x)
+print('Source validation, baseline, metadata change, failure freshness, host allowlist, Atom parsing and EMSV minimal metadata: OK')

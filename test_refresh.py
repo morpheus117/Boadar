@@ -72,3 +72,45 @@ for date in [dt.date(2026,12,25),dt.date(2026,12,27),dt.date(2027,1,1),dt.date(2
  assert 'extraordinarios no comprobados' in checked['source_states']['BOCM']['status']
 assert not __import__('refresh').bocm_no_regular_issue(dt.date(2026,12,26))
 print('Late BOE/BOCM discovery, version history, failure freshness, edition ID and calendar fixtures: OK')
+
+# Web collectors supply nullable publication dates, are baselined on first
+# parse, and material normalized metadata changes create a new revision.
+web={'key':'WEB-'+'a'*20,'title':'Urbanismo y vivienda · Valenoso','source':'EMSV',
+     'url':'https://emsv.es/Vivienda/intenCurso/108viviendas.html','day':None,
+     'areas':['Valenoso'],'topic':'Urbanismo y vivienda','content_hash':'b'*64,'baseline':True}
+web_urls={'EMSV':'https://emsv.es/'}
+state=lambda now:{'EMSV':{'status':'Índice consultado','outcome':'ok','checked_at':now,'last_success':now,'last_issue':None}}
+def web_collect(prev,target,now,classify,request=None):
+ return [web],state(now),{'EMSV':{'baseline':True}}
+integrated=update({},d,response,lambda:feed,now=fixed,collector=web_collect,source_urls=web_urls)
+w=next(r for r in integrated['docs'] if r['key']==web['key'])
+assert w['detected'] is None and w['day'] is None and w['revision']==1 and w['baseline']
+assert integrated['source_urls']['EMSV']=='https://emsv.es/' and integrated['scan_state']['EMSV']['baseline']
+assert integrated['partial'] and integrated['coverage_version']==3
+unchanged=update(integrated,d,response,lambda:feed,now=later,collector=web_collect,source_urls=web_urls)
+assert unchanged['docs']==integrated['docs']
+def web_change(prev,target,now,classify,request=None):
+ return [{**web,'content_hash':'c'*64,'baseline':False}],state(now),prev['scan_state']
+updated=update(integrated,d,response,lambda:feed,now=later,collector=web_change,source_urls=web_urls)
+assert len([r for r in updated['docs'] if r['key']==web['key']])==2
+w=next(r for r in updated['docs'] if r['key']==web['key'])
+assert w['detected']==d.isoformat() and w['revision']==2 and not w['baseline']
+assert all(r['source'] in {'BOE','BOCM','EMSV'} for r in updated['docs'])
+oldfeed={'boe_verified_days':[yesterday.isoformat()],'docs':[]}
+expanded=update(oldfeed,d,late_response,lambda:feed,now=fixed)
+w=next(r for r in expanded['docs'] if r['key']==item['identificador'])
+assert w['day']==yesterday.isoformat() and w['detected'] is None and w['baseline']
+print('Web baseline, nullable date, material revisions, source states, expanded scope migration: OK')
+# v2 issue verification is insufficient after expanding geographic scope.
+failed_expansion=update(oldfeed,d,down,down,now=fixed)
+assert failed_expansion['boe_verified_days']==[]
+assert failed_expansion['coverage_version']==3
+recovered=update(failed_expansion,d+dt.timedelta(days=1),lambda day:make_response(day,[item] if day==d else []),down,now=later+dt.timedelta(days=1))
+assert any(r['day']==d.isoformat() for r in recovered['docs'])
+print('Expanded-scope retry after failed migration: OK')
+def failed_collector(*args,**kwargs): raise OSError('fixture')
+coordinator_failed=update(integrated,d,down,down,now=later,collector=failed_collector,source_urls=web_urls)
+assert coordinator_failed['docs']==integrated['docs'] and coordinator_failed['scan_state']==integrated['scan_state']
+assert coordinator_failed['source_states']['EMSV']['outcome']=='error'
+assert coordinator_failed['source_states']['EMSV']['last_success']==integrated['source_states']['EMSV']['last_success']
+print('Collector coordinator failure retains history and honest per-source state: OK')

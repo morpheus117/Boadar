@@ -1,13 +1,16 @@
-"""Public feed: selected BOE/BOCM summaries only, not a complete radar."""
-import datetime as dt, hashlib, json, re, sys, unicodedata, urllib.request, xml.etree.ElementTree as ET
+"""Boadar public feed: curated official source indexes, not a complete radar."""
+import datetime as dt, hashlib, json, re, sys, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from urllib.parse import urlparse
 from urllib.error import HTTPError
+from areas import classify
+
+COVERAGE_VERSION=3
+GAZETTE_URLS={"BOE":"https://www.boe.es/diario_boe/","BOCM":"https://www.bocm.es/"}
 
 day=dt.datetime.now(ZoneInfo('Europe/Madrid')).date()
 MAX=16_000_000
-def norm(s): return ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if not unicodedata.combining(c))
 def records(root):
     for k,v in root.items():
         if isinstance(v,dict): yield from records(v)
@@ -29,17 +32,10 @@ def parse(body, target):
         if not re.fullmatch(r'BOE-[AB]-\d{4}-\d{1,8}',key): continue
         p=urlparse(url)
         if p.scheme != 'https' or p.netloc not in ('boe.es','www.boe.es') or not p.path.endswith('/'+key+'.pdf'): continue
-        t=norm(title[:800])
-        areas=[]
-        if re.search(r'\bvalenoso\b',t): areas.append('Valenoso')
-        if re.search(r'\bolivar de mirab[ae]l\b',t) and re.search(r'\b(?:3(?:[.]?a|ª)?|tercera|iii)\s+fase\b|\bfase\s+(?:3|iii|tercera)\b',t): areas.append('El Olivar de Mirabal, 3.ª fase')
-        if not areas or not re.search(r'urban|planeam|ambiental|viviend|arbol|ferrovi|movilidad|carretera|metro ligero',t): continue
-        if not re.search(r'\bboadilla\b',t): continue  # no unverified homonyms
-        topic=('Ambiente y arbolado' if re.search(r'ambiental|arbol',t) else
-               'Movilidad e infraestructuras' if re.search(r'ferrovi|movilidad|carretera|metro ligero',t) else
-               'Urbanismo y vivienda')
+        areas,topic=classify(title[:1200],municipal=False)
+        if not areas or not topic: continue
         # Never republish free-text metadata: a title can contain personal details.
-        yield dict(key=key,title=topic+' · '+', '.join(areas),url=url,day=target.isoformat(),areas=areas,topic=topic)
+        yield dict(key=key,title=topic+' · '+', '.join(areas),url=url,day=target.isoformat(),areas=areas,topic=topic,source='BOE')
 BOCM='https://www.bocm.es/ultimo-boletin.xml'
 def parse_bocm(raw,target):
     if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper(): raise ValueError('DTD no permitida')
@@ -55,15 +51,8 @@ def parse_bocm(raw,target):
         daystr=match[1]
         seen.add(daystr)
         if daystr!=target.strftime('%Y%m%d'): continue
-        t=norm((item.findtext('description') or '')[:12000])
-        areas=[]
-        if re.search(r'\bvalenoso\b',t): areas.append('Valenoso')
-        if re.search(r'\bolivar(?: de mirab[ae]l)?\b.{0,40}(?:tercera|3(?:[.]?a|ª)?|iii)\s+fase\b|\bolivar(?: de mirab[ae]l)?\b.{0,40}fase\s+(?:3|iii|tercera)\b',t): areas.append('El Olivar de Mirabal, 3.ª fase')
-        if not areas or not re.search(r'\bboadilla\b',t):continue
-        topic=('Ambiente y arbolado' if re.search(r'ambiental|arbol',t) else
-               'Movilidad e infraestructuras' if re.search(r'ferrovi|movilidad|carretera|metro ligero',t) else
-               'Urbanismo y vivienda' if re.search(r'urban|planeam|viviend|reparcel|demanial',t) else '')
-        if topic:
+        areas,topic=classify(' '.join([(item.findtext('title') or ''),(item.findtext('description') or '')])[:12000],municipal=False)
+        if areas and topic:
             out.append(dict(key='BOCM-'+daystr+'-'+match[2],title=topic+' · '+', '.join(areas),url=url,day=target.isoformat(),areas=areas,topic=topic,source='BOCM'))
     if target.strftime('%Y%m%d') not in seen: raise ValueError('RSS no corresponde a la fecha solicitada')
     return out
@@ -89,30 +78,44 @@ def easter_sunday(year):
 def bocm_no_regular_issue(target):
     return target.weekday()==6 or (target.month,target.day) in ((1,1),(12,25)) or target==easter_sunday(target.year)-dt.timedelta(days=2)
 
+PUBLIC_FIELDS=('key','title','url','day','areas','topic','source','content_hash','baseline')
+
+def inferred_source(r):
+    return r.get('source') or ('BOCM' if r['key'].startswith('BOCM-') else 'BOE')
+
 def payload(r):
-    # Compare only curated public metadata, never raw personal data.
-    return {k:r[k] for k in ('key','title','url','day','areas','topic')}
+    # Compare only curated public metadata, never raw personal data. Baseline
+    # is ingestion state, not material evidence; it does not create revisions.
+    return {**{k:r.get(k) for k in ('key','title','url','day','areas','topic','content_hash')},'source':inferred_source(r)}
 
 def version_rank(r):
-    return (r.get('revision',1),r.get('detected_at') or '',r.get('detected') or '',r['day'],json.dumps(payload(r),sort_keys=True,ensure_ascii=False))
+    return (r.get('revision',1),r.get('detected_at') or '',r.get('detected') or '',r.get('day') or '',json.dumps(payload(r),sort_keys=True,ensure_ascii=False))
 
-def update(prev, target, request=fetch, request_bocm=None, now=None):
+def update(prev, target, request=fetch, request_bocm=None, now=None, collector=None, source_urls=None, request_web=None):
     now=(now or dt.datetime.now(dt.timezone.utc)).isoformat(timespec='seconds')
     # Preserve the old entries on failures. Migrate legacy documents using
     # their publication date as an unknown lower bound, never label them new.
     history=[]
     for r in prev.get('docs',[]):
-        history.append({**r,'revision':r.get('revision',1),'detected':r.get('detected'), 'detected_at':r.get('detected_at')})
+        history.append({**r,'source':inferred_source(r),'revision':r.get('revision',1),'detected':r.get('detected'), 'detected_at':r.get('detected_at')})
     latest={}
     for r in history:
         if r['key'] not in latest or version_rank(r)>version_rank(latest[r['key']]):
             latest[r['key']]=r
-    def merge(batch):
+    # A previous v2 scan used a narrower area's classifier. Re-check yesterday
+    # with the new matcher, without claiming it was a new publication.
+    expanding_scope=bool(prev) and prev.get('coverage_version')!=COVERAGE_VERSION
+    def merge(batch, baseline=False):
         changes=0
-        for r in batch:
+        for raw in batch:
+            r={k:v for k,v in raw.items() if k in PUBLIC_FIELDS}
             old=latest.get(r['key'])
             if old and payload(old)==payload(r): continue
-            record={**r,'detected':target.isoformat(),'detected_at':now,'revision':old['revision']+1 if old else 1}
+            archival=bool(baseline or r.get('baseline'))
+            record={**r,'source':inferred_source(r),'baseline':archival,
+                    'detected':None if archival else target.isoformat(),
+                    'detected_at':None if archival else now,
+                    'revision':old['revision']+1 if old else 1}
             history.append(record)
             latest[r['key']]=record
             changes+=1
@@ -128,13 +131,14 @@ def update(prev, target, request=fetch, request_bocm=None, now=None):
     # Revisit yesterday as well as today's issue: yesterday's late-discovered
     # docs get today's detection date. The short lookback is not complete.
     yesterday=target-dt.timedelta(days=1)
-    verified=set(prev.get('boe_verified_days',[]))
+    # v2 verified days only certify the narrower scope, not the new classifier.
+    verified=set() if expanding_scope else set(prev.get('boe_verified_days',[]))
     yesterday_status=''
     prior_issue=None
-    if yesterday.isoformat() not in verified:
+    if expanding_scope or yesterday.isoformat() not in verified:
         try:
             batch=list(parse(request(yesterday),yesterday))
-            merge(batch); verified.add(yesterday.isoformat()); prior_issue=yesterday
+            merge(batch,baseline=expanding_scope); verified.add(yesterday.isoformat()); prior_issue=yesterday
             yesterday_status='; sumario de ayer comprobado'
         except (OSError,ValueError,TypeError,KeyError):
             yesterday_status='; sumario de ayer no confirmado'
@@ -158,7 +162,7 @@ def update(prev, target, request=fetch, request_bocm=None, now=None):
                     # An accessible previous issue is useful, but never
                     # represents a successful verification of today's issue.
                     batch=parse_bocm(raw,yesterday)
-                    merge(batch)
+                    merge(batch,baseline=expanding_scope)
                     set_source('BOCM','No se pudo verificar el RSS de hoy; número de ayer comprobado','error',yesterday)
                 else:
                     merge(batch)
@@ -167,15 +171,36 @@ def update(prev, target, request=fetch, request_bocm=None, now=None):
                 set_source('BOCM','No se pudo verificar el RSS oficial de hoy','error')
     else:
         set_source('BOCM','Fuente no consultada','not_checked')
+    scan_state=prev.get('scan_state',{})
+    if collector is not None:
+        try:
+            batch,more_sources,scan_state=collector(prev,target,now,classify,request=request_web)
+        except Exception as exc:
+            # Keep the gazettes and previous public edition when the collector
+            # coordinator fails. Never publish exception text from a source.
+            print('No se pudo completar el coordinador de fuentes:',type(exc).__name__,file=sys.stderr)
+            for name in (source_urls or {}):
+                if name in sources: continue
+                set_source(name,'La revisión de fuentes no terminó; se conserva el último resultado correcto','error')
+            scan_state=prev.get('scan_state',{})
+        else:
+            merge(batch)
+            sources.update(more_sources)
+    else:
+        # Preserve state for sources deliberately not consulted (e.g. unit tests).
+        for name, old in oldsources.items():
+            if name not in sources: sources[name]={**old,'status':'Fuente no consultada en esta ejecución','outcome':'not_checked','checked_at':now}
     statuses={name:s['status'] for name,s in sources.items()}
-    new=dict(statuses=statuses,source_states=sources,docs=sorted(history,key=lambda r:(r.get('detected') or '',r['day'],r['key'],version_rank(r)),reverse=True),
-        boe_verified_days=sorted(verified)[-30:],day=target.isoformat(),partial=True,status=statuses['BOE'],checked=now)
+    new=dict(statuses=statuses,source_states=sources,source_urls={**prev.get('source_urls',{}),**GAZETTE_URLS,**(source_urls or {})},scan_state=scan_state,
+        docs=sorted(history,key=lambda r:(r.get('detected') or '',r.get('day') or '',r['key'],version_rank(r)),reverse=True),
+        coverage_version=COVERAGE_VERSION,boe_verified_days=sorted(verified)[-30:],day=target.isoformat(),partial=True,status=statuses['BOE'],checked=now)
     new['edition']=hashlib.sha256(json.dumps(new,sort_keys=True,ensure_ascii=False).encode()).hexdigest()[:12]
     return new
 if __name__=='__main__':
     dest=Path(sys.argv[1] if len(sys.argv)>1 else 'radar-feed.json')
     prev=json.loads(dest.read_text()) if dest.exists() else {}
-    new=update(prev,day,request_bocm=lambda:get(BOCM))
+    from collectors import collect_all, SOURCE_URLS
+    new=update(prev,day,request_bocm=lambda:get(BOCM),collector=collect_all,source_urls=SOURCE_URLS)
     temp=dest.with_suffix('.tmp')
     temp.write_text(json.dumps(new,ensure_ascii=False,indent=2)+'\n')
     temp.replace(dest)

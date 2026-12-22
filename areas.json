@@ -1,0 +1,946 @@
+[
+  {
+    "id": "AH-01",
+    "name": "Centro (Casco antiguo y Ensanche)",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "casco antiguo",
+      "casco histórico",
+      "ensanche del casco",
+      "centro histórico"
+    ],
+    "codes": [
+      "UR-1",
+      "UR-2"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-02",
+    "name": "Palacio",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "palacio del infante don luis",
+      "palacio de boadilla",
+      "entorno del palacio",
+      "ámbito palacio"
+    ],
+    "codes": [
+      "UE-3",
+      "UE-4"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-03",
+    "name": "Las Eras",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "las eras"
+    ],
+    "codes": [
+      "UR-3"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-04",
+    "name": "Desueltas",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "desueltas"
+    ],
+    "codes": [
+      "SG-1"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-05",
+    "name": "Polígono A",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "polígono a"
+    ],
+    "codes": [
+      "UR-4"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-06",
+    "name": "Polígono B",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "polígono b",
+      "sector b"
+    ],
+    "codes": [
+      "UR-5"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-07",
+    "name": "Viñas Viejas",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "viñas viejas"
+    ],
+    "codes": [
+      "UR-6",
+      "SG-10"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-08",
+    "name": "Prado del Espino (UR-7)",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "prado del espino ur-7",
+      "prado espino ur-7"
+    ],
+    "codes": [
+      "UR-7"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-09",
+    "name": "Bonanza",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "urbanización bonanza",
+      "bonanza"
+    ],
+    "codes": [
+      "UR-8"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-10",
+    "name": "Valdecabañas",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "valdecabañas",
+      "valde cabañas"
+    ],
+    "codes": [
+      "UR-9"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-11",
+    "name": "Las Lomas",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "las lomas"
+    ],
+    "codes": [
+      "UR-10"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-12",
+    "name": "Valdepastores",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "valdepastores",
+      "valde pastores"
+    ],
+    "codes": [
+      "UR-11"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-13",
+    "name": "Pino Centinela",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "pino centinela"
+    ],
+    "codes": [
+      "UR-12"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-14",
+    "name": "Monte de las Encinas",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "monte de las encinas",
+      "monte encinas"
+    ],
+    "codes": [
+      "UR-13"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-15",
+    "name": "Parque Boadilla",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "parque boadilla",
+      "parque de boadilla"
+    ],
+    "codes": [
+      "UR-14"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-16",
+    "name": "El Olivar de Mirabal",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "urbanización el olivar",
+      "urbanización olivar",
+      "el olivar",
+      "el olivar de mirabal",
+      "olivar de mirabal",
+      "el olivar de miraval",
+      "olivar de miraval"
+    ],
+    "codes": [
+      "UR-15"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-17",
+    "name": "Montepríncipe",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "montepríncipe",
+      "monte príncipe"
+    ],
+    "codes": [
+      "UR-16"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-18",
+    "name": "Monte Alina",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "monte alina",
+      "montealina"
+    ],
+    "codes": [
+      "UR-17"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-19",
+    "name": "Club Las Encinas",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "club las encinas",
+      "club de las encinas"
+    ],
+    "codes": [
+      "UR-18"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-20",
+    "name": "Polideportivo",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "polideportivo municipal",
+      "polideportivo ángel nieto"
+    ],
+    "codes": [
+      "UR-19"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-21",
+    "name": "Fundación ONCE",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "fundación once",
+      "fundacion o.n.c.e."
+    ],
+    "codes": [
+      "UR-20"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-22",
+    "name": "Servicios carreteras",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "servicios carretera",
+      "servicios carreteras",
+      "servicios de carretera"
+    ],
+    "codes": [
+      "UE-24"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-23",
+    "name": "Convento Bernardas",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "convento bernardas",
+      "convento de las bernardas",
+      "convento de bernardas"
+    ],
+    "codes": [
+      "UE-20"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-24",
+    "name": "Subestación",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "subestación eléctrica de boadilla",
+      "subestación de boadilla"
+    ],
+    "codes": [
+      "UE-21"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-25",
+    "name": "Prado del Espino (SUR-1)",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "prado del espino sur-1",
+      "prado espino sur-1"
+    ],
+    "codes": [
+      "SUR-1"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-26",
+    "name": "El Olivar de Mirabal, 3.ª fase",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [],
+    "codes": [
+      "SUR-2"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "AH-27",
+    "name": "Camino Bajo",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "camino bajo"
+    ],
+    "codes": [
+      "SUR-3"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-28",
+    "name": "Área Sur 1",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "área sur 1",
+      "área sur sector 1"
+    ],
+    "codes": [
+      "SUR-4.1"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-29",
+    "name": "Área Sur 2",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "área sur 2",
+      "área sur sector 2"
+    ],
+    "codes": [
+      "SUR-4.2"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-30",
+    "name": "Cortijo Norte",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "cortijo norte"
+    ],
+    "codes": [
+      "SUR-5.1"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-31",
+    "name": "Cortijo Sur",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "cortijo sur"
+    ],
+    "codes": [
+      "SUR-6.1"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-32",
+    "name": "Los Fresnos A",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "los fresnos a",
+      "fresnos a"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-33",
+    "name": "Los Fresnos B",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "los fresnos b",
+      "fresnos b"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-34",
+    "name": "La Cárcava",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "la cárcava"
+    ],
+    "codes": [
+      "SUR-8"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-35",
+    "name": "El Encinar",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "el encinar"
+    ],
+    "codes": [
+      "SUR-9"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-36",
+    "name": "Norte Encinar",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "norte encinar",
+      "norte del encinar",
+      "norte de el encinar",
+      "encinar norte"
+    ],
+    "codes": [
+      "UE-11"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-37",
+    "name": "El Pastel",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "el pastel"
+    ],
+    "codes": [
+      "SUR-10"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-38",
+    "name": "Valenoso",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "valenoso"
+    ],
+    "codes": [
+      "SUR-11"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-39",
+    "name": "Depuradora",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "edar boadilla",
+      "edar de boadilla",
+      "depuradora de boadilla",
+      "estación depuradora de boadilla"
+    ],
+    "codes": [
+      "SG-13"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-40",
+    "name": "Sur Casco",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "sur casco",
+      "sur del casco",
+      "sur del casco urbano"
+    ],
+    "codes": [
+      "SG-3"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-41",
+    "name": "Cocheras",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "cocheras de autobuses",
+      "cocheras autobuses"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AH-42",
+    "name": "Hospital (Montepríncipe)",
+    "kind": "ah",
+    "group": "Áreas homogéneas",
+    "aliases": [
+      "hospital montepríncipe",
+      "hospital de montepríncipe",
+      "hospital universitario montepríncipe",
+      "hospital universitario hm montepríncipe",
+      "hospital hm montepríncipe"
+    ],
+    "codes": [
+      "UE-8"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "AD-1",
+    "name": "AD-1 · Sureste Prado del Espino",
+    "kind": "ad",
+    "group": "Actuaciones de dotación",
+    "aliases": [
+      "sureste prado del espino",
+      "sureste del prado del espino"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=3",
+    "parents": [
+      "AH-28"
+    ]
+  },
+  {
+    "id": "AD-2",
+    "name": "AD-2 · La Vega (Casco antiguo)",
+    "kind": "ad",
+    "group": "Actuaciones de dotación",
+    "aliases": [
+      "ámbito la vega",
+      "actuación la vega"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=3",
+    "parents": [
+      "AH-01"
+    ]
+  },
+  {
+    "id": "AD-3",
+    "name": "AD-3 · Calle Valle de Tena",
+    "kind": "ad",
+    "group": "Actuaciones de dotación",
+    "aliases": [
+      "calle valle de tena",
+      "c/ valle de tena"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=3",
+    "parents": [
+      "AH-11"
+    ]
+  },
+  {
+    "id": "AD-4",
+    "name": "AD-4 · Naves Viñas Viejas",
+    "kind": "ad",
+    "group": "Actuaciones de dotación",
+    "aliases": [
+      "naves viñas viejas",
+      "naves de viñas viejas"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=3",
+    "parents": [
+      "AH-07"
+    ]
+  },
+  {
+    "id": "AD-5",
+    "name": "AD-5 · Dotacional Montepríncipe",
+    "kind": "ad",
+    "group": "Actuaciones de dotación",
+    "aliases": [
+      "dotacional montepríncipe",
+      "dotacional monte príncipe"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=3",
+    "parents": [
+      "AH-42"
+    ]
+  },
+  {
+    "id": "AD-6",
+    "name": "AD-6 · Calle Vallefranco",
+    "kind": "ad",
+    "group": "Actuaciones de dotación",
+    "aliases": [
+      "calle vallefranco",
+      "c/ vallefranco"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=3",
+    "parents": [
+      "AH-10"
+    ]
+  },
+  {
+    "id": "AD-7",
+    "name": "AD-7 · Antigua UE-16B Las Lomas Sur",
+    "kind": "ad",
+    "group": "Actuaciones de dotación",
+    "aliases": [
+      "ue-16b las lomas sur",
+      "las lomas sur ue-16b"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=3",
+    "parents": [
+      "AH-11"
+    ]
+  },
+  {
+    "id": "AD-8",
+    "name": "AD-8 · Antigua UE-16B Las Lomas Norte",
+    "kind": "ad",
+    "group": "Actuaciones de dotación",
+    "aliases": [
+      "ue-16b las lomas norte",
+      "las lomas norte ue-16b"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=3",
+    "parents": [
+      "AH-11"
+    ]
+  },
+  {
+    "id": "AU-1",
+    "name": "AU-1 · Carretera de Boadilla",
+    "kind": "au",
+    "group": "Actuaciones de urbanización",
+    "aliases": [],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=29",
+    "parents": [
+      "AH-41"
+    ]
+  },
+  {
+    "id": "AU-2",
+    "name": "AU-2 · Calle Miguel Ángel Cantero Oliva",
+    "kind": "au",
+    "group": "Actuaciones de urbanización",
+    "aliases": [
+      "calle miguel cantero oliva",
+      "calle miguel ángel cantero oliva",
+      "c/ miguel ángel cantero oliva"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=29",
+    "parents": [
+      "AH-07"
+    ]
+  },
+  {
+    "id": "AU-3",
+    "name": "AU-3 · Calle Fuente Dé",
+    "kind": "au",
+    "group": "Actuaciones de urbanización",
+    "aliases": [
+      "calle fuente dé",
+      "c/ fuente dé"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=29",
+    "parents": [
+      "AH-28"
+    ]
+  },
+  {
+    "id": "SUZS-1",
+    "name": "Norte Bonanza",
+    "kind": "sector",
+    "group": "Otros sectores y zonas",
+    "aliases": [
+      "norte bonanza",
+      "norte de bonanza",
+      "bonanza norte"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=49"
+  },
+  {
+    "id": "SUZNS",
+    "name": "Suelo urbanizable no sectorizado (Sur)",
+    "kind": "sector",
+    "group": "Otros sectores y zonas",
+    "aliases": [
+      "suelo urbanizable no sectorizado",
+      "suzns",
+      "ámbito boadilla sur",
+      "sector boadilla sur"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._normas_urbanisticas_y_anexos.pdf#page=183"
+  },
+  {
+    "id": "ZONA-PRADO-ESPINO",
+    "name": "Prado del Espino (sin subámbito precisado)",
+    "kind": "zona",
+    "group": "Otros sectores y zonas",
+    "aliases": [
+      "prado del espino",
+      "prado espino"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=7"
+  },
+  {
+    "id": "ZONA-FRESNOS",
+    "name": "Los Fresnos (sin subámbito precisado)",
+    "kind": "zona",
+    "group": "Otros sectores y zonas",
+    "aliases": [
+      "los fresnos"
+    ],
+    "codes": [
+      "SUR-7"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=8"
+  },
+  {
+    "id": "ZONA-MONTE",
+    "name": "Monte de Boadilla",
+    "kind": "zona",
+    "group": "Otros sectores y zonas",
+    "aliases": [
+      "monte de boadilla"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._normas_urbanisticas_y_anexos.pdf#page=176"
+  },
+  {
+    "id": "ZONA-ROMANILLOS",
+    "name": "Monte Romanillos",
+    "kind": "zona",
+    "group": "Otros sectores y zonas",
+    "aliases": [
+      "monte romanillos",
+      "monte de romanillos"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._normas_urbanisticas_y_anexos.pdf#page=176"
+  },
+  {
+    "id": "ZONA-GUADARRAMA",
+    "name": "Parque Regional del Guadarrama",
+    "kind": "zona",
+    "group": "Otros sectores y zonas",
+    "aliases": [
+      "parque regional del curso medio del río guadarrama",
+      "parque regional del guadarrama"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._normas_urbanisticas_y_anexos.pdf#page=176"
+  },
+  {
+    "id": "ZONA-MILAGROSA",
+    "name": "La Milagrosa",
+    "kind": "zona",
+    "group": "Otros sectores y zonas",
+    "aliases": [
+      "la milagrosa"
+    ],
+    "codes": [
+      "UE-14"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_i._02-memoria_y_anexo_3_0.pdf#page=5"
+  },
+  {
+    "id": "SUB-AH07-SG10",
+    "name": "Zona Sur de Viñas Viejas (SG-10)",
+    "kind": "subambito",
+    "group": "Otros ámbitos de suelo urbano",
+    "aliases": [
+      "zona sur de viñas viejas",
+      "zona sur viñas viejas"
+    ],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=45",
+    "parents": [
+      "AH-07"
+    ]
+  },
+  {
+    "id": "SUB-AH26-UE2",
+    "name": "Unidad de ejecución UE-2 · Olivar 3.ª fase",
+    "kind": "subambito",
+    "group": "Otros ámbitos de suelo urbano",
+    "aliases": [],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=45",
+    "parents": [
+      "AH-26"
+    ]
+  },
+  {
+    "id": "SUB-AH01-UE5",
+    "name": "Jardín Iglesia",
+    "kind": "subambito",
+    "group": "Otros ámbitos de suelo urbano",
+    "aliases": [
+      "jardín iglesia"
+    ],
+    "codes": [
+      "UE-5"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=45",
+    "parents": [
+      "AH-01"
+    ]
+  },
+  {
+    "id": "SUB-AH03-UE6",
+    "name": "Parque Escuela Infantil",
+    "kind": "subambito",
+    "group": "Otros ámbitos de suelo urbano",
+    "aliases": [
+      "parque escuela infantil"
+    ],
+    "codes": [
+      "UE-6"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=45",
+    "parents": [
+      "AH-03"
+    ]
+  },
+  {
+    "id": "SUB-AH03-UE7",
+    "name": "Centro comercial Las Eras",
+    "kind": "subambito",
+    "group": "Otros ámbitos de suelo urbano",
+    "aliases": [
+      "centro comercial las eras"
+    ],
+    "codes": [
+      "UE-7"
+    ],
+    "source": "https://ayuntamientoboadilladelmonte.org/sites/default/files/vol_1_doc_ii._fichas_de_los_ambitos.pdf#page=45",
+    "parents": [
+      "AH-03"
+    ]
+  },
+  {
+    "id": "MUNICIPIO",
+    "name": "Todo el municipio",
+    "kind": "general",
+    "group": "Alcance general",
+    "aliases": [],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/plan-general-de-ordenacion-urbana-2015"
+  },
+  {
+    "id": "SIN-AMBITO",
+    "name": "Ámbito no determinado",
+    "kind": "general",
+    "group": "Alcance general",
+    "aliases": [],
+    "codes": [],
+    "source": "https://ayuntamientoboadilladelmonte.org/plan-general-de-ordenacion-urbana-2015"
+  }
+]

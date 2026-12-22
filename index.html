@@ -1,74 +1,412 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radar · Boadilla</title>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c36">
+<meta name="description" content="Radar local de novedades oficiales de urbanismo, movilidad y medio ambiente en Boadilla del Monte.">
+<title>Boadar · Radar de Boadilla</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#143a33;font:15px/1.55 system-ui}main,header>div{max-width:1090px;margin:auto;padding:28px}header{background:#103d37;color:white;border-bottom:5px solid #c5e579}header>div,.row,nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}strong{font-size:19px}small,b{font-size:12px;letter-spacing:.06em}h1{font-size:clamp(30px,5vw,47px);letter-spacing:-.05em;line-height:1.1;margin:13px 0}p{margin:10px 0;color:#465e56}button,input,select,a{font:inherit;color:inherit}button,input,select{background:white;border:1px solid #ccd7cf;border-radius:9px;padding:10px 14px;cursor:pointer}input{flex:1;min-width:170px}button:hover,button.active{background:#d9ecad}header button{color:#143a33;background:#c5e579}article,section{background:white;border:1px solid #dfe4db;border-radius:16px;padding:22px;margin:14px 0;overflow-wrap:anywhere}section{flex:1;min-width:145px}em{font:600 26px system-ui;display:block}nav{justify-content:start;margin:15px 0}article h2{margin:10px 0;letter-spacing:-.025em}b{color:#8f371d;background:#fff0dc;border-radius:7px;padding:6px}a{font-weight:600;text-underline-offset:4px}summary{cursor:pointer}iframe{width:100%;height:420px;border:0}pre{white-space:pre-wrap;font:inherit}footer{margin-top:22px;font-size:13px} @media print{nav,button,input,select,iframe{display:none}article{break-inside:avoid}}
+:root{color-scheme:light;--green:#173b35;--pine:#225b4d;--mint:#e8f2e7;--lime:#d8e9ae;--ink:#1d342e;--muted:#54665f;--line:#dce4de;--paper:#f5f7f3;--white:#fff;--warm:#fbf2df;--ochre:#76551c;--rose:#fcece6;--rust:#8b3e31;--radius:18px;--soft:0 6px 24px #1c3e2e0a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select,summary{outline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #297555}
+button{cursor:pointer}
+a{color:var(--pine);font-weight:650;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.shell{max-width:1300px;padding-inline:clamp(16px,3vw,40px);margin:auto}
+header{background:var(--green);color:white;border-bottom:1px solid #dfe9c26e}
+.header-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{height:42px;width:42px;display:grid;place-items:center;background:var(--lime);color:var(--green);border-radius:13px;font-size:23px}
+.brand-name{font-weight:800;font-size:25px;line-height:1;letter-spacing:-.06em}
+.brand-desc{font-size:11px;font-weight:650;letter-spacing:.085em;text-transform:uppercase;opacity:.72;margin-top:5px}
+.header-actions{display:flex;gap:8px;align-items:center}
+.header-tag{font-size:12px;font-weight:650;color:#d4e5cf}
+.btn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--white);font-weight:670;min-height:42px}
+.btn:hover,.btn-active{background:var(--mint);border-color:#9bbda7}
+.header-btn{color:#f3f8e8;background:transparent;border-color:#78998f;font-weight:650;font-size:13px}
+.header-btn:hover{color:var(--green)}
+.hero{background:var(--green);color:#fff;padding:clamp(24px,4vw,48px) 0 32px}
+.hero-inner{display:grid;grid-template-columns:1.55fr .75fr;align-items:end;gap:28px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:750;color:#cbe4c8;display:block;margin-bottom:12px}
+h1{font-size:clamp(36px,5.5vw,63px);font-weight:760;letter-spacing:-.065em;line-height:1.02;max-width:680px}
+.hero-blurb{color:#d5e0d9;max-width:680px;font-size:clamp(14px,1.5vw,17px);margin:14px 0 0}
+.coverage{border:1px solid #73988a;background:#244d4480;padding:16px 18px;border-radius:var(--radius)}
+.coverage-top{display:flex;align-items:center;gap:9px;font-weight:750;font-size:14px;color:#f8faef}
+.status-dot{width:9px;height:9px;background:#d9b469;border:1px solid #ebd198;border-radius:50%;flex:none}
+.coverage p{color:#d2e3d8;line-height:1.45;font-size:13px;margin:6px 0}
+.coverage a,.coverage button{color:#ecf5cf}
+.text-action{border:0;background:transparent;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px;font-weight:650}
+main{padding-top:20px;padding-bottom:38px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.metric{min-width:0;background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px 16px;box-shadow:var(--soft);display:grid;gap:3px}
+.metric strong{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.05em;color:var(--green);font-variant-numeric:tabular-nums}
+.metric span{font-weight:750;font-size:13px}
+.metric small{font-size:11.5px;color:var(--muted);line-height:1.4}
+.nav{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin:0 0 18px;padding:0 0 8px;list-style:none}
+.tab{padding:9px 14px;border:1px solid transparent;background:transparent;font-weight:730;border-radius:10px;color:var(--muted);min-height:42px}
+.tab:hover{background:#e8eee8;color:var(--green)}
+.tab.active{background:var(--green);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(235px,290px) minmax(0,1fr);align-items:start;gap:18px}
+.sidebar{min-width:0;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--soft)}
+.mini{font-size:12px;color:var(--muted);font-weight:650}
+.filter-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.filter-heading h2{font-size:17px;letter-spacing:-.02em;line-height:1.2}
+.count-lozenge{color:var(--green);background:var(--mint);border-radius:20px;font-size:11.5px;font-weight:750;white-space:nowrap;padding:4px 8px}
+.quick-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:750;color:var(--muted);margin:16px 0 7px}
+.quick-btns{display:flex;gap:6px;flex-wrap:wrap}
+.quick-btns button{min-height:35px;font-size:12px;padding:6px 9px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700}
+.quick-btns button:hover,.quick-btns button[aria-pressed=true]{background:var(--mint);border-color:#91b3a0;color:var(--green)}
+.quick-btns button[aria-pressed=true]::before{content:"✓ "}
+.zone-prefs{font-size:12px;line-height:1.5;color:var(--muted);margin:13px 0 7px}
+input[type=search],select{width:100%;min-width:0;padding:10px 12px;border:1px solid #cbd9ce;border-radius:10px;background:#fff;min-height:44px}
+input[type=search]:focus,select:focus{border-color:var(--pine)}
+#zoneSearch{font-size:13px;min-height:39px}
+.zone-list{margin-top:8px;max-height:300px;overflow:auto;overscroll-behavior:contain;padding-right:3px;scrollbar-color:#b4c8b7 transparent}
+.zone-group{font-size:11px;color:var(--muted);font-weight:700;margin:9px 0 4px;letter-spacing:.05em;text-transform:uppercase}
+.zone-option{display:grid;grid-template-columns:19px minmax(0,1fr);gap:8px;align-items:start;padding:7px 5px;border-radius:7px;cursor:pointer;font-size:13px;line-height:1.35}
+.zone-option:hover{background:#f2f7f0}
+.zone-option:has(input:checked){background:var(--mint);color:var(--green);font-weight:700}
+.zone-option input{appearance:auto;width:17px;height:17px;margin:1px 0;accent-color:var(--pine)}
+.zone-option small{display:block;color:var(--muted);font-weight:600;font-size:11px}
+.zone-legend{font-size:11px;color:var(--muted);padding:8px 0 0;border-top:1px solid var(--line);margin-top:10px}
+.area-chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--mint);color:var(--green);border:0;border-radius:20px;padding:5px 9px;font-size:12px;font-weight:700;line-height:1.4}
+.chip:hover{background:#d7e8d4}
+.chip button{border:0;background:none;color:var(--green);font-size:16px;line-height:1;margin:0;padding:0}
+.content{min-width:0}
+.view-header{display:flex;flex-wrap:wrap;gap:6px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.view-header h2{font-size:clamp(21px,3vw,27px);line-height:1.2;letter-spacing:-.035em}
+.view-header p{font-size:13px;color:var(--muted);margin-top:4px}
+#resultsCount{font-size:13px;font-weight:700;color:var(--pine)}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(165px,0.42fr);gap:8px;margin-bottom:12px}
+.toolbar label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted);min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(16px,2.2vw,24px);margin:0 0 12px;box-shadow:var(--soft);min-width:0}
+.card h3{margin:11px 0 8px;font-size:clamp(18px,2.2vw,23px);line-height:1.3;letter-spacing:-.027em}
+.card p,.card details{font-size:14px;line-height:1.55;margin-top:9px;color:#3f534a}
+.meta{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center}
+.meta-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.badge{font-size:11px;line-height:1.3;padding:5px 8px;border-radius:7px;font-weight:750;display:inline-flex;align-items:center;gap:4px}
+.badge.source{background:var(--mint);color:var(--pine)}
+.badge.mode{background:#f0f3ef;color:var(--muted)}
+.badge.high{background:var(--warm);color:var(--ochre)}
+.badge.critical,.badge.error{background:var(--rose);color:var(--rust)}
+.badge.normal{background:#eef1ed;color:var(--muted)}
+.badge.ok{background:var(--mint);color:#246349}
+.badge.pending{background:var(--warm);color:var(--ochre)}
+.doc-areas{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 11px}
+.doc-areas span{background:#f5f8f3;border:1px solid var(--line);font-size:12px;padding:3px 8px;border-radius:20px;font-weight:600;color:#405c4c}
+.impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0}
+.impact{border:1px solid #e1e9e1;background:#f8faf7;border-radius:10px;padding:10px;min-width:0}
+.impact small{display:block;font-size:11px;font-weight:750;color:#637069;letter-spacing:.025em;margin-bottom:3px}
+.impact div{font-weight:700;font-size:13px;line-height:1.35}
+.impact.warm{background:#fff9ed;border-color:#ecdfbf}
+.impact.hot{background:#fff3ec;border-color:#f0d7c8}
+.card-details{border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.card-details summary{cursor:pointer;font-weight:700;color:var(--pine)}
+.card-details p{margin:6px 0}
+.card-footer{border-top:1px solid var(--line);padding-top:11px;margin-top:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card-footer small{font-size:11.5px;color:var(--muted)}
+.source-link{display:inline-flex;gap:8px;align-items:center;text-decoration:none;background:var(--green);color:#fff;font-size:13px;padding:9px 12px;border-radius:9px;font-weight:700}
+.source-link:hover{background:var(--pine)}
+.date-pairs{display:flex;flex-wrap:wrap;gap:5px 12px}
+.empty{border:1px dashed #bbd0bf;background:#fff;border-radius:var(--radius);padding:24px;text-align:center}
+.empty .icon{font-size:26px;color:#607d69}
+.empty h3{font-size:20px;margin-top:5px}
+.empty p{color:var(--muted);max-width:500px;margin:10px auto}
+.wide-layout{grid-template-columns:minmax(0,1fr)}
+.source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.source-grid .card{margin:0}
+.source-grid h3{font-size:19px;margin:0}
+.source-freshness{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:9px;color:var(--muted);font-size:12px}
+.source-freshness strong{color:var(--ink);font-weight:700}
+.map-box{margin-top:12px;overflow:hidden;border-radius:12px}
+iframe{width:100%;height:420px;display:block;border:0}
+footer{padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;max-width:900px;margin-top:28px}
+noscript{padding:22px;display:block;font-weight:700}
+@media(min-width:790px){.sidebar{position:sticky;top:15px}.sidebar details>summary{display:none}.sidebar details>:not(summary){display:block}}
+@media(max-width:789px){.hero-inner{grid-template-columns:minmax(0,1fr);gap:18px}.hero{padding-bottom:22px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.sidebar{padding:13px}.sidebar details summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.sidebar details summary::-webkit-details-marker{display:none}.sidebar details summary::after{content:"＋";font-size:19px;color:var(--pine)}.sidebar details[open] summary::after{content:"−"}.sidebar details .filter-content{padding-top:10px}.sidebar .filter-heading{display:none}.metrics{gap:7px}.metric{padding:12px 10px}.header-tag{display:none}}
+@media(max-width:520px){.header-inner{min-height:65px}.brand-name{font-size:22px}.brand-mark{height:36px;width:36px}.brand-desc{font-size:9px}.header-btn{font-size:11px;min-height:36px;padding:7px 9px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:13px}.nav{gap:2px}.tab{font-size:12px;padding:7px 8px;min-height:39px}.toolbar{grid-template-columns:minmax(0,1fr)}.source-grid{grid-template-columns:minmax(0,1fr)}.card-footer{align-items:flex-start}.impact{padding:8px}}
+@media print{header,.nav,.sidebar,.toolbar,.header-actions,.coverage button,.text-action,button,iframe{display:none!important}.hero{color:#000;background:#fff}.hero p,.eyebrow{color:#444}.coverage{color:#000;background:#fff;border:1px solid #ddd}.coverage-top,.coverage p{color:#222}.layout{display:block}.card{break-inside:avoid;box-shadow:none;background:#fff}.shell{max-width:100%;padding:0}.source-link{color:#173b35;background:transparent;padding:0}}
 </style>
-<header><div><strong>◉ &nbsp; Radar Boadilla</strong><small>URBANISMO &nbsp; / &nbsp; MEDIO AMBIENTE</small><button onclick="print()">Imprimir / PDF</button></div></header>
-<main><small>BOADILLA DEL MONTE &nbsp; · &nbsp; MADRID</small><h1>Radar Boadilla</h1><p id="msg"></p><div id="stats" class="row"></div>
-<nav id="tabs"></nav><div class="row" id="filters"><input id="q" placeholder="Buscar por zona, parcela o texto" oninput="draw()"><select id="area" onchange="draw()"><option value="">Ambas zonas</option><option>Valenoso</option><option>El Olivar de Mirabal, 3.ª fase</option><option>Otros ámbitos</option></select><select id="sel" onchange="draw()"><option value="">Todas las prioridades</option><option value="80">Crítica ≥ 80</option><option value="60">Alta o superior ≥ 60</option></select><button id="go" onclick="run()">Revisar fuentes</button></div>
-<div id="out"></div><footer>Los plazos son orientativos. Comprueba el anuncio original, el calendario y las rectificaciones. La prioridad indica relevancia para seguimiento, no daño confirmado ni valoración administrativa. Una revisión parcial puede omitir actuaciones.</footer></main>
+</head>
+<body>
+<header><div class="shell header-inner">
+<div class="brand"><div class="brand-mark" aria-hidden="true">◎</div><div><div class="brand-name">boadar<span style="color:#d8e9ae">.</span></div><div class="brand-desc">Radar de Boadilla</div></div></div>
+<div class="header-actions"><span class="header-tag">Consulta pública · Boadilla del Monte</span><button type="button" class="btn header-btn" onclick="print()">Imprimir / PDF</button></div>
+</div></header>
+<section class="hero"><div class="shell hero-inner">
+<div><span class="eyebrow">Urbanismo · movilidad · medio ambiente &nbsp; / &nbsp; <span id="todayHeading">Boadilla del Monte</span></span><h1>Tu municipio, al día.</h1><p class="hero-blurb">Sigue las novedades oficiales, consulta qué cambia y filtra por los ámbitos que te interesan.</p></div>
+<aside class="coverage"><div class="coverage-top"><span class="status-dot" aria-hidden="true"></span>Cobertura parcial</div><p id="msg" role="status">Cargando última edición…</p><button class="text-action" onclick="switchPage(3)">Consultar fuentes y última revisión →</button></aside>
+</div></section>
+<main class="shell">
+<div class="metrics" id="stats" aria-label="Resumen del radar"></div>
+<nav id="tabs" class="nav" aria-label="Secciones"></nav>
+<div class="layout" id="layout">
+<aside class="sidebar" id="filters">
+<div class="filter-heading"><h2>Ámbitos urbanísticos</h2><span class="count-lozenge" id="areaCount">Todos</span></div>
+<details open id="areaDetails"><summary><strong>Ámbitos <span class="mini" id="mobileCount">· Todos</span></strong></summary><div class="filter-content">
+<div class="quick-label">Accesos rápidos</div>
+<div class="quick-btns"><button id="allQuick" onclick="clearAreas()">Todos</button><button id="valQuick" onclick="toggleArea('AH-38')" aria-pressed="false">Valenoso</button><button id="olQuick" onclick="toggleArea('AH-26')" aria-pressed="false">El Olivar III</button></div>
+<div id="chips" class="area-chips"></div>
+<p class="zone-prefs">Selecciona uno o varios ámbitos. Cualquier documento que afecte a uno de ellos aparecerá en el resultado.</p>
+<label class="mini" for="zoneSearch">Buscar ámbito, código PGOU o alias</label><input id="zoneSearch" type="search" placeholder="Ej. AH-38, Valenoso…" oninput="renderZoneList()" autocomplete="off">
+<div id="zoneList" class="zone-list" role="group" aria-label="Seleccionar ámbitos"></div>
+<p id="catalogStatus" class="zone-legend">Cargando catálogo oficial…</p><p id="catalogLink" class="mini"></p>
+<button id="clearAreas" class="text-action" onclick="clearAreas()" style="margin-top:11px">Limpiar selección</button>
+</div></details>
+</aside>
+<section class="content" aria-labelledby="viewTitle">
+<div class="view-header"><div><h2 id="viewTitle">Detectado hoy</h2><p id="viewSubtitle"></p></div><span id="resultsCount" aria-live="polite"></span></div>
+<div class="toolbar" id="toolbar"><label for="q">Buscar documentos<input id="q" type="search" placeholder="Zona, expediente, tema…" oninput="draw()"></label><label for="sel">Prioridad de seguimiento<select id="sel" onchange="draw()"><option value="">Todas las prioridades</option><option value="80">Crítica (≥ 80)</option><option value="60">Alta o crítica (≥ 60)</option><option value="unscored">Pendiente de valoración</option></select></label></div>
+<div id="out"></div>
+</section>
+</div>
+<footer>Radar informativo independiente, basado en fuentes oficiales. La prioridad indica relevancia para seguimiento, no daño confirmado ni valoración administrativa. Las fechas y plazos requieren comprobar el documento original, el calendario y las rectificaciones. Una cobertura parcial puede omitir actuaciones. La selección de ámbitos se conserva únicamente en este navegador.</footer>
+</main><noscript>Activa JavaScript para consultar las novedades y aplicar los filtros de ámbitos.</noscript>
 <script>
-let remoteStatus='';
-const initial={"docs": [{"id": 0, "key": "AH-38/EQ-2.1.3b/consulta-2026-11", "title": "Valenoso · Información pública de la parcela EQ-2.1.3b", "source": "BOCM", "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/19/BOCM-20261119-37.PDF", "stamp": "2026-11-19", "deadline": "2026-12-21", "body": "Anuncio sobre la transferencia de titularidad para vivienda pública en alquiler asequible. No equivale a una licencia ni al inicio de obras. Afección al arbolado no determinada.", "score": 65, "hash": "verificado", "area": "Valenoso", "historical": true, "areas": ["Valenoso"], "env": "A revisar", "urb": "Alto potencial", "why": ["El texto contiene una referencia ambiental; no confirma una afección.", "El título identifica una actuación urbanística o de movilidad."], "urgency": "Plazo publicado · verificar estado actual", "stage": "Información pública"}, {"id": 1, "key": "ML3/Valenoso/anuncio-2026-09", "title": "Valenoso · La Comunidad proyecta prolongar el metro ligero ML3", "source": "Comunidad de Madrid", "url": "https://www.comunidad.madrid/noticias/2026/09/29/comunidad-madrid-proyecta-dos-nuevas-estaciones-para-prolongar-linea-3-metro-ligero-oeste-valenoso-boadilla-monte", "stamp": "2026-09-29", "deadline": "", "body": "Anuncio de prolongación y dos nuevas estaciones. No confirma adjudicación, apertura ni afección a árboles concretos.", "score": 60, "hash": "verificado", "area": "Valenoso", "historical": true, "areas": ["Valenoso"], "env": "Por determinar", "urb": "Alto potencial", "why": ["El título identifica una actuación urbanística o de movilidad."], "urgency": "Sin plazo verificado", "stage": "Anuncio de planificación"}, {"id": 2, "key": "AH-26/UE-2/inventario-2018", "title": "El Olivar de Mirabal, 3.ª fase · Referencia histórica de las parcelas EQ-S y EQ-D", "source": "Ayuntamiento de Boadilla", "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/acta_pleno_2018-12-21.pdf#page=43", "stamp": "2018-12-21", "deadline": "", "body": "El acta municipal registra las dos parcelas en el inventario y cita el acuerdo de reparcelación de 2017. Es un documento histórico: no resuelve la correspondencia con los números de la calle Francisco Pizarro ni anuncia obras.", "score": 25, "hash": "verificado", "area": "El Olivar de Mirabal, 3.ª fase", "historical": true, "areas": ["El Olivar de Mirabal, 3.ª fase"], "env": "Por determinar", "urb": "No evaluado · referencia histórica", "why": ["Documento de inventario; no permite estimar el impacto de una futura actuación."], "urgency": "Sin plazo verificado", "stage": "Referencia histórica"}, {"id": 3, "key": "EMSV/MZ-9A.1-5/sorteo-2026-12-22", "title": "Valenoso · Resultados del sorteo de 108 viviendas protegidas en venta", "source": "EMSV", "url": "https://emsv.es/Vivienda/intenCurso/108viviendas.html", "stamp": "2026-12-22", "detected": "2026-12-22", "revision": 1, "deadline": "", "body": "Publicados resultados del sorteo de 22 de diciembre de 2026 para los cupos general y de familias numerosas. Es una actuación de adjudicación de vivienda protegida en venta, distinta de la parcela EQ-2.1.3b para alquiler. No confirma adjudicación de obras ni cambios en el arbolado. Consulta la página de la promoción para información oficial.", "score": 45, "hash": "manual", "area": "Valenoso", "historical": false, "areas": ["Valenoso"], "env": "No evaluado", "urb": "Sin cambio urbanístico acreditado", "why": ["Publicación de resultados del sorteo; no implica una nueva actuación urbanística."], "urgency": "Sin plazo verificado", "stage": "Resultados del sorteo"}], "busy": false, "public": true, "runs": [{"source": "EMSV", "status": "Consulta manual de la página de promoción; resultados del sorteo publicados. No forma parte de la comprobación automática.", "stamp": "2026-12-22"}], "sources": {"BOCM": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/19/BOCM-20261119-37.PDF", "Comunidad de Madrid": "https://www.comunidad.madrid/noticias/2026/09/29/comunidad-madrid-proyecta-dos-nuevas-estaciones-para-prolongar-linea-3-metro-ligero-oeste-valenoso-boadilla-monte", "Ayuntamiento de Boadilla": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/acta_pleno_2018-12-21.pdf#page=43", "EMSV": "https://emsv.es/Vivienda/intenCurso/108viviendas.html"}}, $=id=>document.getElementById(id), esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f. -]/g,'');
-let d=initial,page=0;
-const todayMadrid=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
-const dateMadrid=t=>{try{return new Intl.DateTimeFormat('es-ES',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Madrid'}).format(new Date(t))}catch{return 'Sin fecha confirmada'}};
-function rank(x){return [Number(x.revision)||1,x.detected_at||'',x.detected||'',x.stamp||'',x.hash||'',x.title||'']}
-function compare(a,b){const x=rank(a),y=rank(b);for(let i=0;i<x.length;i++){if(x[i]>y[i])return 1;if(x[i]<y[i])return -1;}return 0}
-function latestVersions(records){let versions=new Map;for(const x of records){let key=x.key||x.url,old=versions.get(key);if(!old||compare(x,old)>0)versions.set(key,x)}return [...versions.values()]}
-
-function link(u,t){return /^https:\/\//.test(u)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(t)+' ↗</a>':''}
-function days(s){let date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());let n=Math.round((Date.parse(s)-Date.parse(date))/86400000);return n<0?'Fecha pasada':n===0?'Hoy':n+' días naturales'}
-function draw(){
-let docs=latestVersions(d.docs).sort((a,b)=>b.score-a.score||compare(b,a))
-$('msg').textContent=remoteStatus|| (initial?'Edición inicial con referencias verificadas · cobertura parcial · actualización automática pendiente':'Archivo local · '+(d.busy?'Revisión en curso':'Cobertura parcial: consulta el estado de cada fuente'))
-$('stats').innerHTML=[[docs.length,'Documentos'],[docs.filter(x=>x.score>=80).length,'Críticos'],[d.docs.length,'Versiones registradas'],[d.runs.filter(x=>x.outcome==='ok'&&x.stamp===todayMadrid()).length+' / 2','Sumarios de hoy comprobados']].map(([n,t])=>'<section><em>'+n+'</em>'+t+'</section>').join('')
-$('tabs').innerHTML=['Detectado hoy','Documentos','Histórico','Fuentes','Mapa'].map((t,i)=>'<button class="'+(page==i?'active':'')+'" onclick="page='+i+';draw()">'+t+'</button>').join('')
-$('filters').style.display=page>2?'none':'flex';$('go').hidden=!!initial;$('go').disabled=d.busy
-if(page===3){$('out').innerHTML=Object.entries(d.sources).map(([s,u])=>{let r=d.runs.find(x=>x.source===s);return '<article>'+link(u,s)+'<p>'+esc(r?(r.stamp+' · '+r.status):'Sin revisar en esta copia')+'</p>'+(r?.checked_at?'<p>Último intento: '+esc(dateMadrid(r.checked_at))+' · Última consulta correcta: '+esc(r.last_success?dateMadrid(r.last_success):'No registrada')+' · Último número comprobado: '+esc(r.last_issue||'No registrado')+'</p>':'')+'</article>'}).join('')+d.runs.filter(r=>!d.sources[r.source]).map(r=>'<p>'+esc(r.source)+' · '+esc(r.status)+'</p>').join('');return}
-if(page===4){$('out').innerHTML='<article><h2>Entorno de Boadilla</h2><p>Mapa de referencia sin parcelas verificadas. Al cargarlo se contacta con OpenStreetMap.</p><button onclick="mapa()">Cargar mapa</button><div id="map"></div>'+link('https://www.comunidad.madrid/servicios/urbanismo-medio-ambiente/sistema-informacion-territorial-visor-sit','Consultar planeamiento oficial')+'</article>';return}
-$('out').innerHTML=(page===2?[...d.docs].sort((a,b)=>compare(b,a)):page===1?docs:docs.filter(x=>!x.historical&&x.detected===todayMadrid())).filter(x=>$('area').value?(x.areas||[x.area]).includes($('area').value):page!==0||(x.areas||[x.area]).some(a=>a!=='Otros ámbitos')).filter(x=>x.score>=Number($('sel').value)&&norm(x.title+x.area+x.body+x.source).includes(norm($('q').value))).map(x=>'<article><div class="row"><small>'+esc(x.source)+' &nbsp; / &nbsp; '+esc((x.areas||[x.area]).join(' · '))+'</small><b>'+(x.score===0&&x.stage==='Por verificar'?'Sin valorar':esc(x.score)+' / 100')+'</b></div><h2>'+esc(x.title)+'</h2>'+(x.deadline?'<b>Fin estimado · '+esc(x.deadline)+' · '+days(x.deadline)+'</b>':'')+'<p><b>Urgencia:</b> '+esc(x.deadline?days(x.deadline)+' · verificar':x.urgency||'Sin plazo verificado')+' · <b>Ambiental:</b> '+esc(x.env||'Por determinar')+' · <b>Urbanístico:</b> '+esc(x.urb||'Por determinar')+' · <b>Fase:</b> '+esc(x.stage||'Por verificar')+'</p><p>'+esc((x.why||[]).join(' '))+'</p><p>'+esc(x.body.slice(0,480))+'</p>'+(x.body.length>480?'<details><summary>Leer extracto</summary><pre>'+esc(x.body.slice(480))+'</pre></details>':'')+'<div class="row">'+link(x.url,'Documento oficial')+'<small>'+'Publicado: '+esc(x.stamp.slice(0,10))+' · Detectado: '+esc(x.detected||'No registrado')+' · Versión '+esc(x.revision||1)+'</small></div></article>').join('')||'<article>No se muestran novedades para este filtro. Esto no significa que no haya cambios: consulta la fecha de revisión y cobertura parcial en Fuentes.</article>'
-}
-function mapa(){$('map').innerHTML='<iframe title="Boadilla" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.96,40.377,-3.84,40.45&amp;layer=mapnik"></iframe>'}
-async function load(){try{d=initial||await (await fetch('/estado')).json();draw();if(d.busy)setTimeout(load,6000)}catch{$('msg').textContent='Sin conexión con el servicio local'}}
-const rawFeed='https://raw.githubusercontent.com/morpheus117/Boadar/main/radar-feed.json';
-const cacheKey='boadar-public-validated-feed-v2';
-const isoDay=t=>typeof t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t);
+const initial={"docs": [{"id": 0, "key": "AH-38/EQ-2.1.3b/consulta-2026-11", "title": "Valenoso · Información pública de la parcela EQ-2.1.3b", "source": "BOCM", "url": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/19/BOCM-20261119-37.PDF", "stamp": "2026-11-19", "deadline": "2026-12-21", "body": "Anuncio sobre la transferencia de titularidad para vivienda pública en alquiler asequible. No equivale a una licencia ni al inicio de obras. Afección al arbolado no determinada.", "score": 65, "hash": "verificado", "area": "Valenoso", "historical": true, "areas": ["Valenoso"], "env": "A revisar", "urb": "Alto potencial", "why": ["El texto contiene una referencia ambiental; no confirma una afección.", "El título identifica una actuación urbanística o de movilidad."], "urgency": "Plazo publicado · verificar estado actual", "stage": "Información pública"}, {"id": 1, "key": "ML3/Valenoso/anuncio-2026-09", "title": "Valenoso · La Comunidad proyecta prolongar el metro ligero ML3", "source": "Comunidad de Madrid", "url": "https://www.comunidad.madrid/noticias/2026/09/29/comunidad-madrid-proyecta-dos-nuevas-estaciones-para-prolongar-linea-3-metro-ligero-oeste-valenoso-boadilla-monte", "stamp": "2026-09-29", "deadline": "", "body": "Anuncio de prolongación y dos nuevas estaciones. No confirma adjudicación, apertura ni afección a árboles concretos.", "score": 60, "hash": "verificado", "area": "Valenoso", "historical": true, "areas": ["Valenoso"], "env": "Por determinar", "urb": "Alto potencial", "why": ["El título identifica una actuación urbanística o de movilidad."], "urgency": "Sin plazo verificado", "stage": "Anuncio de planificación"}, {"id": 2, "key": "AH-26/UE-2/inventario-2018", "title": "El Olivar de Mirabal, 3.ª fase · Referencia histórica de las parcelas EQ-S y EQ-D", "source": "Ayuntamiento de Boadilla", "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/acta_pleno_2018-12-21.pdf#page=43", "stamp": "2018-12-21", "deadline": "", "body": "El acta municipal registra las dos parcelas en el inventario y cita el acuerdo de reparcelación de 2017. Es un documento histórico: no resuelve la correspondencia con los números de la calle Francisco Pizarro ni anuncia obras.", "score": 25, "hash": "verificado", "area": "El Olivar de Mirabal, 3.ª fase", "historical": true, "areas": ["El Olivar de Mirabal, 3.ª fase"], "env": "Por determinar", "urb": "No evaluado · referencia histórica", "why": ["Documento de inventario; no permite estimar el impacto de una futura actuación."], "urgency": "Sin plazo verificado", "stage": "Referencia histórica"}, {"id": 3, "key": "EMSV/MZ-9A.1-5/sorteo-2026-12-22", "title": "Valenoso · Resultados del sorteo de 108 viviendas protegidas en venta", "source": "EMSV", "url": "https://emsv.es/Vivienda/intenCurso/108viviendas.html", "stamp": "2026-12-22", "detected": "2026-12-22", "revision": 1, "deadline": "", "body": "Publicados resultados del sorteo de 22 de diciembre de 2026 para los cupos general y de familias numerosas. Es una actuación de adjudicación de vivienda protegida en venta, distinta de la parcela EQ-2.1.3b para alquiler. No confirma adjudicación de obras ni cambios en el arbolado. Consulta la página de la promoción para información oficial.", "score": 45, "hash": "manual", "area": "Valenoso", "historical": false, "areas": ["Valenoso"], "env": "No evaluado", "urb": "Sin cambio urbanístico acreditado", "why": ["Publicación de resultados del sorteo; no implica una nueva actuación urbanística."], "urgency": "Sin plazo verificado", "stage": "Resultados del sorteo"}], "busy": false, "public": true, "runs": [{"source": "EMSV", "status": "Consulta manual de la página de promoción; resultados del sorteo publicados. No forma parte de la comprobación automática.", "stamp": "2026-12-22"}], "sources": {"BOCM": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/11/19/BOCM-20261119-37.PDF", "Comunidad de Madrid": "https://www.comunidad.madrid/noticias/2026/09/29/comunidad-madrid-proyecta-dos-nuevas-estaciones-para-prolongar-linea-3-metro-ligero-oeste-valenoso-boadilla-monte", "Ayuntamiento de Boadilla": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/acta_pleno_2018-12-21.pdf#page=43", "EMSV": "https://emsv.es/Vivienda/intenCurso/108viviendas.html"}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const norm=t=>String(t??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const compact=t=>norm(t).replaceAll(' ','');
+const isoDay=t=>typeof t==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(t)&&!isNaN(Date.parse(t));
 const validTime=t=>typeof t==='string'&&!isNaN(Date.parse(t));
+const safeText=(s,max=500)=>typeof s==='string'?s.slice(0,max):'';
+const todayMadrid=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date());
+const madridDay=t=>validTime(t)?new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Madrid'}).format(new Date(t)):null;
+const dateMadrid=t=>{try{return new Intl.DateTimeFormat('es-ES',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Madrid'}).format(new Date(t))}catch{return 'Sin fecha confirmada'}};
+const dayLabel=d=>isoDay(d)?new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')):'Sin fecha confirmada';
+const headingDate=()=>new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Madrid'}).format(new Date());
+const safeID=id=>typeof id==='string'&&/^[A-Z0-9][A-Z0-9-]{0,40}$/.test(id);
+const trustedHosts=new Set(['boe.es','www.boe.es','bocm.es','www.bocm.es','ayuntamientoboadilladelmonte.org','www.ayuntamientoboadilladelmonte.org','carpetaciudadano.aytoboadilla.org','emsv.es','www.emsv.es','comunidad.madrid','www.comunidad.madrid','contratos-publicos.comunidad.madrid','www.contratos-publicos.comunidad.madrid','contrataciondelsectorpublico.gob.es','contrataciondelestado.es','www.contrataciondelestado.es','agregacion.contrataciondelsectorpublico.gob.es']);
+function officialURL(s){try{const u=new URL(s);return u.protocol==='https:'&&trustedHosts.has(u.hostname)&&!u.username&&!u.password&&(!u.port||u.port==='443')?u.href:null}catch{return null}}
+const link=(url,caption,button=false)=>officialURL(url)?'<a '+(button?'class="source-link" ':'')+'target="_blank" rel="noopener noreferrer" href="'+esc(officialURL(url))+'">'+esc(caption)+' ↗</a>':'';
+const fallbackAreas=[
+{id:'AH-38',name:'Valenoso',group:'Ámbitos homogéneos',aliases:['AH38']},
+{id:'AH-26',name:'El Olivar de Mirabal, 3.ª fase',group:'Ámbitos homogéneos',aliases:['El Olivar III','Olivar de Mirabal fase 3','Olivar de Miraval fase 3']},
+{id:'MUNICIPIO',name:'Todo el municipio',group:'Otros alcances',aliases:['Boadilla del Monte']},
+{id:'SIN-AMBITO',name:'Ámbito no determinado',group:'Otros alcances',aliases:['Otros ámbitos']}
+];
+const preferenceKey='boadar-selected-areas-v3';
+const catalogKey='boadar-area-catalog-v3';
+let catalog=fallbackAreas,catalogFresh=false,catalogNote='Catálogo completo pendiente de cargar. Se muestran las opciones de referencia.',areaMap=new Map(),aliasMap=new Map(),selected=new Set();
+let d=initial,page=0,edition=null,checked=null,isStale=false,loadError=false;
+function readStored(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
+function storeLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
+const stored=readStored(preferenceKey);if(Array.isArray(stored))selected=new Set(stored.filter(safeID));
+function buildAreaMap(){
+  areaMap=new Map(catalog.map(a=>[a.id,a]));
+  aliasMap=new Map();
+  // Exact names, identifiers and aliases only: never assign via a substring.
+  for(const a of catalog)for(const label of [a.id,a.name,...(a.aliases||[]),...(a.codes||[])]){
+    if(typeof label!=='string')continue;
+    const k=compact(label);if(!k)continue;
+    if(aliasMap.has(k)&&aliasMap.get(k)!==a.id)aliasMap.set(k,null);
+    else if(!aliasMap.has(k))aliasMap.set(k,a.id);
+  }
+  // The canonical record wins over ambiguous aliases and duplicate codes.
+  for(const a of catalog){aliasMap.set(compact(a.id),a.id);aliasMap.set(compact(a.name),a.id)}
+}
+function resolveArea(x){if(typeof x!=='string')return null;if(areaMap.has(x))return x;return aliasMap.get(compact(x))||null}
+function recordAreas(x){
+  const values=Array.isArray(x.areas)&&x.areas.length?x.areas:(x.area?[x.area]:[]);
+  const ids=new Set(),labels=[];
+  for(const val of values){const id=resolveArea(val);if(id){if(!ids.has(id)){ids.add(id);labels.push(areaMap.get(id)?.name||val)}}else if(typeof val==='string'&&val){labels.push(val)}}
+  if(!ids.size){ids.add('SIN-AMBITO');if(!labels.length) labels.push('Ámbito no determinado')}
+  // An explicit subarea also affects its verified parent, but a general parent notice
+  // is never treated as proof of impact on its children.
+  for(const id of ids)for(const parent of areaMap.get(id)?.parents||[])if(areaMap.has(parent))ids.add(parent);
+  return {ids,labels:[...new Set(labels)]};
+}
+function matchesArea(x){if(!selected.size)return true;const {ids}=recordAreas(x);return [...selected].some(id=>ids.has(id))}
+function validCatalog(data){
+  if(!Array.isArray(data)||data.length<3||data.length>500)throw Error('catalog');
+  const seen=new Set();
+  const result=data.map(x=>{
+    if(!x||!safeID(x.id)||seen.has(x.id)||typeof x.name!=='string'||!x.name.trim())throw Error('area');
+    seen.add(x.id);
+    return {id:x.id,name:safeText(x.name,180),group:safeText(x.group||x.kind,100)||'Ámbitos',aliases:Array.isArray(x.aliases)?x.aliases.filter(a=>typeof a==='string').slice(0,30):[],codes:Array.isArray(x.codes)?x.codes.filter(a=>typeof a==='string').slice(0,20):[],parents:Array.isArray(x.parents)?x.parents.filter(safeID).slice(0,10):[],source:officialURL(typeof x.source==='string'?x.source:'')};
+  });
+  // Keep the two legacy picks and the explicit non-zone scope rows available.
+  for(const a of fallbackAreas)if(!seen.has(a.id))result.push(a);
+  return result;
+}
+async function loadCatalog(){
+  try{
+    const res=await fetch('areas.json',{cache:'no-store',credentials:'omit'});
+    if(!res.ok)throw Error('catalog');
+    catalog=validCatalog(await res.json());catalogFresh=true;
+    storeLocal(catalogKey,catalog);catalogNote=catalog.filter(x=>!['MUNICIPIO','SIN-AMBITO'].includes(x.id)).length+' ámbitos en el catálogo. Las áreas sin ubicación precisa aparecen por separado.';
+  }catch{
+    try{catalog=validCatalog(readStored(catalogKey));catalogNote='Catálogo guardado en este navegador; no se pudo actualizar.'}catch{}
+  }
+  buildAreaMap();refreshZoneUI();draw();
+}
+function clearAreas(){selected.clear();persistSelection();refreshZoneUI();draw()}
+function toggleArea(id){if(!areaMap.has(id))return;if(selected.has(id))selected.delete(id);else selected.add(id);persistSelection();refreshZoneUI();draw()}
+function persistSelection(){storeLocal(preferenceKey,[...selected])}
+function renderZoneList(){
+  const q=norm($('zoneSearch').value);let groups=new Map();
+  for(const a of catalog){const hay=norm([a.name,a.id,a.group,...(a.aliases||[]),...(a.codes||[])].join(' '));
+    if(q&&!q.split(' ').every(t=>hay.includes(t)||compact(hay).includes(t)))continue;
+    if(!groups.has(a.group))groups.set(a.group,[]);groups.get(a.group).push(a)}
+  const focus=typeof document.activeElement?.id==='string'?document.activeElement.id:'';
+  $('zoneList').innerHTML=[...groups].map(([g,items])=>'<p class="zone-group">'+esc(g)+'</p>'+items.map(a=>'<label class="zone-option" for="area-'+esc(a.id)+'"><input id="area-'+esc(a.id)+'" type="checkbox" '+(selected.has(a.id)?'checked ':'')+'onchange="toggleArea(\''+esc(a.id)+'\')"><span>'+esc(a.name)+(!['MUNICIPIO','SIN-AMBITO'].includes(a.id)?'<small>'+esc(a.id)+'</small>':'')+'</span></label>').join('')).join('')||'<p class="mini">No hay ámbitos que coincidan con esa búsqueda.</p>';
+  if(focus.startsWith('area-'))try{$(focus)?.focus()}catch{}
+}
+function refreshZoneUI(){
+  const n=selected.size;
+  $('areaCount').textContent=n?n+' '+(n===1?'ámbito':'ámbitos'):'Todos';
+  $('mobileCount').textContent='· '+(n?n+' seleccionados':'Todos');
+  $('allQuick').setAttribute?.('aria-pressed',String(!n));$('valQuick').setAttribute?.('aria-pressed',String(selected.has('AH-38')));$('olQuick').setAttribute?.('aria-pressed',String(selected.has('AH-26')));
+  $('chips').innerHTML=[...selected].map(id=>'<span class="chip">'+esc(areaMap.get(id)?.name||id)+'<button title="Quitar '+esc(areaMap.get(id)?.name||id)+'" aria-label="Quitar '+esc(areaMap.get(id)?.name||id)+'" onclick="removeArea(\''+esc(id)+'\')">×</button></span>').join('');
+  $('clearAreas').hidden=!n;$('catalogStatus').textContent=catalogNote;
+  const pgou=catalog.find(a=>a.source)?.source; $('catalogLink').innerHTML=pgou?link(pgou,'Ver catálogo oficial del PGOU'):'';
+  renderZoneList();
+}
+function removeArea(id){selected.delete(id);persistSelection();refreshZoneUI();draw()}
+function rank(x){return [Number(x.revision)||1,x.detected_at||'',x.detected||'',x.stamp||'',x.hash||'',x.title||'']}
+function compare(a,b){const x=rank(a),y=rank(b);for(let i=0;i<x.length;i++){if(x[i]>y[i])return 1;if(x[i]<y[i])return -1}return 0}
+function latestVersions(records){let versions=new Map;for(const x of records){let key=x.key||x.url,old=versions.get(key);if(!old||compare(x,old)>0)versions.set(key,x)}return [...versions.values()]}
+function canonicalResource(s){try{const u=new URL(s);return u.hostname.replace(/^www\./,'').toLowerCase()+u.pathname.replace(/\/$/,'')+u.search+u.hash}catch{return s}}
+function withoutBaselineDuplicates(records){
+  // The same official promotion page may be in the first automatic scan and an
+  // earlier carefully reviewed manual reference. Keep both in history, but
+  // suppress the neutral starting-point duplicate in the document view.
+  const curated=new Set(records.filter(x=>!x.auto).map(x=>canonicalResource(x.url)));
+  return records.filter(x=>!(x.auto&&x.baseline&&curated.has(canonicalResource(x.url))));
+}
+const isToday=x=>!x.historical&&!x.baseline&&x.detected===todayMadrid();
+const priority=x=>typeof x.score==='number'&&Number.isFinite(x.score)?x.score:null;
+function matchesPriority(x,p){return p==='unscored'?priority(x)===null:!p||priority(x)!==null&&priority(x)>=Number(p)}
+function matchesText(x,q){
+  const hay=norm([x.title,x.body,x.source,x.key,x.topic,...recordAreas(x).labels,...recordAreas(x).ids,...(x.why||[])].join(' '));
+  return !q||norm(q).split(' ').every(t=>hay.includes(t)||compact(hay).includes(compact(t)));
+}
+function scopedDocs(docs){return docs.filter(matchesArea).filter(x=>matchesPriority(x,$('sel').value)&&matchesText(x,$('q').value))}
+function days(s){let today=todayMadrid();let n=Math.round((Date.parse(s)-Date.parse(today))/86400000);return n<0?'Fecha pasada':n===0?'Hoy':n+' días naturales'}
+function statusLine(){
+  let passed=d.runs.filter(r=>r.mode==='auto'&&r.outcome==='ok'&&madridDay(r.last_success)===todayMadrid()&&madridDay(r.checked_at)===todayMadrid()).length;
+  let auto=d.runs.filter(r=>r.mode==='auto').length;
+  let partial=d.runs.filter(r=>r.mode==='auto'&&r.outcome==='partial'&&madridDay(r.last_success)===todayMadrid()&&madridDay(r.checked_at)===todayMadrid()).length;
+  const scope=auto?(passed+partial)+' de '+auto+' fuentes revisadas hoy ('+partial+' con alcance parcial). ':'Edición con referencias verificadas. ';
+  return scope+(edition?'Edición '+edition+' · '+dateMadrid(checked)+' (Madrid). ':'')+(isStale?'No se pudo confirmar una edición más reciente; se conserva la última edición válida. ':loadError?'No se pudo cargar la actualización automática. ':checked&&d.day!==todayMadrid()?'Estado no actualizado hoy. ':'')+'La cobertura puede ser incompleta.';
+}
+const views=[
+['Detectado hoy','Novedades verificadas o detectadas en fuentes oficiales; no equivale a aprobación de obras.'],
+['Documentos','Última versión de cada referencia, incluidos antecedentes y registros de referencia.'],
+['Histórico','Versiones registradas, de la más reciente a la anterior.'],
+['Fuentes','Estado y fecha de revisión de cada fuente, incluidas las comprobaciones parciales o manuales.'],
+['Mapa','Consulta geográfica orientativa. Los límites de ámbitos no se muestran como verificados.']
+];
+function switchPage(p){page=p;draw()}
+function getPriorityBadge(x){
+  const score=priority(x);
+  if(score===null)return '<span class="badge normal">Pendiente de valoración</span>';
+  if(score>=80)return '<span class="badge critical">Crítica · '+esc(score)+'/100</span>';
+  if(score>=60)return '<span class="badge high">Alta · '+esc(score)+'/100</span>';
+  return '<span class="badge normal">Seguimiento · '+esc(score)+'/100</span>';
+}
+function impactBlock(label,value){let s=String(value||'Por verificar'),c=/alto|crític/i.test(s)?' warm':/plazo.*hoy|vencimiento.*hoy/i.test(s)?' hot':'';return '<div class="impact'+c+'"><small>'+esc(label)+'</small><div>'+esc(s)+'</div></div>'}
+function renderDoc(x){
+  const manual=!x.auto,baseline=x.baseline||x.historical;
+  const mode=baseline?'Antecedente / referencia':manual?'Revisión manual':'Detección automática';
+  const dateParts=['Publicado: '+(x.stamp||'No consta'),'Detectado: '+(x.detected||'No consta'),'Versión '+(x.revision||1)];
+  return '<article class="card"><div class="meta"><div class="meta-group"><span class="badge source">'+esc(x.source)+'</span><span class="badge mode">'+esc(mode)+'</span></div>'+getPriorityBadge(x)+'</div><h3>'+esc(x.title)+'</h3><div class="doc-areas">'+recordAreas(x).labels.map(a=>'<span>'+esc(a)+'</span>').join('')+'</div><p>'+esc((x.body||'').slice(0,480))+'</p>'+((x.body||'').length>480?'<details class="card-details"><summary>Leer extracto</summary><p>'+esc(x.body.slice(480))+'</p></details>':'')+'<div class="impact-grid">'+impactBlock('Urgencia y plazos',x.deadline?days(x.deadline)+' · verificar ('+x.deadline+')':x.urgency||'Sin plazo verificado')+impactBlock('Fase del expediente',x.stage)+impactBlock('Impacto ambiental',x.env)+impactBlock('Impacto urbanístico',x.urb)+'</div>'+((x.why||[]).length?'<details class="card-details"><summary>¿Por qué esta valoración?</summary>'+x.why.map(t=>'<p>'+esc(t)+'</p>').join('')+'</details>':'')+'<div class="card-footer">'+link(x.url,'Documento oficial',true)+'<small class="date-pairs">'+dateParts.map(t=>'<span>'+esc(t)+'</span>').join('')+'</small></div></article>';
+}
+function sourceBadge(r){
+  if(!r)return '<span class="badge normal">Sin revisión</span>';
+  if(r.mode==='manual')return '<span class="badge normal">Consulta manual</span>';
+  if(r.outcome==='ok')return '<span class="badge ok">Verificada</span>';
+  if(r.outcome==='partial')return '<span class="badge pending">Parcial</span>';
+  if(r.outcome==='expected_nonpublication'||r.outcome==='not_published'||r.outcome==='no_regular_issue')return '<span class="badge normal">Sin publicación prevista</span>';
+  if(r.outcome==='error')return '<span class="badge error">No verificada</span>';
+  return '<span class="badge pending">Estado pendiente</span>';
+}
+function renderSources(){
+  return '<div class="source-grid">'+Object.entries(d.sources).map(([source,url])=>{
+    let automatic=d.runs.find(x=>x.source===source&&x.mode==='auto'),manual=d.runs.find(x=>x.source===source&&x.mode==='manual'),r=automatic||manual;
+    return '<article class="card"><div class="meta"><h3>'+esc(source)+'</h3>'+sourceBadge(r)+'</div><p>'+esc(r?.status||'No se ha verificado una consulta reciente.')+'</p>'+(automatic?'<div class="source-freshness"><span><strong>Último intento:</strong> '+esc(automatic.checked_at?dateMadrid(automatic.checked_at):'No registrado')+'</span><span><strong>Última consulta correcta:</strong> '+esc(automatic.last_success?dateMadrid(automatic.last_success):'No registrada')+'</span><span><strong>Última edición comprobada:</strong> '+esc(automatic.last_issue||'No registrada')+'</span></div>':'')+(manual&&automatic?'<p class="mini">Referencia manual: '+esc(manual.status)+'</p>':'')+'<div class="card-footer">'+link(url,'Fuente oficial')+'</div></article>'
+  }).join('')+'</div>';
+}
+function draw(){
+  let latest=withoutBaselineDuplicates(latestVersions(d.docs)).sort((a,b)=>(priority(b)??-1)-(priority(a)??-1)||compare(b,a));
+  let scoped=latest.filter(matchesArea);
+  let today=scoped.filter(isToday);
+  let auto=d.runs.filter(r=>r.mode==='auto'),verified=auto.filter(r=>r.outcome==='ok'&&madridDay(r.last_success)===todayMadrid()&&madridDay(r.checked_at)===todayMadrid()).length;
+  $('todayHeading').textContent=headingDate();
+  $('msg').textContent=statusLine();
+  let partial=auto.filter(r=>r.outcome==='partial'&&madridDay(r.last_success)===todayMadrid()&&madridDay(r.checked_at)===todayMadrid()).length;
+  $('stats').innerHTML=[[today.length,'Detectado hoy','Novedades en los ámbitos seleccionados'],[scoped.filter(x=>priority(x)!==null&&priority(x)>=60).length,'Prioridad alta o crítica','Relevancia para seguimiento'],[scoped.length,'Documentos','Última versión por referencia'],[auto.length?(verified+partial)+' / '+auto.length:'—','Fuentes revisadas hoy',verified+' boletines verificados · '+partial+' parciales']].map(([n,t,s])=>'<div class="metric"><strong>'+esc(n)+'</strong><span>'+esc(t)+'</span><small>'+esc(s)+'</small></div>').join('');
+  $('tabs').innerHTML=views.map(([t],i)=>'<button type="button" class="tab'+(page===i?' active':'')+'" '+(page===i?'aria-current="page"':'')+' onclick="switchPage('+i+')">'+esc(t)+'</button>').join('');
+  $('viewTitle').textContent=views[page][0];$('viewSubtitle').textContent=views[page][1];
+  $('filters').hidden=page>2;$('toolbar').hidden=page>2;$('layout').className=page>2?'layout wide-layout':'layout';
+  $('resultsCount').textContent='';
+  if(page===3){$('out').innerHTML=renderSources();return}
+  if(page===4){$('out').innerHTML='<article class="card"><h3>Entorno de Boadilla del Monte</h3><p>Mapa orientativo, sin parcelas ni límites verificados. Si lo cargas, OpenStreetMap recibirá una solicitud desde tu navegador.</p><div class="map-box" id="map"><button class="btn" onclick="mapa()">Cargar mapa</button></div><p>'+link('https://www.comunidad.madrid/servicios/urbanismo-medio-ambiente/sistema-informacion-territorial-visor-sit','Consultar planeamiento oficial')+'</p></article>';return}
+  const docs=scopedDocs(page===2?[...d.docs].sort((a,b)=>compare(b,a)):page===1?latest:latest.filter(isToday));
+  $('resultsCount').textContent=docs.length+' '+(docs.length===1?'resultado':'resultados');
+  $('out').innerHTML=docs.map(renderDoc).join('')||'<div class="empty"><div class="icon" aria-hidden="true">◎</div><h3>No hay resultados para este filtro</h3><p>'+(page===0?'No se muestran novedades detectadas hoy. Esto no significa que no haya cambios: consulta el estado y alcance de las fuentes.':'Prueba ampliando los ámbitos seleccionados o cambiando los criterios de búsqueda.')+'</p><button class="btn" onclick="resetFilters()">Restablecer filtros</button></div>';
+}
+function resetFilters(){$('q').value='';$('sel').value='';clearAreas()}
+function mapa(){$('map').innerHTML='<iframe title="Mapa de Boadilla" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.96,40.377,-3.84,40.45&amp;layer=mapnik"></iframe>'}
+const rawFeed='https://raw.githubusercontent.com/morpheus117/Boadar/main/radar-feed.json';
+const cacheKey='boadar-public-validated-feed-v3';
+// All raw records are validated before being rendered. Automatic results are neutral:
+// no asserted severity, works stage, environmental impact or deadline.
 function feedDocs(f){
-  if(!Array.isArray(f.docs)||typeof f.status!=='string'||!isoDay(f.day)||!validTime(f.checked)||f.partial!==true)throw Error('schema');
-  const docs=f.docs.filter(x=>x&&(/^(?:BOE-[AB]-\d{4}-\d{1,8}|BOCM-\d{8}-\d{1,6})$/.test(x.key))&&typeof x.title==='string'&&/^https:\/\/(www\.)?(?:boe|bocm)\.es\//.test(x.url)&&isoDay(x.day)&&Array.isArray(x.areas)&&x.areas.length>0&&x.areas.every(a=>['Valenoso','El Olivar de Mirabal, 3.ª fase'].includes(a))).map(x=>({key:x.key,title:x.title,url:x.url,areas:x.areas,source:x.key.startsWith('BOCM-')?'BOCM':'BOE',stamp:x.day,detected:isoDay(x.detected)?x.detected:null,detected_at:validTime(x.detected_at)?x.detected_at:null,revision:Number.isSafeInteger(x.revision)&&x.revision>0?x.revision:1,body:'Coincidencia automática en un sumario oficial. Verifica los detalles en el anuncio.',area:x.areas[0],env:'Por verificar',urb:'Por verificar',stage:'Por verificar',urgency:'Sin plazo verificado',score:0,hash:'boe',historical:false}));
-  if(docs.length!==f.docs.length)throw Error('document schema');
+  if(!f||!Array.isArray(f.docs)||typeof f.status!=='string'||!isoDay(f.day)||!validTime(f.checked)||f.partial!==true)throw Error('schema');
+  const docs=f.docs.map(x=>{
+    if(!x||!(/^(?:BOE-[AB]-\d{4}-\d{1,8}|BOCM-\d{8}-\d{1,6}|WEB-[0-9a-f]{20})$/.test(x.key))||typeof x.title!=='string'||!officialURL(x.url)||(x.day!=null&&!isoDay(x.day))||!Array.isArray(x.areas)||!x.areas.length||!x.areas.every(a=>typeof a==='string'&&a.length&&a.length<=180))throw Error('document schema');
+    const source=safeText(x.source,100)||(x.key.startsWith('BOCM-')?'BOCM':x.key.startsWith('BOE-')?'BOE':null);
+    if(!source)throw Error('source');
+    const baseline=x.baseline===true,topic=safeText(x.topic,180);
+    return {key:x.key,title:safeText(x.title,250),url:officialURL(x.url),areas:[...new Set(x.areas)],source,stamp:x.day||null,detected:isoDay(x.detected)?x.detected:null,detected_at:validTime(x.detected_at)?x.detected_at:null,revision:Number.isSafeInteger(x.revision)&&x.revision>0?x.revision:1,body:baseline?'Referencia incluida como punto de partida del seguimiento; no se presenta como novedad.':'Coincidencia automática en una fuente oficial. Debe comprobarse el documento para establecer su alcance.',area:x.areas[0],topic,env:'Por verificar',urb:'Por verificar',stage:'Por verificar',urgency:'Sin plazo verificado',score:null,hash:safeText(x.content_hash||x.hash,100),historical:baseline,baseline,auto:true};
+  });
   return docs;
 }
 function useFeed(f,stale){
-  const docs=feedDocs(f);
-  const runs=Object.entries(f.statuses||{BOE:f.status}).filter(([s,v])=>['BOE','BOCM'].includes(s)&&typeof v==='string').map(([source,status])=>{
-    let st=f.source_states?.[source];
-    return {source,status,stamp:f.day,checked_at:validTime(st?.checked_at)?st.checked_at:f.checked,last_success:validTime(st?.last_success)?st.last_success:null,last_issue:isoDay(st?.last_issue)?st.last_issue:null,outcome:st?.outcome};
+  const docs=feedDocs(f,stale);
+  const runs=Object.entries(f.statuses||{BOE:f.status}).filter(([s,v])=>typeof s==='string'&&s.length>0&&s.length<=100&&typeof v==='string').map(([source,status])=>{
+    const st=f.source_states?.[source];
+    return {source,status:safeText(status,600),stamp:f.day,checked_at:validTime(st?.checked_at)?st.checked_at:f.checked,last_success:validTime(st?.last_success)?st.last_success:null,last_issue:isoDay(st?.last_issue)?st.last_issue:null,outcome:safeText(st?.outcome,40),mode:'auto'};
   });
-  d={...initial,docs:[...docs,...initial.docs],sources:{...initial.sources,BOE:'https://www.boe.es/diario_boe/',BOCM:'https://www.bocm.es/'},runs:[...initial.runs,...runs]};
-  const edition=typeof f.edition==='string'&&/^[a-f0-9]{12}$/.test(f.edition)?f.edition:'sin identificador';
-  remoteStatus='Cobertura parcial · BOE y BOCM: solo sumarios · Edición '+edition+' · Último intento '+dateMadrid(f.checked)+' (Madrid) · '+(stale?'No se pudo confirmar una edición más reciente; se conserva la última edición válida. ':f.day!==todayMadrid()?'Estado no actualizado hoy. ':'')+'Fuentes: consulta la última comprobación correcta de cada boletín.';
-  draw();
+  const urls={...initial.sources,BOE:'https://www.boe.es/diario_boe/',BOCM:'https://www.bocm.es/'};
+  if(f.source_urls&&typeof f.source_urls==='object')for(const [name,url] of Object.entries(f.source_urls)){if(name.length&&name.length<=100&&officialURL(url))urls[name]=officialURL(url)}
+  for(const r of runs)if(!Object.hasOwn(urls,r.source)){const rec=docs.find(x=>x.source===r.source);urls[r.source]=rec?.url||null}
+  for(const x of docs)if(!Object.hasOwn(urls,x.source))urls[x.source]=x.url;
+  d={...initial,day:f.day,docs:[...docs,...initial.docs],sources:urls,runs:[...initial.runs.map(r=>({...r,mode:'manual'})),...runs]};
+  edition=typeof f.edition==='string'&&/^[a-f0-9]{12}$/.test(f.edition)?f.edition:'sin identificador';
+  checked=f.checked;isStale=stale;loadError=false;draw();
 }
 async function dailyFeed(){
-  if(!initial?.public || location.hostname!=='morpheus117.github.io')return;
+  // Raw public JSON is independent from GitHub Pages HTML redeployment and local/offline preview.
+  if(location.hostname!=='morpheus117.github.io'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1')return;
   try{
-    let res=await fetch(rawFeed,{cache:'no-store',credentials:'omit'});
+    const res=await fetch(rawFeed,{cache:'no-store',credentials:'omit'});
     if(!res.ok)throw Error('feed');
-    let f=await res.json();
-    feedDocs(f);
+    const f=await res.json();feedDocs(f);
     let old;
-    try{old=JSON.parse(localStorage.getItem(cacheKey));if(old)feedDocs(old)}catch{old=null}
-    if(old&&Date.parse(old.checked)>Date.parse(f.checked)){useFeed(old,true);return;}
-    useFeed(f,false);
-    // Only the validated public edition is cached; no personal information.
-    try{localStorage.setItem(cacheKey,JSON.stringify(f))}catch{}
+    try{old=readStored(cacheKey);if(old)feedDocs(old)}catch{old=null}
+    if(old&&Date.parse(old.checked)>Date.parse(f.checked)){useFeed(old,true);return}
+    useFeed(f,false);storeLocal(cacheKey,f);
   }catch{
-    try{useFeed(JSON.parse(localStorage.getItem(cacheKey)),true)}
-    catch{remoteStatus='Cobertura parcial · no se pudo cargar la actualización; se muestran solo referencias verificadas manualmente.';draw();}
+    try{useFeed(readStored(cacheKey),true)}
+    catch{loadError=true;draw()}
   }
 }
-async function run(){await fetch('/revisar',{method:'POST',headers:{'X-Radar':'local'}});load()}
-load();dailyFeed()
-</script></html>
+buildAreaMap();
+d={...initial,runs:initial.runs.map(r=>({...r,mode:'manual'}))};
+refreshZoneUI();
+draw();
+if(typeof matchMedia==='function'){const mobile=matchMedia('(max-width:789px)');$('areaDetails').open=!mobile.matches;mobile.addEventListener?.('change',event=>{$('areaDetails').open=!event.matches})}
+Promise.all([loadCatalog(),dailyFeed()]);
+</script>
+</body></html>
