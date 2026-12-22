@@ -9,7 +9,7 @@ Radar público de información urbanística, ambiental y de movilidad de Boadill
 - El fichero público `radar-feed.json` contiene metadatos seleccionados, enlaces a fuentes oficiales, histórico de versiones y estado de cada consulta. El panel carga esa edición en directo desde el repositorio. La automatización de la consulta no envía notificaciones.
 - `areas.json` contiene áreas y sectores documentados en el PGOU de Boadilla del Monte, con enlaces a las fuentes; los documentos con asignación territorial incierta no se atribuyen a una zona por conjetura.
 
-- El mapa usa geometrías oficiales de referencia y extensiones aproximadas derivadas del plano O.5; ajusta la vista a la selección múltiple. No delimita legalmente el suelo.
+- El mapa usa geometrías oficiales de referencia y extensiones aproximadas derivadas del plano O.5; ajusta la vista a la selección múltiple. Al hacer clic en el plano se conserva el encuadre para seleccionar zonas distantes; el ajuste explícito y el autozoom opcional permiten centrar la selección. Los solapes ofrecen un selector accesible y el catálogo completo siempre está disponible. No delimita legalmente el suelo.
 
 ## Cobertura y fiabilidad
 
@@ -30,3 +30,5 @@ node test_map.cjs
 ## Cartografía
 
 La cartografía vectorial simplificada procede de la Comunidad de Madrid (IDEM/SIT, CC BY 4.0); se ha transformado de EPSG:25830 a EPSG:4326. Para otros ámbitos, el encuadre aproximado se deriva del plano O.5 aprobado en 2015 mediante referencias de escala y controles geográficos. No sustituye a la delimitación urbanística oficial. El fichero build_map.py permite reproducir estas transformaciones con GDAL. No se asignan contornos a zonas sin geometría verificada.
+
+Los ámbitos naturales Monte de Boadilla (MUP 179) y Parque Regional del Guadarrama (recorte al municipio) usan vectores regionales IDEM. Romanillos se encuadra a partir de los montes preservados documentados, no de todo el perímetro de la finca; La Milagrosa se encuadra a partir del proyecto forestal municipal. El script build_natural_areas.py permite reproducir estas cuatro adiciones, tras ejecutar build_map.py. El ámbito no determinado permanece seleccionable en el catálogo, sin localización falsa.
