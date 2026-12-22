@@ -1,0 +1,31 @@
+{
+  "statuses": {
+    "BOE": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer no confirmado",
+    "BOCM": "RSS oficial consultado; coincidencias en las descripciones: 0"
+  },
+  "source_states": {
+    "BOE": {
+      "status": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer no confirmado",
+      "outcome": "ok",
+      "checked_at": "2026-12-22T19:22:00+00:00",
+      "last_success": "2026-12-22T19:22:00+00:00",
+      "last_issue": "2026-12-22"
+    },
+    "BOCM": {
+      "status": "RSS oficial consultado; coincidencias en las descripciones: 0",
+      "outcome": "ok",
+      "checked_at": "2026-12-22T19:22:00+00:00",
+      "last_success": "2026-12-22T19:22:00+00:00",
+      "last_issue": "2026-12-22"
+    }
+  },
+  "docs": [],
+  "boe_verified_days": [
+    "2026-12-22"
+  ],
+  "day": "2026-12-22",
+  "partial": true,
+  "status": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer no confirmado",
+  "checked": "2026-12-22T19:22:00+00:00",
+  "edition": "50fd06349d4e"
+}

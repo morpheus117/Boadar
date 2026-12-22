@@ -1,0 +1,28 @@
+name: Actualizar sumarios oficiales
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 9 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: boadar-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'morpheus117/Boadar' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: python3 test_refresh.py
+      - run: node test_panel.cjs
+      - run: python3 refresh.py radar-feed.json
+      - name: Save curated public feed
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- radar-feed.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Actualizar sumarios oficiales de BOE y BOCM'
+          git push
