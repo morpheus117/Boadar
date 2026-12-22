@@ -77,7 +77,7 @@ const html=()=>vm.runInContext('page===4',ctx)?(mock('mapMain').innerHTML||'')+(
  assert.equal(mock('filters').hidden,false,'El filtro debe seguir visible en mapa');
  assert(html().includes('data-area="MUNICIPIO"')&&html().includes('data-area="AH-38"'));
  assert(!html().includes('data-area="AH-15"'),'Dibujó geometría de host no autorizado');
- assert(!html().includes('<iframe'),'No debe solicitar calles de terceros automáticamente');
+ assert(!html().includes('data-street-bounds'),'No debe solicitar calles de terceros automáticamente');
  const scope=()=>Array.from(vm.runInContext('getMapModel().scope',ctx));
  const span=()=>vm.runInContext('getMapModel().fit.bounds[2]-getMapModel().fit.bounds[0]',ctx);
  assert.deepEqual(scope(),boundsMun);
@@ -95,8 +95,8 @@ const html=()=>vm.runInContext('page===4',ctx)?(mock('mapMain').innerHTML||'')+(
  vm.runInContext("toggleArea('SIN-AMBITO')",ctx);assert.deepEqual(scope(),merged);assert(html().includes('Sin geometría disponible')&&html().includes('Ámbito no determinado'));
  vm.runInContext("clearAreas();toggleArea('AH-15')",ctx);assert.deepEqual(scope(),boundsMun);assert(html().includes('No se ha inventado un área'));
  vm.runInContext("clearAreas();toggleArea('AH-11')",ctx);assert(html().includes('data-area="AH-11"')&&html().includes('stroke-dasharray="6 4"'),'Sólo extensión: no polígono inventado');
- vm.runInContext('mapContext()',ctx);assert(html().includes('<iframe')&&html().includes('OpenStreetMap contributors'));
- vm.runInContext('clearAreas()',ctx);assert.deepEqual(scope(),boundsMun);assert.equal(span(),fullSpan);assert(html().includes('<iframe'),'Mantener calles activadas debe sincronizar vistas');vm.runInContext('mapContext()',ctx);assert(!html().includes('<iframe'),'Desactivar calles elimina iframe');
+ vm.runInContext('mapContext()',ctx);assert(html().includes('data-street-bounds')&&html().includes('OpenStreetMap</a> contributors'));
+ vm.runInContext('clearAreas()',ctx);assert.deepEqual(scope(),boundsMun);assert.equal(span(),fullSpan);assert(html().includes('data-street-bounds'),'Mantener calles activadas debe sincronizar vistas');vm.runInContext('mapContext()',ctx);assert(!html().includes('data-street-bounds'),'Desactivar calles elimina teselas');
  // Map click/keyboard preserves the view unless the optional map autozoom is enabled.
  vm.runInContext('clearAreas();changeMapAutoZoom(false)',ctx);
  vm.runInContext("mapClickAt(-3.93,40.410)",ctx);assert(vm.runInContext("selected.has('AH-38')",ctx));assert.equal(span(),fullSpan);

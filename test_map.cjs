@@ -1,6 +1,6 @@
 const {readFileSync}=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const html=readFileSync('index.html','utf8'),js=html.match(/<script>([\s\S]+)<\/script>/)[1],areas=JSON.parse(readFileSync('areas.json')),geo=JSON.parse(readFileSync('area-geometries.json')),el={};
-let externalLoads=0;const mock=id=>el[id]??={value:'',setAttribute(){},get innerHTML(){return this._html||''},set innerHTML(v){this._html=v;if(id==='mapContextMount'&&v.includes('<iframe'))externalLoads++}};
+let externalLoads=0;const mock=id=>el[id]??={value:'',setAttribute(){},get innerHTML(){return this._html||''},set innerHTML(v){this._html=v;if(id==='mapContextMount'&&v.includes('data-street-bounds'))externalLoads++}};
 const ctx=vm.createContext({document:{getElementById:mock},URL,Intl,Date,setTimeout,clearTimeout,location:{hostname:'local-preview'},localStorage:{getItem(){},setItem(){}},fetch:async u=>({ok:true,json:async()=>u==='areas.json'?areas:geo})});
 const run=q=>vm.runInContext(q,ctx);
 const from=value=>JSON.parse(JSON.stringify(value));
@@ -21,13 +21,31 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  assert(ids.includes('MUNICIPIO')&&ids.includes('AH-38')&&ids.includes('AH-26'));assert(ids.every(id=>areas.some(a=>a.id===id)));
  for(let n=1;n<=42;n++)assert(ids.includes('AH-'+String(n).padStart(2,'0')));
  assert.equal(areas.length,68);
+ assert(el.catalogStatus.textContent.includes('68 opciones seleccionables'));
+ run("$('zoneSearch').value='UE-2';renderZoneList()");
+ assert(el.zoneList.innerHTML.includes('SUB-AH26-UE2')&&el.zoneList.innerHTML.includes('area-AH-26'));
+ assert(!el.zoneList.innerHTML.includes('area-AH-22')&&!el.zoneList.innerHTML.includes('area-AH-23')&&!el.zoneList.innerHTML.includes('area-AH-24'));
+ run("$('zoneSearch').value='';renderZoneList()");
  assert.equal((el.zoneList.innerHTML.match(/type="checkbox"/g)||[]).length,68,'The full catalogue remains visible/searchable in map mode');
  assert(el.zoneList.innerHTML.includes('Vector de referencia')&&el.zoneList.innerHTML.includes('Encuadre aproximado')&&el.zoneList.innerHTML.includes('Sin geometría disponible'));
  assert.equal((el.zoneList.innerHTML.match(/zone-map-status unavailable/g)||[]).length,areas.filter(a=>!Object.hasOwn(geo,a.id)).length);
  assert.deepEqual(scope(),geo.MUNICIPIO.bounds);assert.deepEqual(view(),geo.MUNICIPIO.bounds);
- assert(el.mapMain.innerHTML.includes('data-map-bounds')&&!el.mapContextMount.innerHTML.includes('<iframe'));
+ assert(el.mapMain.innerHTML.includes('data-map-bounds')&&!el.mapContextMount.innerHTML.includes('data-street-bounds'));
  assert(el.mapMain.innerHTML.includes('onclick="mapClick(event)"')&&el.mapMain.innerHTML.includes('keyboardMapArea'));
  const base=bbox();
+ // Verify exact shared rectangular footprint and complete coverage, including
+ // when the viewport changes. OSM projected tile boundaries match the plan.
+ function checkTiles(){
+   const tiles=from(run('streetTileLayout(getMapModel().fit)'));
+   assert(tiles.length>0&&tiles.length<=30);
+   assert(tiles.every(t=>t.x>=0&&t.y>=0&&t.x<2**t.z&&t.y<2**t.z));
+   for(let x=0;x<=100;x+=5)for(let y=0;y<=100;y+=5)
+     assert(tiles.some(t=>t.left<=x+1e-8&&t.left+t.width>=x-1e-8&&t.top<=y+1e-8&&t.top+t.height>=y-1e-8),'Gap in tile coverage');
+   const t=tiles[0],lon=t.x/2**t.z*360-180,lat=Math.atan(Math.sinh(Math.PI*(1-2*t.y/2**t.z)))*180/Math.PI;
+   const projected=from(run('getMapModel().fit.project('+lon+','+lat+')'));
+   assert(Math.abs(t.left*7.2-projected[0])<1e-8&&Math.abs(t.top*4.7-projected[1])<1e-8);
+ }
+ checkTiles();
  // Every approximate extent center is a hit, even though its SVG fill is none.
  let nRect=0;
  for(const [id,g] of Object.entries(geo)){
@@ -81,11 +99,13 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  // OSM context remains local-only by default; opt-in updates only if the
  // actual viewport changes, and debounces multiple zoom operations.
  assert.equal(externalLoads,0);
- run('mapContext()');assert.equal(externalLoads,1);
+ run('mapContext()');assert.equal(externalLoads,1);assert(el.mapContextMount.innerHTML.includes('tile.openstreetmap.org')&&!el.mapContextMount.innerHTML.includes('<iframe'));checkTiles();
  pickByPoint('AH-38');pickByPoint('AH-09');assert.deepEqual(bbox(),base);assert.equal(externalLoads,1);
  run('resetMapZoom();setMapZoom(1);setMapZoom(-1)');await delay(600);assert.equal(externalLoads,2);
- assert(el.mapContextMount.innerHTML.includes(bbox().map(n=>n.toFixed(6)).join(',')));
- run('mapContext()');assert(!el.mapContextMount.innerHTML.includes('<iframe'));
- run('clearAreas()');assert.equal(externalLoads,2);assert.deepEqual(bbox(),base);
+ assert(el.mapContextMount.innerHTML.includes(bbox().map(n=>n.toFixed(6)).join(',')));checkTiles();
+ run('clearAreas();toggleArea(\'AH-38\')');await delay(600);checkTiles();assert(el.mapContextMount.innerHTML.includes(bbox().map(n=>n.toFixed(6)).join(',')));
+ run('clearAreas()');await delay(600);checkTiles();assert(el.mapContextMount.innerHTML.includes(base.map(n=>n.toFixed(6)).join(',')));
+ run('mapContext()');assert(!el.mapContextMount.innerHTML.includes('data-street-bounds'));
+ run('clearAreas()');assert.equal(externalLoads,4);assert.deepEqual(bbox(),base);
  console.log('Real map valid: '+ids.length+' map extents, '+ids.filter(id=>geo[id].geometry).length+' polygons; '+nRect+' rectangle centers, actual AH26 overlap, distant picks, auto-fit, keyboard/list, 68 catalog rows, holes, responsive transform, opt-in/debounced context: OK');
 })().catch(err=>{console.error(err);process.exitCode=1;});

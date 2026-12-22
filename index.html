@@ -165,7 +165,11 @@ header .brand-name{letter-spacing:-.055em}
 .map-source ul{padding-left:18px;margin-block:6px;max-height:150px;overflow:auto}
 .map-source a{font-size:12px}
 .map-osm{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin-top:8px}
-.map-osm iframe{height:clamp(220px,43vw,420px)}
+.map-osm{position:relative;aspect-ratio:720 / 470;background:#edf3e8}
+.map-osm img{position:absolute;display:block;max-width:none;pointer-events:none}
+.map-osm-credit{position:absolute;z-index:2;right:0;bottom:0;background:#ffffffed;padding:3px 6px;font-size:10px;color:#294c3c;line-height:1.3}
+.map-osm-credit a{color:inherit;text-decoration:underline}
+.map-osm-status{color:var(--muted);font-size:12px;margin:6px 0}
 .map-note{font-size:12px;color:var(--muted);margin:5px 0}
 @media(max-width:980px){.hero-inner{grid-template-columns:minmax(0,1fr) minmax(120px,.66fr);gap:11px 18px}.hero-palace{justify-self:end;width:100%;max-width:250px}.coverage{grid-column:1/-1}.hero h1{font-size:clamp(34px,5vw,47px)}}
 @media(max-width:520px){.hero-inner{grid-template-columns:minmax(0,1fr) minmax(95px,.48fr);gap:8px}.hero{padding-block:19px 16px}.hero h1{font-size:clamp(28px,6.6vw,36px)}.hero-palace figcaption{font-size:9px}.hero-palace svg{width:100%}.hero .eyebrow{font-size:9px;letter-spacing:.06em;margin-bottom:8px}.hero-blurb{font-size:13px;margin-top:9px}.map-canvas svg .map-label{display:none}.map-canvas svg .map-label-selected{display:block;font-size:24px}.map-toolbar{gap:6px}.map-toolbar .btn{font-size:11px}.map-legend{font-size:11px}.map-card{padding:12px}}
@@ -186,7 +190,7 @@ header .brand-name{letter-spacing:-.055em}
 .map-chooser-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}
 .map-chooser h4{font-size:16px;margin:0;color:#624a28}
 .map-chooser-head p{margin:5px 0 8px;font-size:12px;color:#705b3d;line-height:1.45}
-.map-chooser-head .btn{font-size:12px;padding:7px 10px;min-height:34px}
+.map-chooser-head>div{flex:1;min-width:0}.map-chooser-head .btn{font-size:12px;padding:7px 10px;min-height:34px;flex:0 0 auto;width:auto;min-width:max-content;white-space:nowrap;word-break:normal;overflow-wrap:normal}
 .map-choice-list{display:grid;gap:6px}
 .map-choice{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;background:#fff;border:1px solid #dfdccd;border-radius:9px;padding:9px;min-height:46px;color:var(--ink);width:100%;font-size:13px;font-weight:650}
 .map-choice[aria-pressed=true]{background:var(--mint);border-color:#9bbda7}
@@ -319,7 +323,7 @@ async function loadCatalog(){
     const res=await fetch('areas.json',{cache:'no-store',credentials:'omit'});
     if(!res.ok)throw Error('catalog');
     catalog=validCatalog(await res.json());catalogFresh=true;
-    storeLocal(catalogKey,catalog);catalogNote=catalog.filter(x=>!['MUNICIPIO','SIN-AMBITO'].includes(x.id)).length+' ámbitos en el catálogo. Las áreas sin ubicación precisa aparecen por separado.';
+    storeLocal(catalogKey,catalog);catalogNote=catalog.length+' opciones seleccionables: '+catalog.filter(x=>!['MUNICIPIO','SIN-AMBITO'].includes(x.id)).length+' ámbitos y dos filtros de alcance (municipio completo y ámbito no determinado).';
   }catch{
     try{catalog=validCatalog(readStored(catalogKey));catalogNote='Catálogo guardado en este navegador; no se pudo actualizar.'}catch{}
   }
@@ -330,8 +334,9 @@ function toggleArea(id,origin='list'){if(!areaMap.has(id))return;const keepConte
 function persistSelection(){storeLocal(preferenceKey,[...selected])}
 function renderZoneList(){
   const q=norm($('zoneSearch').value);let groups=new Map();
+  const code=q.match(/^(ah|ue)\s*(\d+)$/);const codeHits=code?new Set(catalog.filter(a=>[a.id,a.name,...(a.aliases||[]),...(a.codes||[])].some(v=>new RegExp('(?:^| )'+code[1]+' ?0*'+Number(code[2])+'(?: |$)').test(norm(v)))).flatMap(a=>[a.id,...(a.parents||[])])):null;
   for(const a of catalog){const hay=norm([a.name,a.id,a.group,...(a.aliases||[]),...(a.codes||[])].join(' '));
-    if(q&&!q.split(' ').every(t=>hay.includes(t)||compact(hay).includes(t)))continue;
+    if(codeHits?!codeHits.has(a.id):q&&!q.split(' ').every(t=>hay.includes(t)||compact(hay).includes(t)))continue;
     if(!groups.has(a.group))groups.set(a.group,[]);groups.get(a.group).push(a)}
   const focus=typeof document.activeElement?.id==='string'?document.activeElement.id:'';const oldScroll=$('zoneList').scrollTop||0;
   $('zoneList').innerHTML=[...groups].map(([g,items])=>'<p class="zone-group">'+esc(g)+'</p>'+items.map(a=>'<label class="zone-option" for="area-'+esc(a.id)+'"><input id="area-'+esc(a.id)+'" type="checkbox" '+(selected.has(a.id)?'checked ':'')+'onchange="toggleArea(\''+esc(a.id)+'\')"><span>'+esc(a.name)+(!['MUNICIPIO','SIN-AMBITO'].includes(a.id)?'<small>'+esc(a.id)+'</small>':'')+(page===4?'<span class="zone-map-status '+mapGeometryClass(a.id)+'">'+esc(mapGeometryLabel(a.id))+'</span>':'')+'</span></label>').join('')).join('')||'<p class="mini">No hay ámbitos que coincidan con esa búsqueda.</p>';
@@ -486,13 +491,17 @@ async function loadGeometries(){
   })();
   return geoPromise;
 }
+// EPSG:3857 in degree-scaled units so both the official plan and the
+// optional street tiles use exactly the same projection, extent and centre.
+const mercatorY=lat=>180/Math.PI*Math.asinh(Math.tan(lat*Math.PI/180));
+const inverseMercatorY=y=>180/Math.PI*Math.atan(Math.sinh(y*Math.PI/180));
 function fitBounds(bounds,zoom=1){
-  const [w,s,e,n]=bounds,cx=(w+e)/2,cy=(s+n)/2,c=Math.cos(cy*Math.PI/180);
-  const xspan=Math.max((e-w)*c,.00015),yspan=Math.max(n-s,.00015),padding=45;
-  const scale=Math.min((mapWidth-2*padding)/xspan,(mapHeight-2*padding)/yspan)*zoom;
-  const project=(x,y)=>[(x-cx)*c*scale+mapWidth/2,(cy-y)*scale+mapHeight/2];
-  const unproject=(x,y)=>[(x-mapWidth/2)/(c*scale)+cx,cy-(y-mapHeight/2)/scale];
-  return {bounds:[cx-mapWidth/(2*c*scale),cy-mapHeight/(2*scale),cx+mapWidth/(2*c*scale),cy+mapHeight/(2*scale)],project,unproject,scale};
+  const [w,s,e,n]=bounds,cx=(w+e)/2,cy=(mercatorY(s)+mercatorY(n))/2;
+  const xspan=Math.max(e-w,.00015),yspan=Math.max(mercatorY(n)-mercatorY(s),.00015),padding=45;
+  const projectedScale=Math.min((mapWidth-2*padding)/xspan,(mapHeight-2*padding)/yspan)*zoom;
+  const project=(x,y)=>[(x-cx)*projectedScale+mapWidth/2,(cy-mercatorY(y))*projectedScale+mapHeight/2];
+  const unproject=(x,y)=>[(x-mapWidth/2)/projectedScale+cx,inverseMercatorY(cy-(y-mapHeight/2)/projectedScale)];
+  return {bounds:[...unproject(0,mapHeight),...unproject(mapWidth,0)],project,unproject,projectedScale,scale:projectedScale/Math.cos(inverseMercatorY(cy)*Math.PI/180)};
 }
 function getMapModel(){
   const requested=[...selected],known=requested.filter(id=>Object.hasOwn(geoEntries,id)),missing=requested.filter(id=>!Object.hasOwn(geoEntries,id));
@@ -666,6 +675,30 @@ function ensureMapMounts(){
   if(!existing){out.innerHTML='<div id="mapMain"></div><div id="mapContextMount"></div>';mapContextSignature=''}
   return {main:$('mapMain'),context:$('mapContextMount')};
 }
+// OSM standard tiles: only the visible extent, only after opt-in. The
+// native browser HTTP cache and Referer are retained. No prefetch or iframe.
+const streetTileURL='https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+function streetTileLayout(fit){
+  const [w,s,e,n]=fit.bounds;
+  const z=Math.max(0,Math.min(19,Math.ceil(Math.log2(fit.projectedScale*360/256))));
+  const count=2**z,unit=360/count;
+  const tx=x=>(x+180)/unit,ty=y=>(180-mercatorY(y))/unit;
+  const tiles=[];
+  for(let x=Math.max(0,Math.floor(tx(w)));x<Math.min(count,Math.ceil(tx(e)));x++){
+    for(let y=Math.max(0,Math.floor(ty(n)));y<Math.min(count,Math.ceil(ty(s)));y++){
+      const left=x*unit-180,top=inverseMercatorY(180-y*unit),p=fit.project(left,top);
+      const size=unit*fit.projectedScale;
+      tiles.push({z,x,y,left:p[0]*100/mapWidth,top:p[1]*100/mapHeight,width:size*100/mapWidth,height:size*100/mapHeight});
+    }
+  }
+  return tiles;
+}
+function streetTileError(img){
+  const card=img.closest?.('.map-context-card');
+  const status=card?.querySelector('.map-osm-status');
+  if(status)status.textContent='Parte del mapa de calles no está disponible. El plano de ámbitos sigue operativo.';
+  img.style.visibility='hidden';
+}
 function syncMapContext(mount,bbox){
   if(!mapContextEnabled||!bbox){
     if(mapContextPending!==null&&typeof clearTimeout==='function')clearTimeout(mapContextPending);
@@ -675,12 +708,11 @@ function syncMapContext(mount,bbox){
   if(mapContextPending!==null&&typeof clearTimeout==='function')clearTimeout(mapContextPending);
   const update=()=>{
     mapContextPending=null;if(page!==4||!mapContextEnabled)return;
-    const current=getMapModel().fit?.bounds.map(n=>n.toFixed(6)).join(',');if(!current||current!==bbox)return;
+    const fit=getMapModel().fit,current=fit?.bounds.map(n=>n.toFixed(6)).join(',');if(!current||current!==bbox)return;
     mapContextSignature=bbox;
-    mount.innerHTML='<article class="card map-context-card"><h3>Calles del encuadre actual</h3><div class="map-osm"><iframe title="Mapa de calles de OpenStreetMap para el mismo encuadre" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox='+esc(bbox)+'&amp;layer=mapnik"></iframe></div><p class="map-note">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Cartografía contextual; el encuadre puede variar con la pantalla.</p></article>';
+    const tiles=streetTileLayout(fit).map(t=>'<img alt="" aria-hidden="true" loading="lazy" decoding="async" referrerpolicy="strict-origin-when-cross-origin" onerror="streetTileError(this)" src="'+streetTileURL.replace('{z}',t.z).replace('{x}',t.x).replace('{y}',t.y)+'" style="left:'+t.left+'%;top:'+t.top+'%;width:'+t.width+'%;height:'+t.height+'%">').join('');
+    mount.innerHTML='<article class="card map-context-card"><h3>Calles del encuadre actual</h3><div class="map-osm" data-street-bounds="'+esc(bbox)+'" role="group" aria-label="Mapa de calles de OpenStreetMap con el mismo encuadre del plano">'+tiles+'<span class="map-osm-credit">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors</span></div><p class="map-osm-status" role="status"></p><p class="map-note">Mismo centro, escala geográfica y proporción que el plano de ámbitos. <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Informar de un error en las calles</a>. Servicio externo sin garantía de disponibilidad.</p></article>';
   };
-  // Explicit opt-in; replacing the frame only after a real map movement and
-  // a brief pause avoids reloading tiles for every chip toggled in free mode.
   if(mapContextSignature&&typeof setTimeout==='function'){
     mount.innerHTML='<p class="map-note" role="status">Actualizando calles al encuadre del plano…</p>';mapContextSignature='pending';mapContextPending=setTimeout(update,450);
   }else update();
@@ -702,7 +734,7 @@ function renderMap(){
   const bbox=model.fit.bounds.map(n=>n.toFixed(6)).join(',');
   const mapChips=model.requested.length?'<div class="area-chips map-chips" aria-label="Ámbitos seleccionados">'+model.requested.map(id=>'<span class="chip">'+esc(mapLabel(id))+'<button aria-label="Quitar '+esc(mapLabel(id))+'" onclick="removeArea(\''+esc(id)+'\',\'map\')">×</button></span>').join('')+'<button class="text-action" onclick="clearAreas()">Limpiar selección</button></div>':'';
   const contextButton='<button id="mapContextToggle" class="btn" aria-pressed="'+mapContextEnabled+'" onclick="mapContext()">'+(mapContextEnabled?'Ocultar mapa de calles':'Ver mapa de calles (OpenStreetMap)')+'</button>';
-  main.innerHTML='<article class="card map-card"><h3>Plano de Boadilla · '+selectedSummary+'</h3><p id="mapInstructions">Pulsa dentro de una zona dibujada o busca en el listado. Si coinciden varios ámbitos, podrás elegir cuál seleccionar. Por defecto el clic conserva la vista para marcar zonas alejadas; elegir en el listado o pulsar «Ajustar selección» centra todos los ámbitos seleccionados que tienen cartografía.</p>'+mapChips+unknown+'<div class="map-toolbar"><button id="mapZoomIn" class="btn" onclick="setMapZoom(1)" aria-label="Acercar mapa">＋ Acercar</button><button id="mapZoomOut" class="btn" onclick="setMapZoom(-1)" aria-label="Alejar mapa">− Alejar</button><button id="mapFitSelection" class="btn" onclick="resetMapZoom()">Ajustar selección</button><button id="mapFullView" class="btn" onclick="mapFullView()">Ver municipio</button><button id="mapAreaList" class="btn" onclick="openAreaList()">Buscar ámbitos</button><label class="map-auto-zoom"><input id="mapAutoZoom" type="checkbox" '+(mapAutoZoom?'checked ':'')+'onchange="changeMapAutoZoom(this.checked)"> Autozoom al pulsar el mapa</label></div><div class="map-canvas" id="map">'+mapShapes(model)+'</div>'+renderMapChoice()+'<div class="map-legend"><span class="map-key"><i class="map-swatch selected"></i> Seleccionado</span><span class="map-key"><i class="map-swatch"></i> Contorno de referencia</span><span class="map-key"><i class="map-swatch extent"></i> Encuadre aproximado, no límite</span></div><p class="map-note">Encuadre disponible para '+extentCount+' ámbitos del catálogo; '+geometryCount+' con contorno de referencia. Los recuadros discontinuos son aproximados y no equivalen a los límites del ámbito. Plano informativo, no delimitación urbanística legal ni catastral.</p><p class="map-note">Cartografía vectorial: Comunidad de Madrid (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), simplificada para visualización. Encuadres aproximados: plano O.5 y documentos municipales de Boadilla.</p><details class="map-source"><summary>Procedencia cartográfica</summary><ul>'+linkRows.join('')+'</ul></details>'+(selectionNotes?'<details class="map-source" open><summary>Alcance de los ámbitos seleccionados</summary><ul>'+selectionNotes+'</ul></details>':'')+'<div class="card-footer">'+contextButton+link('https://www.comunidad.madrid/servicios/urbanismo-medio-ambiente/sistema-informacion-territorial-visor-sit','Visor oficial de planeamiento')+'</div><p class="map-note">El plano local no solicita mapas externos. Si activas las calles, OpenStreetMap recibirá una solicitud desde tu navegador y actualizará el encuadre al mover el plano.</p></article>';
+  main.innerHTML='<article class="card map-card"><h3>Plano de Boadilla · '+selectedSummary+'</h3><p id="mapInstructions">Pulsa dentro de una zona dibujada o busca en el listado. Si coinciden varios ámbitos, podrás elegir cuál seleccionar. Por defecto el clic conserva la vista para marcar zonas alejadas; elegir en el listado o pulsar «Ajustar selección» centra todos los ámbitos seleccionados que tienen cartografía.</p>'+mapChips+unknown+'<div class="map-toolbar"><button id="mapZoomIn" class="btn" onclick="setMapZoom(1)" aria-label="Acercar mapa">＋ Acercar</button><button id="mapZoomOut" class="btn" onclick="setMapZoom(-1)" aria-label="Alejar mapa">− Alejar</button><button id="mapFitSelection" class="btn" onclick="resetMapZoom()">Ajustar selección</button><button id="mapFullView" class="btn" onclick="mapFullView()">Ver municipio</button><button id="mapAreaList" class="btn" onclick="openAreaList()">Buscar ámbitos</button><label class="map-auto-zoom"><input id="mapAutoZoom" type="checkbox" '+(mapAutoZoom?'checked ':'')+'onchange="changeMapAutoZoom(this.checked)"> Autozoom al pulsar el mapa</label></div><div class="map-canvas" id="map">'+mapShapes(model)+'</div>'+renderMapChoice()+'<div class="map-legend"><span class="map-key"><i class="map-swatch selected"></i> Seleccionado</span><span class="map-key"><i class="map-swatch"></i> Contorno de referencia</span><span class="map-key"><i class="map-swatch extent"></i> Encuadre aproximado, no límite</span></div><p class="map-note">De '+catalog.length+' opciones seleccionables, '+extentCount+' ámbitos tienen forma o encuadre ('+geometryCount+' contornos de referencia); los dos filtros de alcance son municipio completo y ámbito no determinado. Los recuadros discontinuos son aproximados y no equivalen a los límites del ámbito. Plano informativo, no delimitación urbanística legal ni catastral.</p><p class="map-note">Cartografía vectorial: Comunidad de Madrid (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), simplificada para visualización. Encuadres aproximados: plano O.5 y documentos municipales de Boadilla.</p><details class="map-source"><summary>Procedencia cartográfica</summary><ul>'+linkRows.join('')+'</ul></details>'+(selectionNotes?'<details class="map-source" open><summary>Alcance de los ámbitos seleccionados</summary><ul>'+selectionNotes+'</ul></details>':'')+'<div class="card-footer">'+contextButton+link('https://www.comunidad.madrid/servicios/urbanismo-medio-ambiente/sistema-informacion-territorial-visor-sit','Visor oficial de planeamiento')+'</div><p class="map-note">El plano local no solicita mapas externos. Si activas las calles, OpenStreetMap recibirá una solicitud desde tu navegador y actualizará el encuadre al mover el plano.</p></article>';
   syncMapContext(context,bbox);
   if(active.startsWith('map'))try{$(active)?.focus({preventScroll:true})}catch{}
 }
