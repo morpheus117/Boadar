@@ -1,13 +1,13 @@
 {
   "statuses": {
-    "BOE": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer comprobado",
+    "BOE": "Sumario oficial consultado; coincidencias de título: 0",
     "BOCM": "RSS oficial consultado; coincidencias en las descripciones: 0",
-    "Tablón": "Anuncios visibles y periodos, sin anexos; 51 entradas leídas, 5 coincidencias",
+    "Tablón": "Anuncios visibles y periodos, sin anexos; 52 entradas leídas, 7 coincidencias",
     "Urbanismo": "Índice/titulares municipales, sin anexos; 36 entradas leídas, 18 coincidencias",
-    "Plenos": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 231 entradas leídas, 6 coincidencias; 222 documentos o páginas pendientes",
+    "Plenos": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 232 entradas leídas, 5 coincidencias; 223 documentos o páginas pendientes",
     "Junta": "Índice y hasta 3 documentos recientes, primeras 6 páginas; 473 entradas leídas, 3 coincidencias; 470 documentos o páginas pendientes",
     "Presupuestos": "Índice/titulares municipales, sin anexos; 1 entradas leídas, 1 coincidencias",
-    "Noticias municipales": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 1 coincidencias",
+    "Noticias municipales": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 3 coincidencias",
     "Transparencia": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 páginas no verificadas",
     "Movilidad municipal": "Índice/titulares municipales, sin anexos; 6 entradas leídas, 4 coincidencias",
     "EMSV": "Promociones e hitos, sin listados personales; 3 entradas leídas, 3 coincidencias",
@@ -19,116 +19,116 @@
   },
   "source_states": {
     "BOE": {
-      "status": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer comprobado",
+      "status": "Sumario oficial consultado; coincidencias de título: 0",
       "outcome": "ok",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
-      "last_issue": "2026-12-22"
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
+      "last_issue": "2026-12-23"
     },
     "BOCM": {
       "status": "RSS oficial consultado; coincidencias en las descripciones: 0",
       "outcome": "ok",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
-      "last_issue": "2026-12-22"
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
+      "last_issue": "2026-12-23"
     },
     "Tablón": {
-      "status": "Anuncios visibles y periodos, sin anexos; 51 entradas leídas, 5 coincidencias",
+      "status": "Anuncios visibles y periodos, sin anexos; 52 entradas leídas, 7 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
-      "last_issue": "2026-12-22"
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
+      "last_issue": "2026-12-23"
     },
     "Urbanismo": {
       "status": "Índice/titulares municipales, sin anexos; 36 entradas leídas, 18 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": null
     },
     "Plenos": {
-      "status": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 231 entradas leídas, 6 coincidencias; 222 documentos o páginas pendientes",
+      "status": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 232 entradas leídas, 5 coincidencias; 223 documentos o páginas pendientes",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": "2026-12-18"
     },
     "Junta": {
       "status": "Índice y hasta 3 documentos recientes, primeras 6 páginas; 473 entradas leídas, 3 coincidencias; 470 documentos o páginas pendientes",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": "2026-12-11"
     },
     "Presupuestos": {
       "status": "Índice/titulares municipales, sin anexos; 1 entradas leídas, 1 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": null
     },
     "Noticias municipales": {
-      "status": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 1 coincidencias",
+      "status": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 3 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": null
     },
     "Transparencia": {
       "status": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 páginas no verificadas",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": null
     },
     "Movilidad municipal": {
       "status": "Índice/titulares municipales, sin anexos; 6 entradas leídas, 4 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": null
     },
     "EMSV": {
       "status": "Promociones e hitos, sin listados personales; 3 entradas leídas, 3 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": null
     },
     "Ambiente": {
       "status": "No se pudo verificar estructura/lectura de la fuente",
       "outcome": "error",
-      "checked_at": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
       "last_success": "2026-12-22T20:21:25+00:00",
       "last_issue": null
     },
     "Comunidad de Madrid": {
       "status": "No se pudo verificar estructura/lectura de la fuente",
       "outcome": "error",
-      "checked_at": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
       "last_success": "2026-12-22T20:21:25+00:00",
       "last_issue": null
     },
     "PLACSP": {
       "status": "Primera página Atom nacional, no archivo completo; 265 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
       "last_issue": "2026-12-21"
     },
     "Madrid (contratación)": {
       "status": "Primera página Atom regional; 30 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
-      "last_issue": "2026-12-22"
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
+      "last_issue": "2026-12-23"
     },
     "Sumarios BOCM": {
       "status": "RSS de sumarios (metadatos); 20 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-22T20:26:28+00:00",
-      "last_success": "2026-12-22T20:26:28+00:00",
-      "last_issue": "2026-12-22"
+      "checked_at": "2026-12-23T14:31:52+00:00",
+      "last_success": "2026-12-23T14:31:52+00:00",
+      "last_issue": "2026-12-23"
     }
   },
   "source_urls": {
@@ -242,6 +242,87 @@
     }
   },
   "docs": [
+    {
+      "key": "WEB-e1dfcb3e983e61b0d1f1",
+      "source": "Tablón",
+      "url": "https://carpetaciudadano.aytoboadilla.org/eAdmin/Tablon.do?action=verAnuncio&id=839597E777FD6649",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "57de52ed511dd63a5b987e2609aa961bfa619f01ed688831f3d4e0a045e0c231",
+      "baseline": false,
+      "detected": "2026-12-23",
+      "detected_at": "2026-12-23T14:31:52+00:00",
+      "revision": 1
+    },
+    {
+      "key": "WEB-b2f7e40b57a5b17408e8",
+      "source": "Plenos",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/plenos/acta_20_noviembre.pdf",
+      "title": "Ambiente y arbolado · Los Fresnos (sin subámbito precisado), Monte de Boadilla",
+      "day": null,
+      "areas": [
+        "Los Fresnos (sin subámbito precisado)",
+        "Monte de Boadilla"
+      ],
+      "topic": "Ambiente y arbolado",
+      "content_hash": "d6ced56066580fd203d234dd08545996a52290da91af8debc4dc28a9304eb96e",
+      "baseline": false,
+      "detected": "2026-12-23",
+      "detected_at": "2026-12-23T14:31:52+00:00",
+      "revision": 1
+    },
+    {
+      "key": "WEB-4dd9cda5761cece78d21",
+      "source": "Tablón",
+      "url": "https://carpetaciudadano.aytoboadilla.org/eAdmin/Tablon.do?action=verAnuncio&id=4E42A7518FF20841",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "5b8531821cd605813a25b195e621d9a428919918232f090abba9405212e6ddf3",
+      "baseline": false,
+      "detected": "2026-12-23",
+      "detected_at": "2026-12-23T14:31:52+00:00",
+      "revision": 1
+    },
+    {
+      "key": "WEB-39faff4cf78c4a8970ef",
+      "source": "Noticias municipales",
+      "url": "https://ayuntamientoboadilladelmonte.org/boadilla-actualidad/noticias/el-ayuntamiento-pide-los-vecinos-que-usen-el-punto-limpio-para",
+      "title": "Ambiente y arbolado · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Ambiente y arbolado",
+      "content_hash": "88f2f1bf47955c23265d61dfa2aca9f49864742baffdcbd4bc6cd333e25984ae",
+      "baseline": false,
+      "detected": "2026-12-23",
+      "detected_at": "2026-12-23T14:31:52+00:00",
+      "revision": 1
+    },
+    {
+      "key": "WEB-13f2ff1a1804fabc775c",
+      "source": "Noticias municipales",
+      "url": "https://ayuntamientoboadilladelmonte.org/boadilla-actualidad/noticias/el-metro-ligero-modificara-sus-horarios-durante-las-fiestas-de-navida-0",
+      "title": "Movilidad e infraestructuras · Ámbito no determinado",
+      "day": null,
+      "areas": [
+        "Ámbito no determinado"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "4dd9e7ffb01353a228305aab2a8e684316847a918cba62fcdf6cc787c81aa133",
+      "baseline": false,
+      "detected": "2026-12-23",
+      "detected_at": "2026-12-23T14:31:52+00:00",
+      "revision": 1
+    },
     {
       "key": "WEB-f58b52b9b5b7a8037050",
       "source": "Movilidad municipal",
@@ -1028,11 +1109,12 @@
   "coverage_version": 3,
   "boe_verified_days": [
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
   ],
-  "day": "2026-12-22",
+  "day": "2026-12-23",
   "partial": true,
-  "status": "Sumario oficial consultado; coincidencias de título: 0; sumario de ayer comprobado",
-  "checked": "2026-12-22T20:26:28+00:00",
-  "edition": "6fb9ae38045d"
+  "status": "Sumario oficial consultado; coincidencias de título: 0",
+  "checked": "2026-12-23T14:31:52+00:00",
+  "edition": "d521e2659b90"
 }
