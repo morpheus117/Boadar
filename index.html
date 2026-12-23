@@ -386,7 +386,8 @@ function statusLine(){
   let passed=d.runs.filter(r=>r.mode==='auto'&&r.outcome==='ok'&&madridDay(r.last_success)===todayMadrid()&&madridDay(r.checked_at)===todayMadrid()).length;
   let auto=d.runs.filter(r=>r.mode==='auto').length;
   let partial=d.runs.filter(r=>r.mode==='auto'&&r.outcome==='partial'&&madridDay(r.last_success)===todayMadrid()&&madridDay(r.checked_at)===todayMadrid()).length;
-  const scope=auto?(passed+partial)+' de '+auto+' fuentes revisadas hoy ('+partial+' con alcance parcial). ':'Edición con referencias verificadas. ';
+  const errors=d.runs.filter(r=>r.mode==='auto'&&r.outcome==='error').length;
+  const scope=auto?(passed+partial)+' de '+auto+' fuentes automáticas revisadas hoy ('+partial+' con alcance parcial; '+errors+' no verificadas en la última comprobación). ':'Edición con referencias documentales; sin recuento automático confirmado. ';
   return scope+(edition?'Edición '+edition+' · '+dateMadrid(checked)+' (Madrid). ':'')+(isStale?'No se pudo confirmar una edición más reciente; se conserva la última edición válida. ':loadError?'No se pudo cargar la actualización automática. ':checked&&d.day!==todayMadrid()?'Estado no actualizado hoy. ':'')+'La cobertura puede ser incompleta.';
 }
 const views=[
@@ -431,11 +432,22 @@ function sourceBadge(r){
   if(r.outcome==='error')return '<span class="badge error">No verificada</span>';
   return '<span class="badge pending">Estado pendiente</span>';
 }
+function sourceDocumentaryLinks(source){
+  // These references are curated historical/manual evidence, not collector runs.
+  return initial.docs.filter(x=>x.source===source&&officialURL(x.url)).map(x=>'<li>'+link(x.url,x.title)+' · '+esc(x.stamp||'Fecha no disponible')+'</li>').join('');
+}
 function renderSources(){
-  return '<div class="source-grid">'+Object.entries(d.sources).map(([source,url])=>{
-    let automatic=d.runs.find(x=>x.source===source&&x.mode==='auto'),manual=d.runs.find(x=>x.source===source&&x.mode==='manual'),r=automatic||manual;
-    return '<article class="card"><div class="meta"><h3>'+esc(source)+'</h3>'+sourceBadge(r)+'</div><p>'+esc(r?.status||'No se ha verificado una consulta reciente.')+'</p>'+(automatic?'<div class="source-freshness"><span><strong>Último intento:</strong> '+esc(automatic.checked_at?dateMadrid(automatic.checked_at):'No registrado')+'</span><span><strong>Última consulta correcta:</strong> '+esc(automatic.last_success?dateMadrid(automatic.last_success):'No registrada')+'</span><span><strong>Última edición comprobada:</strong> '+esc(automatic.last_issue||'No registrada')+'</span></div>':'')+(manual&&automatic?'<p class="mini">Referencia manual: '+esc(manual.status)+'</p>':'')+'<div class="card-footer">'+link(url,'Fuente oficial')+'</div></article>'
-  }).join('')+'</div>';
+  const autoRows=[],referenceRows=[];
+  for(const [source,url] of Object.entries(d.sources)){
+    const automatic=d.runs.find(x=>x.source===source&&x.mode==='auto'),manual=d.runs.find(x=>x.source===source&&x.mode==='manual');
+    const documents=sourceDocumentaryLinks(source);
+    if(automatic){
+      autoRows.push('<article class="card"><div class="meta"><h3>'+esc(source)+'</h3>'+sourceBadge(automatic)+'</div><p>'+esc(automatic.status||'No se ha verificado una consulta reciente.')+'</p><div class="source-freshness"><span><strong>Último intento:</strong> '+esc(automatic.checked_at?dateMadrid(automatic.checked_at):'No registrado')+'</span><span><strong>Última consulta correcta o parcial:</strong> '+esc(automatic.last_success?dateMadrid(automatic.last_success):'No registrada')+'</span><span><strong>Última edición comprobada:</strong> '+esc(automatic.last_issue||'No registrada')+'</span></div>'+(manual||documents?'<details class="card-details"><summary>Referencias documentales (fuera del recuento automático)</summary>'+(manual?'<p>'+esc(manual.status)+' · '+esc(manual.stamp||'Fecha no disponible')+'</p>':'')+(documents?'<ul>'+documents+'</ul>':'')+'</details>':'')+'<div class="card-footer">'+link(url,'Fuente oficial')+'</div></article>');
+    }else{
+      referenceRows.push('<article class="card"><div class="meta"><h3>'+esc(source)+'</h3><span class="badge normal">Referencia documental</span></div><p>No forma parte de las fuentes automáticas de esta edición.'+(manual?' '+esc(manual.status):'')+'</p>'+(documents?'<ul>'+documents+'</ul>':'<div class="card-footer">'+link(url,'Documento oficial')+'</div>')+'</article>');
+    }
+  }
+  return (autoRows.length?'<h3>Fuentes automáticas ('+autoRows.length+')</h3><div class="source-grid">'+autoRows.join('')+'</div>':'<p class="map-note">No hay estado automático confirmado para esta edición.</p>')+(referenceRows.length?'<h3 style="margin-top:18px">Referencias documentales ('+referenceRows.length+')</h3><p class="map-note">Documentos de contexto; no se incluyen en el recuento de fuentes automáticas.</p><div class="source-grid">'+referenceRows.join('')+'</div>':'');
 }
 function draw(){
   let latest=withoutBaselineDuplicates(latestVersions(d.docs)).sort((a,b)=>(priority(b)??-1)-(priority(a)??-1)||compare(b,a));

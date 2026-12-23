@@ -63,8 +63,34 @@ const html=()=>vm.runInContext('page===4',ctx)?(mock('mapMain').innerHTML||'')+(
  assert(html().includes(latest.title)&&!html().includes(prior.title),'La selección depende del orden de entrada');
  vm.runInContext('switchPage(2)',ctx);assert(html().includes(latest.title)&&html().includes(prior.title),'No conserva ambas versiones');
  vm.runInContext('switchPage(3)',ctx);
- assert(html().includes('Última consulta correcta'));
+ assert(html().includes('Última consulta correcta o parcial'));
  assert(html().includes('2026-12-21')&&html().includes('Consulta manual')&&html().includes('Consulta parcial'));
+ assert(html().includes('Fuentes automáticas (4)')&&html().includes('Referencias documentales ('));
+ assert(html().includes('Referencia documental')&&html().includes('acta_pleno_2018-12-21.pdf'));
+ // Latest EMSV collector failure must not erase manual promotion evidence or imply a successful fresh fetch.
+ data.statuses.EMSV='No se pudo verificar estructura/lectura de la fuente';
+ data.source_urls.EMSV='https://www.emsv.es/Vivienda/enCurso.html';
+ data.source_states.EMSV={outcome:'error',checked_at:'2026-12-22T11:00:00Z',last_success:'2026-12-22T10:00:00Z'};
+ await vm.runInContext('dailyFeed()',ctx);
+ assert(html().includes('Fuentes automáticas (5)'));
+ const emsvCard=html().match(/<article class="card"><div class="meta"><h3>EMSV<\/h3>[\s\S]*?<\/article>/)?.[0];
+ assert(emsvCard&&emsvCard.includes('No verificada')&&emsvCard.includes('Última consulta correcta o parcial')&&emsvCard.includes('11:00'));
+ assert(emsvCard.includes('Consulta manual de la página de promoción')&&emsvCard.includes('108viviendas.html'));
+ assert(mock('msg').textContent.includes('2 no verificadas en la última comprobación'));
+ const backup={statuses:{...data.statuses},source_urls:{...data.source_urls},source_states:{...data.source_states}};
+ const officialNames=['BOE','BOCM','Tablón','Urbanismo','Plenos','Junta','Presupuestos','Noticias municipales','Transparencia','Movilidad municipal','EMSV','Ambiente','Comunidad de Madrid','PLACSP','Madrid (contratación)','Sumarios BOCM'];
+ for(const name of officialNames){
+  if(!Object.hasOwn(data.statuses,name))data.statuses[name]='Consulta parcial';
+  if(!Object.hasOwn(data.source_urls,name))data.source_urls[name]='https://www.bocm.es/';
+  if(!Object.hasOwn(data.source_states,name))data.source_states[name]={outcome:'partial',checked_at:'2026-12-22T11:00:00Z',last_success:'2026-12-22T11:00:00Z'};
+ }
+ await vm.runInContext('dailyFeed()',ctx);
+ assert(html().includes('Fuentes automáticas (16)')&&html().includes('Referencias documentales (1)'));
+ assert.equal((html().match(/<article class="card">/g)||[]).length,17);
+ assert.equal((html().match(/<span class="badge normal">Referencia documental<\/span>/g)||[]).length,1);
+ data.statuses=backup.statuses;data.source_urls=backup.source_urls;data.source_states=backup.source_states;
+ delete data.statuses.EMSV;delete data.source_urls.EMSV;delete data.source_states.EMSV;
+ await vm.runInContext('dailyFeed()',ctx);
  fail=true;vm.runInContext('switchPage(0)',ctx);await vm.runInContext('dailyFeed()',ctx);
  assert(mock('msg').textContent.includes('última edición válida'));
  assert(html().includes(latest.title),'No conservó edición válida');
