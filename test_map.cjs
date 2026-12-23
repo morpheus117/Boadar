@@ -85,6 +85,25 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  run("changeMapAutoZoom(false);clearAreas();keyboardMapArea('AH-38')");assert.deepEqual(bbox(),base);
  run("toggleArea('SIN-AMBITO')");assert(current().includes('SIN-AMBITO'));assert(el.mapMain.innerHTML.includes('Sin geometría disponible')&&el.mapMain.innerHTML.includes('Ámbito no determinado'));
  run('clearAreas()');assert.deepEqual(bbox(),base);
+ // Regression: Muse observed overlapping labels for these two zones in the overview.
+ run("toggleArea('ZONA-MONTE');toggleArea('ZONA-MILAGROSA');mapFullView()");
+ assert(el.mapMain.innerHTML.includes('data-map-label="ZONA-MONTE"'));
+ assert(el.mapMain.innerHTML.includes('data-map-label="ZONA-MILAGROSA"'));
+ const placements=from(run("[...selected].map(id=>{const b=geoEntries[id].bounds,f=getMapModel().fit.project;const p=f((b[0]+b[2])/2,(b[1]+b[3])/2);return {id,text:mapLabel(id),chosen:true,mx:p[0],my:p[1],area:1}}).filter(x=>x.id!=='MUNICIPIO')"));
+ const collision=from(run('placeMapLabels('+JSON.stringify(placements)+')'));
+ assert.equal(collision.length,2,'Both forest labels should fit in the overview');
+ const [a,b]=collision.map(x=>x.box);
+ assert(a[2]<=b[0]||a[0]>=b[2]||a[3]<=b[1]||a[1]>=b[3],'Conservative text boxes must not overlap');
+ assert(el.mapMain.innerHTML.includes('class="map-scope-list"')&&el.mapMain.innerHTML.includes('<dt>Monte de Boadilla</dt>')&&el.mapMain.innerHTML.includes('<dt>La Milagrosa</dt>'));
+ assert(el.mapMain.innerHTML.includes('Alcance de los ámbitos seleccionados</summary><dl'));
+ // Clicking the link beneath an open mobile filter closes the filter, keeps
+ // the selection, focuses and scrolls the stable view heading.
+ run("matchMedia=()=>({matches:true});requestAnimationFrame=fn=>fn();$('areaDetails').open=true;$('viewTitle').focus=()=>{$('viewTitle').focused=true};$('viewTitle').scrollIntoView=o=>{$('viewTitle').scroll=o};showMapFromFilter()");
+ assert.equal(run('page'),4);assert.equal(el.areaDetails.open,false);assert.equal(el.viewTitle.focused,true);assert.equal(el.viewTitle.scroll.block,'start');
+ assert(current().includes('ZONA-MONTE')&&current().includes('ZONA-MILAGROSA'));
+ run("matchMedia=()=>({matches:false});$('areaDetails').open=true;showMapFromFilter()");
+ assert.equal(el.areaDetails.open,true,'Desktop filter should stay visible');
+ run('clearAreas()');assert.deepEqual(bbox(),base);
  // Geometry with holes and true multipolygons: no bounding-box-only false positives.
  assert(run("pointInGeometry(1,1,{coordinates:[[[[0,0],[4,0],[4,4],[0,4],[0,0]],[[.5,.5],[1.5,.5],[1.5,1.5],[.5,1.5],[.5,.5]]]]})")===false);
  assert(run("pointInGeometry(2,2,{coordinates:[[[[0,0],[4,0],[4,4],[0,4],[0,0]],[[.5,.5],[1.5,.5],[1.5,1.5],[.5,1.5],[.5,.5]]]]})")===true);
