@@ -41,3 +41,27 @@ x,n,day,pending=parse_html('EMSV',SOURCE_URLS['EMSV'],idx,rule,emsv,D)
 assert n==1 and len(x)==1 and calls==['https://www.emsv.es/Vivienda/intenCurso/108viviendas.html']
 assert 'personal.pdf' not in json.dumps(x) and 'XXX' not in json.dumps(x)
 print('Source validation, baseline, metadata change, failure freshness, host allowlist, Atom parsing and EMSV minimal metadata: OK')
+
+# ATL-001: distinguish network/download faults from a received invalid index.
+A=SOURCE_URLS['Ambiente']; C=SOURCE_URLS['Comunidad de Madrid']
+official=b'<main><a href="/transparencia/sia-26123-plan-especial-valenoso">Plan especial de vivienda en Boadilla, Valenoso</a></main>'
+def mixed(u):
+ if u==A:return official
+ if u==EXTRA['Ambiente'][0]:return b'<html>Access denied</html>'
+ if u==C:return b'<html>Sin enlaces verificables</html>'
+ raise OSError('secret-diagnostic-not-public')
+batch,states,scans=collect_all({},D,NOW,rule,mixed)
+assert states['Ambiente']['outcome']=='partial' and states['Ambiente']['last_success']==NOW
+assert '1 página sin descarga válida' in states['Ambiente']['status']
+assert '1 respuesta sin índice verificable' in states['Ambiente']['status']
+assert states['Comunidad de Madrid']['outcome']=='error'
+assert 'sin índice verificable' in states['Comunidad de Madrid']['status']
+assert 'sin descarga válida' not in states['Comunidad de Madrid']['status']
+assert 'secret-diagnostic' not in json.dumps(states)
+later='2026-12-24T12:00:00+00:00'
+_,failed,_=collect_all({'source_states':states,'scan_state':scans,'docs':batch},D,later,rule,
+                       lambda u:(_ for _ in ()).throw(OSError('not public')))
+assert failed['Ambiente']['outcome']=='error' and failed['Ambiente']['last_success']==NOW
+assert '3 páginas sin descarga válida' in failed['Ambiente']['status']
+assert 'sin índice verificable' not in failed['Ambiente']['status']
+print('ATL-001: download versus invalid index, mixed coverage, preserved timestamps: OK')

@@ -304,11 +304,15 @@ def collect_all(prev,target,now,classify,request=None):
  def collect(item):
   source,base=item;previous=oldstate.get(source,{})
   prevsuccess=bool(previous.get('baseline_ready'));verified_pages=set(previous.get('verified_pages',[]))
-  docs=[];valid=0;errors=0;pending=0;latest=None
+  docs=[];valid=0;download_errors=0;index_errors=0;pending=0;latest=None
   pages=[base]+EXTRA.get(source,[])
   for url in pages:
    try:
     data=request(url)
+   except (OSError,ValueError,TypeError,KeyError,RecursionError):
+    download_errors+=1
+    continue
+   try:
     if source in ('PLACSP','Madrid (contratación)','Sumarios BOCM'):
      rows,count,issue=parse_feed(source,url,data,classify);npend=0
     else:
@@ -318,19 +322,23 @@ def collect_all(prev,target,now,classify,request=None):
     docs.extend(rows);valid+=count;pending+=npend
     verified_pages.add(sha(url)[:16])
     if issue:latest=max(latest or issue,issue)
-   except (OSError,ValueError,TypeError,KeyError,ET.ParseError,subprocess.SubprocessError,RecursionError):errors+=1
+   except (OSError,ValueError,TypeError,KeyError,ET.ParseError,subprocess.SubprocessError,RecursionError):index_errors+=1
   unique={}
   for x in docs:
    # Same public URL may appear in several indices; same source key, once.
    if x['key'] not in unique or (unique[x['key']]['baseline'] and not x['baseline']):unique[x['key']]=x
   established=valid>0
   old=oldsources.get(source,{})
+  # A transport failure is not evidence that an official index changed.
+  diagnostics=[]
+  if download_errors:diagnostics.append('1 página sin descarga válida' if download_errors==1 else f'{download_errors} páginas sin descarga válida')
+  if index_errors:diagnostics.append('1 respuesta sin índice verificable' if index_errors==1 else f'{index_errors} respuestas sin índice verificable')
   if not established:
-   status='No se pudo verificar estructura/lectura de la fuente';outcome='error'
+   status='No se pudo verificar la fuente' + ('; '+ '; '.join(diagnostics) if diagnostics else '');outcome='error'
   else:
    scope={'PLACSP':'Primera página Atom nacional, no archivo completo','Madrid (contratación)':'Primera página Atom regional','Sumarios BOCM':'RSS de sumarios (metadatos)','Tablón':'Anuncios visibles y periodos, sin anexos','Plenos':'Índice y hasta 3 documentos recientes por página, primeras 6 páginas','Junta':'Índice y hasta 3 documentos recientes, primeras 6 páginas','Ambiente':'Índices ambientales, sin anexos','EMSV':'Promociones e hitos, sin listados personales','Comunidad de Madrid':'Hemeroteca oficial, primera página de resultados'}.get(source,'Índice/titulares municipales, sin anexos')
    status=f'{scope}; {valid} entradas leídas, {len(unique)} coincidencias'
-   if errors:status+=f'; {errors} páginas no verificadas'
+   if diagnostics:status+='; '+'; '.join(diagnostics)
    if pending:status+=f'; {pending} documentos o páginas pendientes'
    outcome='partial' # bounded coverage by design; success timestamp records a valid parse
   state={'status':status,'outcome':outcome,'checked_at':now,'last_success':now if established else old.get('last_success'),'last_issue':max(latest or '',old.get('last_issue') or '') or None}

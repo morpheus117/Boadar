@@ -1,134 +1,134 @@
 {
   "statuses": {
-    "BOE": "No se pudo verificar el sumario oficial",
+    "BOE": "Sumario oficial consultado; coincidencias de título: 0",
     "BOCM": "RSS oficial consultado; coincidencias en las descripciones: 0",
-    "Tablón": "Anuncios visibles y periodos, sin anexos; 52 entradas leídas, 7 coincidencias",
+    "Tablón": "Anuncios visibles y periodos, sin anexos; 51 entradas leídas, 7 coincidencias",
     "Urbanismo": "Índice/titulares municipales, sin anexos; 36 entradas leídas, 18 coincidencias",
     "Plenos": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 232 entradas leídas, 5 coincidencias; 223 documentos o páginas pendientes",
     "Junta": "Índice y hasta 3 documentos recientes, primeras 6 páginas; 473 entradas leídas, 3 coincidencias; 470 documentos o páginas pendientes",
     "Presupuestos": "Índice/titulares municipales, sin anexos; 1 entradas leídas, 1 coincidencias",
     "Noticias municipales": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 3 coincidencias",
-    "Transparencia": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 páginas no verificadas",
+    "Transparencia": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 respuesta sin índice verificable",
     "Movilidad municipal": "Índice/titulares municipales, sin anexos; 6 entradas leídas, 4 coincidencias",
-    "EMSV": "No se pudo verificar estructura/lectura de la fuente",
-    "Ambiente": "No se pudo verificar estructura/lectura de la fuente",
-    "Comunidad de Madrid": "No se pudo verificar estructura/lectura de la fuente",
-    "PLACSP": "Primera página Atom nacional, no archivo completo; 265 entradas leídas, 0 coincidencias",
+    "EMSV": "Promociones e hitos, sin listados personales; 3 entradas leídas, 3 coincidencias",
+    "Ambiente": "Índices ambientales, sin anexos; 86 entradas leídas, 1 coincidencias; 1 respuesta sin índice verificable",
+    "Comunidad de Madrid": "Hemeroteca oficial, primera página de resultados; 12 entradas leídas, 4 coincidencias",
+    "PLACSP": "Primera página Atom nacional, no archivo completo; 394 entradas leídas, 0 coincidencias",
     "Madrid (contratación)": "Primera página Atom regional; 30 entradas leídas, 0 coincidencias",
     "Sumarios BOCM": "RSS de sumarios (metadatos); 20 entradas leídas, 0 coincidencias"
   },
   "source_states": {
     "BOE": {
-      "status": "No se pudo verificar el sumario oficial",
-      "outcome": "error",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T14:31:52+00:00",
-      "last_issue": "2026-12-23"
+      "status": "Sumario oficial consultado; coincidencias de título: 0",
+      "outcome": "ok",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
+      "last_issue": "2026-12-24"
     },
     "BOCM": {
       "status": "RSS oficial consultado; coincidencias en las descripciones: 0",
       "outcome": "ok",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
-      "last_issue": "2026-12-23"
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
+      "last_issue": "2026-12-24"
     },
     "Tablón": {
-      "status": "Anuncios visibles y periodos, sin anexos; 52 entradas leídas, 7 coincidencias",
+      "status": "Anuncios visibles y periodos, sin anexos; 51 entradas leídas, 7 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": "2026-12-23"
     },
     "Urbanismo": {
       "status": "Índice/titulares municipales, sin anexos; 36 entradas leídas, 18 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "Plenos": {
       "status": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 232 entradas leídas, 5 coincidencias; 223 documentos o páginas pendientes",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": "2026-12-18"
     },
     "Junta": {
       "status": "Índice y hasta 3 documentos recientes, primeras 6 páginas; 473 entradas leídas, 3 coincidencias; 470 documentos o páginas pendientes",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": "2026-12-11"
     },
     "Presupuestos": {
       "status": "Índice/titulares municipales, sin anexos; 1 entradas leídas, 1 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "Noticias municipales": {
       "status": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 3 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "Transparencia": {
-      "status": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 páginas no verificadas",
+      "status": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 respuesta sin índice verificable",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "Movilidad municipal": {
       "status": "Índice/titulares municipales, sin anexos; 6 entradas leídas, 4 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "EMSV": {
-      "status": "No se pudo verificar estructura/lectura de la fuente",
-      "outcome": "error",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T14:31:52+00:00",
+      "status": "Promociones e hitos, sin listados personales; 3 entradas leídas, 3 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "Ambiente": {
-      "status": "No se pudo verificar estructura/lectura de la fuente",
-      "outcome": "error",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-22T20:21:25+00:00",
+      "status": "Índices ambientales, sin anexos; 86 entradas leídas, 1 coincidencias; 1 respuesta sin índice verificable",
+      "outcome": "partial",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "Comunidad de Madrid": {
-      "status": "No se pudo verificar estructura/lectura de la fuente",
-      "outcome": "error",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-22T20:21:25+00:00",
+      "status": "Hemeroteca oficial, primera página de resultados; 12 entradas leídas, 4 coincidencias",
+      "outcome": "partial",
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "PLACSP": {
-      "status": "Primera página Atom nacional, no archivo completo; 265 entradas leídas, 0 coincidencias",
+      "status": "Primera página Atom nacional, no archivo completo; 394 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
-      "last_issue": "2026-12-21"
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
+      "last_issue": "2026-12-23"
     },
     "Madrid (contratación)": {
       "status": "Primera página Atom regional; 30 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
-      "last_issue": "2026-12-23"
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
+      "last_issue": "2026-12-24"
     },
     "Sumarios BOCM": {
       "status": "RSS de sumarios (metadatos); 20 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-23T16:51:02+00:00",
-      "last_success": "2026-12-23T16:51:02+00:00",
-      "last_issue": "2026-12-23"
+      "checked_at": "2026-12-24T13:27:31+00:00",
+      "last_success": "2026-12-24T13:27:31+00:00",
+      "last_issue": "2026-12-24"
     }
   },
   "source_urls": {
@@ -1110,11 +1110,12 @@
   "boe_verified_days": [
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
   ],
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "partial": true,
-  "status": "No se pudo verificar el sumario oficial",
-  "checked": "2026-12-23T16:51:02+00:00",
-  "edition": "794ce0850d34"
+  "status": "Sumario oficial consultado; coincidencias de título: 0",
+  "checked": "2026-12-24T13:27:31+00:00",
+  "edition": "c1d8210fa09f"
 }

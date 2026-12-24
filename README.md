@@ -5,7 +5,7 @@ Radar público de información urbanística, ambiental y de movilidad de Boadill
 ## Funcionamiento
 
 - El panel estático se publica en GitHub Pages, sin inicio de sesión para la consulta pública.
-- GitHub Actions consulta los índices públicos incluidos en el código a las 09:37 UTC (10:37 en horario de invierno peninsular), aproximadamente. También se puede ejecutar manualmente.
+- GitHub Actions consulta los índices públicos incluidos en el código a las 09:37 y 12:17 UTC (10:37 y 13:17 en horario de invierno peninsular), aproximadamente; GitHub puede retrasar o no ejecutar una cita programada. También se puede ejecutar manualmente.
 - El fichero público `radar-feed.json` contiene metadatos seleccionados, enlaces a fuentes oficiales, histórico de versiones y estado de cada consulta. El panel carga esa edición en directo desde el repositorio. La automatización de la consulta no envía notificaciones.
 - `areas.json` contiene áreas y sectores documentados en el PGOU de Boadilla del Monte, con enlaces a las fuentes; los documentos con asignación territorial incierta no se atribuyen a una zona por conjetura.
 
@@ -13,7 +13,7 @@ Radar público de información urbanística, ambiental y de movilidad de Boadill
 
 ## Cobertura y fiabilidad
 
-El radar no es un registro oficial ni una revisión exhaustiva. La búsqueda automática examina índices y documentos seleccionados; puede pasar por alto publicaciones, cambios no visibles desde los índices o archivos que no se puedan extraer. El estado de una fuente debe interpretarse junto a su última consulta correcta. La falta de coincidencias no equivale a falta de novedades en todo el municipio. El registro inicial de una fuente no es una novedad; solo los cambios posteriores se marcan como detectados. La fecha de detección no equivale siempre a la fecha de publicación. La valoración automática de impacto no sustituye a un estudio técnico ni a una resolución administrativa.
+El radar no es un registro oficial ni una revisión exhaustiva. La búsqueda automática examina índices y documentos seleccionados; puede pasar por alto publicaciones, cambios no visibles desde los índices o archivos que no se puedan extraer. El estado de una fuente debe interpretarse junto a su última consulta correcta. Los colectores distinguen páginas sin descarga válida de respuestas recibidas sin un índice reconocible; esto no permite atribuir un fallo de descarga al proveedor ni confirmar que haya cambiado la estructura del índice. Una respuesta no verificable nunca avanza la última lectura válida. La falta de coincidencias no equivale a falta de novedades en todo el municipio. El registro inicial de una fuente no es una novedad; solo los cambios posteriores se marcan como detectados. La fecha de detección no equivale siempre a la fecha de publicación. La valoración automática de impacto no sustituye a un estudio técnico ni a una resolución administrativa.
 
 No se publican datos personales, listados de solicitantes, textos completos de expedientes ni credenciales. Para información precisa, consulta el enlace oficial. El panel de administración y la incorporación de fuentes adicionales requieren desarrollo y autorización independientes.
 
