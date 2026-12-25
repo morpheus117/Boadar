@@ -5,7 +5,8 @@ A successfully parsed index never means its entire underlying archive was review
 """
 from __future__ import annotations
 import concurrent.futures, datetime as dt, hashlib, html.parser, json, re, shutil, subprocess
-import urllib.request, unicodedata, xml.etree.ElementTree as ET
+import urllib.request, urllib.error, unicodedata, xml.etree.ElementTree as ET
+import socket, ssl, sys
 from urllib.parse import urlsplit, urljoin, urlunsplit, parse_qsl, urlencode
 
 AY='https://ayuntamientoboadilladelmonte.org'
@@ -295,8 +296,21 @@ def parse_html(source,url,raw,classify,request,target):
  if not valid:raise ValueError('Índice sin estructura verificable o sin enlaces válidos')
  return out,valid,max(dates,default=None),pending
 
-def collect_all(prev,target,now,classify,request=None):
+def download_result(exc):
+ """Fixed transport classes only: never serialize the exception or response."""
+ if isinstance(exc,urllib.error.HTTPError):
+  return f'http_{exc.code}' if type(exc.code) is int and 100<=exc.code<=599 else 'http_other'
+ reason=exc.reason if isinstance(exc,urllib.error.URLError) else exc
+ if isinstance(reason,TimeoutError):return 'timeout'
+ if isinstance(reason,socket.gaierror):return 'dns'
+ if isinstance(reason,ssl.SSLError):return 'tls'
+ if isinstance(exc,ValueError):return 'download_invalid'
+ return 'download_other'
+
+def collect_all(prev,target,now,classify,request=None,diagnostic=None):
  """Return curated rows, source status map, and safe baseline marker state."""
+ if request is None and diagnostic is None:
+  diagnostic=lambda line:print(line,file=sys.stderr,flush=True)
  request=request or fetch
  oldstate=prev.get('scan_state',{})
  oldsources=prev.get('source_states',{})
@@ -306,11 +320,16 @@ def collect_all(prev,target,now,classify,request=None):
   prevsuccess=bool(previous.get('baseline_ready'));verified_pages=set(previous.get('verified_pages',[]))
   docs=[];valid=0;download_errors=0;index_errors=0;pending=0;latest=None
   pages=[base]+EXTRA.get(source,[])
-  for url in pages:
+  def record(attempt,result):
+   # Fixed four top-level regional index attempts only; no URLs, bodies or raw errors.
+   if diagnostic is not None and source in ('Ambiente','Comunidad de Madrid'):
+    diagnostic(f'ATL-001 source={source} host=www.comunidad.madrid checked={now} attempt={attempt} result={result}')
+  for attempt,url in enumerate(pages,1):
    try:
     data=request(url)
-   except (OSError,ValueError,TypeError,KeyError,RecursionError):
+   except (OSError,ValueError,TypeError,KeyError,RecursionError) as exc:
     download_errors+=1
+    record(attempt,download_result(exc))
     continue
    try:
     if source in ('PLACSP','Madrid (contratación)','Sumarios BOCM'):
@@ -322,7 +341,10 @@ def collect_all(prev,target,now,classify,request=None):
     docs.extend(rows);valid+=count;pending+=npend
     verified_pages.add(sha(url)[:16])
     if issue:latest=max(latest or issue,issue)
-   except (OSError,ValueError,TypeError,KeyError,ET.ParseError,subprocess.SubprocessError,RecursionError):index_errors+=1
+    record(attempt,'verified_index')
+   except (OSError,ValueError,TypeError,KeyError,ET.ParseError,subprocess.SubprocessError,RecursionError):
+    index_errors+=1
+    record(attempt,'index_unverified')
   unique={}
   for x in docs:
    # Same public URL may appear in several indices; same source key, once.

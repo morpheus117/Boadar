@@ -65,3 +65,22 @@ assert failed['Ambiente']['outcome']=='error' and failed['Ambiente']['last_succe
 assert '3 páginas sin descarga válida' in failed['Ambiente']['status']
 assert 'sin índice verificable' not in failed['Ambiente']['status']
 print('ATL-001: download versus invalid index, mixed coverage, preserved timestamps: OK')
+
+# ATL-001: bounded, safe diagnostic records, not in the published feed.
+import socket, ssl, urllib.error
+log=[]
+def diagnosable(u):
+ if u==A:raise urllib.error.HTTPError(u+'?secret=DO_NOT_LOG',403,'private response',{},None)
+ if u==EXTRA['Ambiente'][0]:raise urllib.error.URLError(TimeoutError('private timeout'))
+ if u==EXTRA['Ambiente'][1]:raise urllib.error.URLError(socket.gaierror('private DNS'))
+ if u==C:raise urllib.error.URLError(ssl.SSLError('private TLS'))
+ raise OSError('private other source')
+_,diagnosed,_=collect_all({'source_states':states},D,later,rule,diagnosable,diagnostic=log.append)
+assert len(log)==4 and all('host=www.comunidad.madrid' in x and 'checked='+later in x for x in log)
+assert {x.split('result=')[1] for x in log}=={'http_403','timeout','dns','tls'}
+assert all('private' not in x and 'DO_NOT_LOG' not in x and '?' not in x for x in log)
+assert diagnosed['Ambiente']==failed['Ambiente'] and 'http_403' not in json.dumps(diagnosed)
+log.clear()
+_,_,_=collect_all({},D,NOW,rule,mixed,diagnostic=log.append)
+assert len(log)==4 and sorted(x.split('result=')[1] for x in log)==['download_other','index_unverified','index_unverified','verified_index']
+print('ATL-001: fixed-class diagnostic, no raw error or URL, only four regional index attempts: OK')
