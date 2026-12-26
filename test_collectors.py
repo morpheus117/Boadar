@@ -84,3 +84,32 @@ log.clear()
 _,_,_=collect_all({},D,NOW,rule,mixed,diagnostic=log.append)
 assert len(log)==4 and sorted(x.split('result=')[1] for x in log)==['download_other','index_unverified','index_unverified','verified_index']
 print('ATL-001: fixed-class diagnostic, no raw error or URL, only four regional index attempts: OK')
+
+# Scoped municipal list: publication dates on individual cards, no raw titles,
+# filenames/navigation alone or external links treated as actual notices.
+from areas import classify as real_classify
+M=AY+'/tu-ayuntamiento/normativa?tema=193&tipo=All'
+def consultation(title,day,path,kind='Consulta Previa',theme='Movilidad'):
+ return f'<div class="node node-normativa node-teaser"><div class="field-name-field-tipo-normativa">{kind}</div><div class="field-name-field-tema-normativa">Tema: {theme}</div><div class="field-name-field-fecha-normativa">Publicada: {day}</div><div class="field-name-field-pdf-normativa"><a href="{path}">archivo.pdf</a></div><div class="field-name-title"><a href="{path}">{title}</a></div></div>'
+fixture=(''.join([
+ consultation('Elaboración de ordenanza de movilidad, tráfico y circulación de Boadilla del Monte','23/12/2026','/sites/default/files/documentos/ordenanzas/trafico.pdf'),
+ consultation('Elaboración de ordenanza de estacionamiento regulado de Boadilla del Monte','23/12/2026','/sites/default/files/documentos/ordenanzas/parking.pdf'),
+ consultation('Consulta previa a ordenanza de circulación y movilidad de Boadilla del Monte','25/06/2021','/sites/default/files/documentos/ordenanzas/old.pdf'),
+ consultation('Ordenanza de movilidad de Boadilla del Monte','21/01/2025','/sites/default/files/documentos/ordenanzas/adopted.pdf','Normativa General'),
+ consultation('Ordenanza de movilidad de Boadilla del Monte','23/12/2026','https://evil.example/secret.pdf'),
+ consultation('Ordenanza de movilidad de Boadilla del Monte','23/12/2026','/sites/default/files/documentos/ordenanzas/other.pdf',theme='Cultura'),
+ consultation('Ordenanza de movilidad de Boadilla del Monte','invalid','/sites/default/files/documentos/ordenanzas/invalid.pdf'),
+ ])).encode()
+d26=dt.date(2026,12,26)
+def mobility_source(u):
+ if u==M:return fixture
+ raise OSError()
+assert M in EXTRA.get('Movilidad municipal',[])
+rows,ss,scan=collect_all({},d26,'2026-12-26T17:00:00+00:00',real_classify,mobility_source)
+assert len(rows)==3 and len({r['key'] for r in rows})==3
+recent=[r for r in rows if r['day']=='2026-12-23']
+assert len(recent)==2 and len({r['title'] for r in recent})==2 and all(r['areas']==['Todo el municipio'] and not r['baseline'] and r['title'].startswith('Consulta previa') for r in recent)
+assert next(r for r in rows if r['day']=='2021-06-25')['baseline']
+assert ss['Movilidad municipal']['outcome']=='partial' and 'consultas previas' in ss['Movilidad municipal']['status']
+assert all('evil.example' not in r['url'] and 'invalid.pdf' not in r['url'] for r in rows)
+print('Movilidad: dos consultas recientes diferenciadas, publicación, alcance y archivo histórico: OK')

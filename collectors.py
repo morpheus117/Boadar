@@ -27,7 +27,9 @@ SOURCE_URLS={
  'Madrid (contratación)':'https://contratos-publicos.comunidad.madrid/feed/licitaciones2',
  'Sumarios BOCM':'https://www.bocm.es/sumarios.rss',
 }
+MOBILITY_REGULATIONS=AY+'/tu-ayuntamiento/normativa?tema=193&tipo=All'
 EXTRA={
+ 'Movilidad municipal':[MOBILITY_REGULATIONS],
  'Urbanismo':[AY+'/gestion-urbanistica'],
  'Plenos':[AY+'/acuerdos-de-pleno',AY+'/tu-ayuntamiento/gobierno-municipal/los-plenos/orden-del-dia'],
  'Transparencia':[AY+'/informacion-publica',AY+'/informacion-juridica',AY+'/informacion-economica'],
@@ -244,6 +246,34 @@ def parse_html(source,url,raw,classify,request,target):
     # The published promotion title is safe to classify; do not retain article contents.
     remember(u,title+(' · Resultados del sorteo' if any(m[0]=='resultado sorteo' for m in milestones) else ''),None,stage='Promoción y hitos publicados',evidence=sha(json.dumps(sorted(set(milestones),key=str))))
    except Exception:pending+=1
+ elif source=='Movilidad municipal' and url==MOBILITY_REGULATIONS:
+  # First page only, separate cards and explicit publication metadata.
+  # No PDF contents or filenames are used as titles; no inferred deadlines.
+  for card in root.walk():
+   if not card.has_class('node-normativa') or not card.has_class('node-teaser'):continue
+   def field(name):
+    return next((n for n in card.walk() if n.has_class(name)),None)
+   kind=field('field-name-field-tipo-normativa');theme=field('field-name-field-tema-normativa')
+   published=field('field-name-field-fecha-normativa');title=field('field-name-title')
+   if not all((kind,theme,published,title)) or norm(theme.text())!='tema: movilidad':continue
+   date=dated(published.text()) if norm(published.text()).startswith('publicada:') else None
+   if not date or date>target.isoformat():continue
+   link=next((a for a in title.walk('a') if a.text()),None)
+   u=canonical(link.attrs.get('href',''),url) if link else None
+   if not u or urlsplit(u).hostname not in MUNICIPAL_HOSTS or not re.fullmatch(r'/sites/default/files/documentos/ordenanzas/[^/]+\.pdf',urlsplit(u).path,re.I):continue
+   valid+=1;dates.append(date)
+   if norm(kind.text())!='consulta previa':continue
+   t=link.text();nt=norm(t)
+   if 'ordenanza' not in nt or STOP.search(nt):continue
+   label=('Ordenanza de estacionamiento regulado' if 'estacionamiento regulado' in nt else
+          'Ordenanza de movilidad y circulación' if re.search(r'\b(?:movilidad|trafico|circulacion)\b',nt) else None)
+   if not label:continue
+   areas,_=classify(t,True)
+   if not areas or areas==['Ámbito no determinado']:areas=['Todo el municipio']
+   x=row(source,u,t,lambda *_:(areas,'Movilidad e infraestructuras'),municipal=True,day=date,scope='Consulta previa: índice municipal de normativa')
+   if x:
+    x['title']='Consulta previa · '+label+' · '+', '.join(areas)
+    out.append(x)
  elif source in ('Ambiente','Comunidad de Madrid'):
   for a in root.walk('a'):
    href=a.attrs.get('href','');t=a.text();u=canonical(href,url)
@@ -337,7 +367,9 @@ def collect_all(prev,target,now,classify,request=None,diagnostic=None):
     else:
      rows,count,issue,npend=parse_html(source,url,data,classify,request,target)
     for x in rows:
-     x['baseline']=x['key'] not in known and (sha(url)[:16] not in verified_pages or bool(x.get('day') and x['day']<(target-dt.timedelta(days=7)).isoformat()))
+     recent_dated_consultation=(url==MOBILITY_REGULATIONS and x.get('day') and
+                               (target-dt.timedelta(days=7)).isoformat()<=x['day']<=target.isoformat())
+     x['baseline']=x['key'] not in known and not recent_dated_consultation and (sha(url)[:16] not in verified_pages or bool(x.get('day') and x['day']<(target-dt.timedelta(days=7)).isoformat()))
     docs.extend(rows);valid+=count;pending+=npend
     verified_pages.add(sha(url)[:16])
     if issue:latest=max(latest or issue,issue)
@@ -358,7 +390,7 @@ def collect_all(prev,target,now,classify,request=None,diagnostic=None):
   if not established:
    status='No se pudo verificar la fuente' + ('; '+ '; '.join(diagnostics) if diagnostics else '');outcome='error'
   else:
-   scope={'PLACSP':'Primera página Atom nacional, no archivo completo','Madrid (contratación)':'Primera página Atom regional','Sumarios BOCM':'RSS de sumarios (metadatos)','Tablón':'Anuncios visibles y periodos, sin anexos','Plenos':'Índice y hasta 3 documentos recientes por página, primeras 6 páginas','Junta':'Índice y hasta 3 documentos recientes, primeras 6 páginas','Ambiente':'Índices ambientales, sin anexos','EMSV':'Promociones e hitos, sin listados personales','Comunidad de Madrid':'Hemeroteca oficial, primera página de resultados'}.get(source,'Índice/titulares municipales, sin anexos')
+   scope={'PLACSP':'Primera página Atom nacional, no archivo completo','Madrid (contratación)':'Primera página Atom regional','Sumarios BOCM':'RSS de sumarios (metadatos)','Tablón':'Anuncios visibles y periodos, sin anexos','Plenos':'Índice y hasta 3 documentos recientes por página, primeras 6 páginas','Junta':'Índice y hasta 3 documentos recientes, primeras 6 páginas','Movilidad municipal':'Índice/titulares y consultas previas (primera página), sin anexos','Ambiente':'Índices ambientales, sin anexos','EMSV':'Promociones e hitos, sin listados personales','Comunidad de Madrid':'Hemeroteca oficial, primera página de resultados'}.get(source,'Índice/titulares municipales, sin anexos')
    status=f'{scope}; {valid} entradas leídas, {len(unique)} coincidencias'
    if diagnostics:status+='; '+'; '.join(diagnostics)
    if pending:status+=f'; {pending} documentos o páginas pendientes'
