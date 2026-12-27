@@ -1,133 +1,133 @@
 {
   "statuses": {
-    "BOE": "Sumario oficial consultado; coincidencias de título: 0",
-    "BOCM": "RSS oficial consultado; coincidencias en las descripciones: 0",
-    "Tablón": "Anuncios visibles y periodos, sin anexos; 47 entradas leídas, 7 coincidencias",
+    "BOE": "No se pudo confirmar el sumario (HTTP 404)",
+    "BOCM": "No se espera publicación ordinaria hoy; boletines extraordinarios no comprobados",
+    "Tablón": "Anuncios visibles y periodos, sin anexos; 46 entradas leídas, 7 coincidencias",
     "Urbanismo": "Índice/titulares municipales, sin anexos; 36 entradas leídas, 18 coincidencias",
     "Plenos": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 232 entradas leídas, 5 coincidencias; 223 documentos o páginas pendientes",
     "Junta": "Índice y hasta 3 documentos recientes, primeras 6 páginas; 473 entradas leídas, 3 coincidencias; 470 documentos o páginas pendientes",
     "Presupuestos": "Índice/titulares municipales, sin anexos; 1 entradas leídas, 1 coincidencias",
     "Noticias municipales": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 3 coincidencias",
     "Transparencia": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 respuesta sin índice verificable",
-    "Movilidad municipal": "Índice/titulares municipales, sin anexos; 6 entradas leídas, 4 coincidencias",
+    "Movilidad municipal": "Índice/titulares y consultas previas (primera página), sin anexos; 11 entradas leídas, 7 coincidencias",
     "EMSV": "Promociones e hitos, sin listados personales; 3 entradas leídas, 3 coincidencias",
     "Ambiente": "No se pudo verificar la fuente; 3 páginas sin descarga válida",
     "Comunidad de Madrid": "No se pudo verificar la fuente; 1 página sin descarga válida",
-    "PLACSP": "Primera página Atom nacional, no archivo completo; 431 entradas leídas, 0 coincidencias",
+    "PLACSP": "Primera página Atom nacional, no archivo completo; 496 entradas leídas, 0 coincidencias",
     "Madrid (contratación)": "Primera página Atom regional; 30 entradas leídas, 0 coincidencias",
     "Sumarios BOCM": "RSS de sumarios (metadatos); 20 entradas leídas, 0 coincidencias"
   },
   "source_states": {
     "BOE": {
-      "status": "Sumario oficial consultado; coincidencias de título: 0",
-      "outcome": "ok",
-      "checked_at": "2026-12-26T17:39:53+00:00",
+      "status": "No se pudo confirmar el sumario (HTTP 404)",
+      "outcome": "error",
+      "checked_at": "2026-12-27T16:33:40+00:00",
       "last_success": "2026-12-26T17:39:53+00:00",
       "last_issue": "2026-12-26"
     },
     "BOCM": {
-      "status": "RSS oficial consultado; coincidencias en las descripciones: 0",
-      "outcome": "ok",
-      "checked_at": "2026-12-26T17:39:53+00:00",
+      "status": "No se espera publicación ordinaria hoy; boletines extraordinarios no comprobados",
+      "outcome": "no_regular_issue",
+      "checked_at": "2026-12-27T16:33:40+00:00",
       "last_success": "2026-12-26T17:39:53+00:00",
       "last_issue": "2026-12-26"
     },
     "Tablón": {
-      "status": "Anuncios visibles y periodos, sin anexos; 47 entradas leídas, 7 coincidencias",
+      "status": "Anuncios visibles y periodos, sin anexos; 46 entradas leídas, 7 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": "2026-12-23"
     },
     "Urbanismo": {
       "status": "Índice/titulares municipales, sin anexos; 36 entradas leídas, 18 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": null
     },
     "Plenos": {
       "status": "Índice y hasta 3 documentos recientes por página, primeras 6 páginas; 232 entradas leídas, 5 coincidencias; 223 documentos o páginas pendientes",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": "2026-12-18"
     },
     "Junta": {
       "status": "Índice y hasta 3 documentos recientes, primeras 6 páginas; 473 entradas leídas, 3 coincidencias; 470 documentos o páginas pendientes",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": "2026-12-11"
     },
     "Presupuestos": {
       "status": "Índice/titulares municipales, sin anexos; 1 entradas leídas, 1 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": null
     },
     "Noticias municipales": {
       "status": "Índice/titulares municipales, sin anexos; 5 entradas leídas, 3 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": null
     },
     "Transparencia": {
       "status": "Índice/titulares municipales, sin anexos; 7 entradas leídas, 2 coincidencias; 1 respuesta sin índice verificable",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": null
     },
     "Movilidad municipal": {
-      "status": "Índice/titulares municipales, sin anexos; 6 entradas leídas, 4 coincidencias",
+      "status": "Índice/titulares y consultas previas (primera página), sin anexos; 11 entradas leídas, 7 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
-      "last_issue": null
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
+      "last_issue": "2026-12-23"
     },
     "EMSV": {
       "status": "Promociones e hitos, sin listados personales; 3 entradas leídas, 3 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": null
     },
     "Ambiente": {
       "status": "No se pudo verificar la fuente; 3 páginas sin descarga válida",
       "outcome": "error",
-      "checked_at": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
       "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "Comunidad de Madrid": {
       "status": "No se pudo verificar la fuente; 1 página sin descarga válida",
       "outcome": "error",
-      "checked_at": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
       "last_success": "2026-12-24T13:27:31+00:00",
       "last_issue": null
     },
     "PLACSP": {
-      "status": "Primera página Atom nacional, no archivo completo; 431 entradas leídas, 0 coincidencias",
+      "status": "Primera página Atom nacional, no archivo completo; 496 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
-      "last_issue": "2026-12-25"
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
+      "last_issue": "2026-12-26"
     },
     "Madrid (contratación)": {
       "status": "Primera página Atom regional; 30 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
-      "last_issue": "2026-12-25"
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
+      "last_issue": "2026-12-27"
     },
     "Sumarios BOCM": {
       "status": "RSS de sumarios (metadatos); 20 entradas leídas, 0 coincidencias",
       "outcome": "partial",
-      "checked_at": "2026-12-26T17:39:53+00:00",
-      "last_success": "2026-12-26T17:39:53+00:00",
+      "checked_at": "2026-12-27T16:33:40+00:00",
+      "last_success": "2026-12-27T16:33:40+00:00",
       "last_issue": "2026-12-26"
     }
   },
@@ -200,6 +200,7 @@
     "Movilidad municipal": {
       "baseline_ready": true,
       "verified_pages": [
+        "58a3e645f26c989d",
         "cb413c4fe3f5de28"
       ]
     },
@@ -242,6 +243,38 @@
     }
   },
   "docs": [
+    {
+      "key": "WEB-e81aab685d74137a3cb5",
+      "source": "Movilidad municipal",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/ordenanzas/trafico.pdf",
+      "title": "Consulta previa · Ordenanza de movilidad y circulación · Todo el municipio",
+      "day": "2026-12-23",
+      "areas": [
+        "Todo el municipio"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "1091371062db435a33dade857d95ef9487d1959e1938d26b3ea0f48cec12b07b",
+      "baseline": false,
+      "detected": "2026-12-27",
+      "detected_at": "2026-12-27T16:33:40+00:00",
+      "revision": 1
+    },
+    {
+      "key": "WEB-cbd8ea89850859c34690",
+      "source": "Movilidad municipal",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/ordenanzas/f92859321e14c54a83c9016e92ffa821.pdf",
+      "title": "Consulta previa · Ordenanza de estacionamiento regulado · Todo el municipio",
+      "day": "2026-12-23",
+      "areas": [
+        "Todo el municipio"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "03ed9fb2fd3e04a503ecc50b461ca8a1e0602dbe894e0161c27a974ce21eb625",
+      "baseline": false,
+      "detected": "2026-12-27",
+      "detected_at": "2026-12-27T16:33:40+00:00",
+      "revision": 1
+    },
     {
       "key": "WEB-e1dfcb3e983e61b0d1f1",
       "source": "Tablón",
@@ -321,6 +354,22 @@
       "baseline": false,
       "detected": "2026-12-23",
       "detected_at": "2026-12-23T14:31:52+00:00",
+      "revision": 1
+    },
+    {
+      "key": "WEB-78c779054d59687e1679",
+      "source": "Movilidad municipal",
+      "url": "https://ayuntamientoboadilladelmonte.org/sites/default/files/documentos/ordenanzas/texto_de_consulta_previa.pdf",
+      "title": "Consulta previa · Ordenanza de movilidad y circulación · Todo el municipio",
+      "day": "2021-06-25",
+      "areas": [
+        "Todo el municipio"
+      ],
+      "topic": "Movilidad e infraestructuras",
+      "content_hash": "938702f5c801f03b4c76312323379d02b51404241793fafef2f9a7ee014dd050",
+      "baseline": true,
+      "detected": null,
+      "detected_at": null,
       "revision": 1
     },
     {
@@ -1115,9 +1164,9 @@
     "2026-12-25",
     "2026-12-26"
   ],
-  "day": "2026-12-26",
+  "day": "2026-12-27",
   "partial": true,
-  "status": "Sumario oficial consultado; coincidencias de título: 0",
-  "checked": "2026-12-26T17:39:53+00:00",
-  "edition": "96c10e39630f"
+  "status": "No se pudo confirmar el sumario (HTTP 404)",
+  "checked": "2026-12-27T16:33:40+00:00",
+  "edition": "73d443b60719"
 }
